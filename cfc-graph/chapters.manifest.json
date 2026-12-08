@@ -1,0 +1,578 @@
+{
+  "_comment": "Regenerate chapters/ from your own copy of the code PDF: python tools/split_chapters.py build --book cfc --pdf <path>. Pages are 1-based and inclusive. No code text is stored here.",
+  "source": {
+    "title": "2022 California Fire Code (Title 24, Part 9)",
+    "filename": "2022_ca_fire_code_title_24_part_9_1st_ptg.pdf",
+    "page_count": 953
+  },
+  "chapters": [
+    {
+      "file": "ch1_chapter_1_scope_and_administration.md",
+      "title": "CHAPTER 1 SCOPE AND ADMINISTRATION",
+      "pages": [
+        42,
+        69
+      ]
+    },
+    {
+      "file": "ch2_chapter_2_definitions.md",
+      "title": "CHAPTER 2 DEFINITIONS",
+      "pages": [
+        70,
+        117
+      ]
+    },
+    {
+      "file": "ch3_chapter_3_general_requirements.md",
+      "title": "CHAPTER 3 GENERAL REQUIREMENTS",
+      "pages": [
+        118,
+        135
+      ]
+    },
+    {
+      "file": "ch4_chapter_4_emergency_planning_and_preparedness.md",
+      "title": "CHAPTER 4 EMERGENCY PLANNING AND PREPAREDNESS",
+      "pages": [
+        136,
+        151
+      ]
+    },
+    {
+      "file": "ch5_chapter_5_fire_service_features.md",
+      "title": "CHAPTER 5 FIRE SERVICE FEATURES",
+      "pages": [
+        152,
+        163
+      ]
+    },
+    {
+      "file": "ch6_chapter_6_building_services_and_systems.md",
+      "title": "CHAPTER 6 BUILDING SERVICES AND SYSTEMS",
+      "pages": [
+        164,
+        177
+      ]
+    },
+    {
+      "file": "ch7_chapter_7_fire_and_smoke_protection_features.md",
+      "title": "CHAPTER 7 FIRE AND SMOKE PROTECTION FEATURES",
+      "pages": [
+        178,
+        183
+      ]
+    },
+    {
+      "file": "ch8_chapter_8_interior_finish_decorative_materials_and_furnishin.md",
+      "title": "CHAPTER 8 INTERIOR FINISH, DECORATIVE MATERIALS AND FURNISHINGS",
+      "pages": [
+        184,
+        199
+      ]
+    },
+    {
+      "file": "ch9_chapter_9_fire_protection_and_life_safety_systems.md",
+      "title": "CHAPTER 9 FIRE PROTECTION AND LIFE SAFETY SYSTEMS",
+      "pages": [
+        200,
+        275
+      ]
+    },
+    {
+      "file": "ch10_chapter_10_means_of_egress.md",
+      "title": "CHAPTER 10 MEANS OF EGRESS",
+      "pages": [
+        276,
+        337
+      ]
+    },
+    {
+      "file": "ch11_chapter_11_construction_requirements_for_existing_buildings.md",
+      "title": "CHAPTER 11 CONSTRUCTION REQUIREMENTS FOR EXISTING BUILDINGS",
+      "pages": [
+        338,
+        367
+      ]
+    },
+    {
+      "file": "ch12_chapter_12_energy_systems.md",
+      "title": "CHAPTER 12 ENERGY SYSTEMS",
+      "pages": [
+        368,
+        391
+      ]
+    },
+    {
+      "file": "ch20_chapter_20_aviation_facilities.md",
+      "title": "CHAPTER 20 AVIATION FACILITIES",
+      "pages": [
+        394,
+        403
+      ]
+    },
+    {
+      "file": "ch21_chapter_21_dry_cleaning.md",
+      "title": "CHAPTER 21 DRY CLEANING",
+      "pages": [
+        404,
+        409
+      ]
+    },
+    {
+      "file": "ch22_chapter_22_combustible_dust_producing_operations.md",
+      "title": "CHAPTER 22 COMBUSTIBLE DUST-PRODUCING OPERATIONS",
+      "pages": [
+        410,
+        415
+      ]
+    },
+    {
+      "file": "ch23_chapter_23_motor_fuel_dispensing_facilities_and_repair_garag.md",
+      "title": "CHAPTER 23 MOTOR FUEL-DISPENSING FACILITIES AND REPAIR GARAGES",
+      "pages": [
+        416,
+        435
+      ]
+    },
+    {
+      "file": "ch24_chapter_24_flammable_finishes.md",
+      "title": "CHAPTER 24 FLAMMABLE FINISHES",
+      "pages": [
+        436,
+        449
+      ]
+    },
+    {
+      "file": "ch25_chapter_25_fruit_and_crop_ripening.md",
+      "title": "CHAPTER 25 FRUIT AND CROP RIPENING",
+      "pages": [
+        450,
+        453
+      ]
+    },
+    {
+      "file": "ch26_chapter_26_fumigation_and_insecticidal_fogging.md",
+      "title": "CHAPTER 26 FUMIGATION AND INSECTICIDAL FOGGING",
+      "pages": [
+        454,
+        457
+      ]
+    },
+    {
+      "file": "ch27_chapter_27_semiconductor_fabrication_facilities.md",
+      "title": "CHAPTER 27 SEMICONDUCTOR FABRICATION FACILITIES",
+      "pages": [
+        458,
+        469
+      ]
+    },
+    {
+      "file": "ch28_chapter_28_lumber_yards_and_agro_industrial_solid_biomass_an.md",
+      "title": "CHAPTER 28 LUMBER YARDS AND AGRO-INDUSTRIAL, SOLID BIOMASS AND WOODWORKING FACILITIES",
+      "pages": [
+        470,
+        475
+      ]
+    },
+    {
+      "file": "ch29_chapter_29_manufacture_of_organic_coatings.md",
+      "title": "CHAPTER 29 MANUFACTURE OF ORGANIC COATINGS",
+      "pages": [
+        476,
+        481
+      ]
+    },
+    {
+      "file": "ch30_chapter_30_industrial_ovens.md",
+      "title": "CHAPTER 30 INDUSTRIAL OVENS",
+      "pages": [
+        482,
+        485
+      ]
+    },
+    {
+      "file": "ch31_chapter_31_tents_temporary_special_event_structures_and_othe.md",
+      "title": "CHAPTER 31 TENTS, TEMPORARY SPECIAL EVENT STRUCTURES AND OTHER MEMBRANE STRUCTURES",
+      "pages": [
+        486,
+        499
+      ]
+    },
+    {
+      "file": "ch32_chapter_32_high_piled_combustible_storage.md",
+      "title": "CHAPTER 32 HIGH-PILED COMBUSTIBLE STORAGE",
+      "pages": [
+        500,
+        519
+      ]
+    },
+    {
+      "file": "ch33_chapter_33_fire_safety_during_construction_and_demolition.md",
+      "title": "CHAPTER 33 FIRE SAFETY DURING CONSTRUCTION AND DEMOLITION",
+      "pages": [
+        520,
+        527
+      ]
+    },
+    {
+      "file": "ch34_chapter_34_tire_rebuilding_and_tire_storage.md",
+      "title": "CHAPTER 34 TIRE REBUILDING AND TIRE STORAGE",
+      "pages": [
+        528,
+        533
+      ]
+    },
+    {
+      "file": "ch35_chapter_35_welding_and_other_hot_work.md",
+      "title": "CHAPTER 35 WELDING AND OTHER HOT WORK",
+      "pages": [
+        534,
+        539
+      ]
+    },
+    {
+      "file": "ch36_chapter_36_marinas.md",
+      "title": "CHAPTER 36 MARINAS",
+      "pages": [
+        540,
+        543
+      ]
+    },
+    {
+      "file": "ch37_chapter_37_combustible_fibers.md",
+      "title": "CHAPTER 37 COMBUSTIBLE FIBERS",
+      "pages": [
+        544,
+        547
+      ]
+    },
+    {
+      "file": "ch39_chapter_39_processing_and_extraction_facilities.md",
+      "title": "CHAPTER 39 PROCESSING AND EXTRACTION FACILITIES",
+      "pages": [
+        550,
+        553
+      ]
+    },
+    {
+      "file": "ch40_chapter_40_storage_of_distilled_spirits_and_wines.md",
+      "title": "CHAPTER 40 STORAGE OF DISTILLED SPIRITS AND WINES",
+      "pages": [
+        554,
+        557
+      ]
+    },
+    {
+      "file": "ch48_chapter_48_motion_picture_and_television_production_studio_s.md",
+      "title": "CHAPTER 48 MOTION PICTURE AND TELEVISION PRODUCTION STUDIO SOUND STAGES, APPROVED PRODUCTION FACILITIES AND PRODUCTION LOCATIONS",
+      "pages": [
+        560,
+        565
+      ]
+    },
+    {
+      "file": "ch49_chapter_49_requirements_for_wildland_urban_interface_fire_ar.md",
+      "title": "CHAPTER 49 REQUIREMENTS FOR WILDLAND-URBAN INTERFACE FIRE AREAS",
+      "pages": [
+        566,
+        573
+      ]
+    },
+    {
+      "file": "ch50_chapter_50_hazardous_materials_general_provisions.md",
+      "title": "CHAPTER 50 HAZARDOUS MATERIALS—GENERAL PROVISIONS",
+      "pages": [
+        574,
+        601
+      ]
+    },
+    {
+      "file": "ch51_chapter_51_aerosols.md",
+      "title": "CHAPTER 51 AEROSOLS",
+      "pages": [
+        602,
+        609
+      ]
+    },
+    {
+      "file": "ch53_chapter_53_compressed_gases.md",
+      "title": "CHAPTER 53 COMPRESSED GASES",
+      "pages": [
+        612,
+        621
+      ]
+    },
+    {
+      "file": "ch54_chapter_54_corrosive_materials.md",
+      "title": "CHAPTER 54 CORROSIVE MATERIALS",
+      "pages": [
+        622,
+        625
+      ]
+    },
+    {
+      "file": "ch55_chapter_55_cryogenic_fluids.md",
+      "title": "CHAPTER 55 CRYOGENIC FLUIDS",
+      "pages": [
+        626,
+        633
+      ]
+    },
+    {
+      "file": "ch56_chapter_56_explosives_and_fireworks.md",
+      "title": "CHAPTER 56 EXPLOSIVES AND FIREWORKS",
+      "pages": [
+        634,
+        669
+      ]
+    },
+    {
+      "file": "ch57_chapter_57_flammable_and_combustible_liquids.md",
+      "title": "CHAPTER 57 FLAMMABLE AND COMBUSTIBLE LIQUIDS",
+      "pages": [
+        670,
+        715
+      ]
+    },
+    {
+      "file": "ch58_chapter_58_flammable_gases_and_flammable_cryogenic_fluids.md",
+      "title": "CHAPTER 58 FLAMMABLE GASES AND FLAMMABLE CRYOGENIC FLUIDS",
+      "pages": [
+        716,
+        723
+      ]
+    },
+    {
+      "file": "ch59_chapter_59_flammable_solids.md",
+      "title": "CHAPTER 59 FLAMMABLE SOLIDS",
+      "pages": [
+        724,
+        729
+      ]
+    },
+    {
+      "file": "ch60_chapter_60_highly_toxic_and_toxic_materials.md",
+      "title": "CHAPTER 60 HIGHLY TOXIC AND TOXIC MATERIALS",
+      "pages": [
+        730,
+        739
+      ]
+    },
+    {
+      "file": "ch61_chapter_61_liquefied_petroleum_gases.md",
+      "title": "CHAPTER 61 LIQUEFIED PETROLEUM GASES",
+      "pages": [
+        740,
+        747
+      ]
+    },
+    {
+      "file": "ch62_chapter_62_organic_peroxides.md",
+      "title": "CHAPTER 62 ORGANIC PEROXIDES",
+      "pages": [
+        748,
+        753
+      ]
+    },
+    {
+      "file": "ch63_chapter_63_oxidizers_oxidizing_gases_and_oxidizing_cryogenic.md",
+      "title": "CHAPTER 63 OXIDIZERS, OXIDIZING GASES AND OXIDIZING CRYOGENIC FLUIDS",
+      "pages": [
+        754,
+        761
+      ]
+    },
+    {
+      "file": "ch64_chapter_64_pyrophoric_materials.md",
+      "title": "CHAPTER 64 PYROPHORIC MATERIALS",
+      "pages": [
+        762,
+        765
+      ]
+    },
+    {
+      "file": "ch65_chapter_65_pyroxylin_cellulose_nitrate_plastics.md",
+      "title": "CHAPTER 65 PYROXYLIN (CELLULOSE NITRATE) PLASTICS",
+      "pages": [
+        766,
+        769
+      ]
+    },
+    {
+      "file": "ch66_chapter_66_unstable_reactive_materials.md",
+      "title": "CHAPTER 66 UNSTABLE (REACTIVE) MATERIALS",
+      "pages": [
+        770,
+        773
+      ]
+    },
+    {
+      "file": "ch67_chapter_67_water_reactive_solids_and_liquids.md",
+      "title": "CHAPTER 67 WATER-REACTIVE SOLIDS AND LIQUIDS",
+      "pages": [
+        774,
+        777
+      ]
+    },
+    {
+      "file": "ch80_chapter_80_referenced_standards.md",
+      "title": "CHAPTER 80 REFERENCED STANDARDS",
+      "pages": [
+        780,
+        807
+      ]
+    },
+    {
+      "file": "appch4_appendix_chapter_4_special_detailed_requirements_based_on_us.md",
+      "title": "APPENDIX CHAPTER 4 SPECIAL DETAILED REQUIREMENTS BASED ON USE AND OCCUPANCY",
+      "pages": [
+        808,
+        817
+      ]
+    },
+    {
+      "file": "appa_appendix_a_board_of_appeals.md",
+      "title": "APPENDIX A BOARD OF APPEALS",
+      "pages": [
+        818,
+        821
+      ]
+    },
+    {
+      "file": "appb_appendix_b_fire_flow_requirements_for_buildings.md",
+      "title": "APPENDIX B FIRE-FLOW REQUIREMENTS FOR BUILDINGS",
+      "pages": [
+        822,
+        827
+      ]
+    },
+    {
+      "file": "appbb_appendix_bb_fire_flow_requirements_for_buildings.md",
+      "title": "APPENDIX BB FIRE-FLOW REQUIREMENTS FOR BUILDINGS",
+      "pages": [
+        828,
+        831
+      ]
+    },
+    {
+      "file": "appc_appendix_c_fire_hydrant_locations_and_distribution.md",
+      "title": "APPENDIX C FIRE HYDRANT LOCATIONS AND DISTRIBUTION",
+      "pages": [
+        832,
+        835
+      ]
+    },
+    {
+      "file": "appcc_appendix_cc_fire_hydrant_locations_and_distribution.md",
+      "title": "APPENDIX CC FIRE HYDRANT LOCATIONS AND DISTRIBUTION",
+      "pages": [
+        836,
+        839
+      ]
+    },
+    {
+      "file": "appd_appendix_d_fire_apparatus_access_roads.md",
+      "title": "APPENDIX D FIRE APPARATUS ACCESS ROADS",
+      "pages": [
+        840,
+        845
+      ]
+    },
+    {
+      "file": "appe_appendix_e_hazard_categories.md",
+      "title": "APPENDIX E HAZARD CATEGORIES",
+      "pages": [
+        846,
+        853
+      ]
+    },
+    {
+      "file": "appf_appendix_f_hazard_ranking.md",
+      "title": "APPENDIX F HAZARD RANKING",
+      "pages": [
+        854,
+        857
+      ]
+    },
+    {
+      "file": "appg_appendix_g_cryogenic_fluids_weight_and_volume_equivalents.md",
+      "title": "APPENDIX G CRYOGENIC FLUIDS—WEIGHT AND VOLUME EQUIVALENTS",
+      "pages": [
+        858,
+        861
+      ]
+    },
+    {
+      "file": "apph_appendix_h_hazardous_materials_management_plans_and_hazardou.md",
+      "title": "APPENDIX H HAZARDOUS MATERIALS MANAGEMENT PLANS AND HAZARDOUS MATERIALS INVENTORY STATEMENTS (See Sections 5001.5.1 and 5001.5.2)",
+      "pages": [
+        862,
+        875
+      ]
+    },
+    {
+      "file": "appi_appendix_i_fire_protection_systems_noncompliant_conditions.md",
+      "title": "APPENDIX I FIRE PROTECTION SYSTEMS—NONCOMPLIANT CONDITIONS",
+      "pages": [
+        876,
+        879
+      ]
+    },
+    {
+      "file": "appj_appendix_j_building_information_sign.md",
+      "title": "APPENDIX J BUILDING INFORMATION SIGN",
+      "pages": [
+        880,
+        885
+      ]
+    },
+    {
+      "file": "appk_appendix_k_construction_requirements_for_existing_ambulatory.md",
+      "title": "APPENDIX K CONSTRUCTION REQUIREMENTS FOR EXISTING AMBULATORY CARE FACILITIES",
+      "pages": [
+        886,
+        891
+      ]
+    },
+    {
+      "file": "appl_appendix_l_requirements_for_fire_fighter_air_replenishment_s.md",
+      "title": "APPENDIX L REQUIREMENTS FOR FIRE FIGHTER AIR REPLENISHMENT SYSTEMS",
+      "pages": [
+        892,
+        897
+      ]
+    },
+    {
+      "file": "appm_appendix_m_high_rise_buildings_retroactive_automatic_sprinkl.md",
+      "title": "APPENDIX M HIGH-RISE BUILDINGS—RETROACTIVE AUTOMATIC SPRINKLER REQUIREMENT",
+      "pages": [
+        898,
+        901
+      ]
+    },
+    {
+      "file": "appn_appendix_n_indoor_trade_shows_and_exhibitions.md",
+      "title": "APPENDIX N INDOOR TRADE SHOWS AND EXHIBITIONS",
+      "pages": [
+        902,
+        907
+      ]
+    },
+    {
+      "file": "appo_appendix_o_temporary_haunted_houses_ghost_walks_and_similar_.md",
+      "title": "APPENDIX O TEMPORARY HAUNTED HOUSES, GHOST WALKS AND SIMILAR AMUSEMENT USES",
+      "pages": [
+        908,
+        911
+      ]
+    },
+    {
+      "file": "appp_appendix_p_community_wildland_urban_interface_wui_fire_hazar.md",
+      "title": "APPENDIX P COMMUNITY WILDLAND-URBAN INTERFACE (WUI) FIRE HAZARD EVALUATION FRAMEWORK",
+      "pages": [
+        912,
+        917
+      ]
+    }
+  ]
+}
