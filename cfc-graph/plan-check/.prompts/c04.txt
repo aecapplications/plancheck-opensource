@@ -1,0 +1,521 @@
+You are a plan-check rule extraction subagent. The graph community "Sprinkler Systems and Assembly Egress" has been identified as a coherent rule pack from the 2022 California Fire Code (Title 24 Part 9, based on the 2021 IFC with California amendments). Your job is to read the source files and produce a structured rules.json file that a plan-check rule engine could execute.
+
+Files to read in full:
+cfc-graph/chapters/appb_appendix_b_fire_flow_requirements_for_buildings.md
+cfc-graph/chapters/appbb_appendix_bb_fire_flow_requirements_for_buildings.md
+cfc-graph/chapters/appc_appendix_c_fire_hydrant_locations_and_distribution.md
+cfc-graph/chapters/appch4_appendix_chapter_4_special_detailed_requirements_based_on_us.md
+cfc-graph/chapters/appd_appendix_d_fire_apparatus_access_roads.md
+cfc-graph/chapters/appk_appendix_k_construction_requirements_for_existing_ambulatory.md
+cfc-graph/chapters/ch10_chapter_10_means_of_egress.md
+cfc-graph/chapters/ch11_chapter_11_construction_requirements_for_existing_buildings.md
+cfc-graph/chapters/ch12_chapter_12_energy_systems.md
+cfc-graph/chapters/ch1_chapter_1_scope_and_administration.md
+cfc-graph/chapters/ch2_chapter_2_definitions.md
+cfc-graph/chapters/ch32_chapter_32_high_piled_combustible_storage.md
+cfc-graph/chapters/ch34_chapter_34_tire_rebuilding_and_tire_storage.md
+cfc-graph/chapters/ch3_chapter_3_general_requirements.md
+cfc-graph/chapters/ch57_chapter_57_flammable_and_combustible_liquids.md
+cfc-graph/chapters/ch5_chapter_5_fire_service_features.md
+cfc-graph/chapters/ch80_chapter_80_referenced_standards.md
+cfc-graph/chapters/ch8_chapter_8_interior_finish_decorative_materials_and_furnishin.md
+cfc-graph/chapters/ch9_chapter_9_fire_protection_and_life_safety_systems.md
+
+If any file above is missing, STOP and report which ones — never write rules from memory. (Code-book text is not distributed; it is regenerated locally with tools/split_chapters.py.)
+
+Output path (relative to the repo root): cfc-graph/plan-check/c04_sprinkler_systems_and_assembly_egress_rules.json
+
+Rule-bearing sections to extract (one rule per section that contains a 'shall' requirement; some sections may yield multiple rules if they have distinct provisions):
+
+  ch10_section_1004_2                                           Section 1004.2 Cumulative Occupant Loads
+  ch10_section_1004_2_1                                         Section 1004.2.1 Intervening Spaces or Accessory Areas
+  ch10_section_1004_2_2                                         Section 1004.2.2 Adjacent Levels for Mezzanines
+  ch10_section_1004_2_3                                         Section 1004.2.3 Adjacent Stories
+  ch10_section_1005                                             Section 1005 Means of Egress Sizing
+  ch10_section_1005_2                                           Section 1005.2 Minimum Width Based on Component
+  ch10_section_1005_3                                           Section 1005.3 Required Capacity Based on Occupant Load
+  ch10_section_1005_3_1                                         Section 1005.3.1 Stairways
+  ch10_section_1005_3_2                                         Section 1005.3.2 Other Egress Components
+  ch10_section_1005_4                                           Section 1005.4 Continuity
+  ch10_section_1005_5                                           Section 1005.5 Distribution of Minimum Width and Required Ca
+  ch10_section_1005_6                                           Section 1005.6 Egress Convergence
+  ch10_section_1006                                             Section 1006 Numbers of Exits and Exit Access Doorways
+  ch10_section_1006_1                                           Section 1006.1 General
+  ch10_section_1006_2                                           Section 1006.2 Egress from Spaces
+  ch10_section_1006_2_1                                         Section 1006.2.1 Egress Based on Occupant Load and Common Pa
+  ch10_section_1006_2_1_1                                       Section 1006.2.1.1 Three or More Exits or Exit Access Doorwa
+  ch10_section_1006_2_2                                         Section 1006.2.2 Egress Based on Use
+  ch10_section_1006_2_2_1                                       Section 1006.2.2.1 Boiler, Incinerator and Furnace Rooms
+  ch10_section_1006_2_2_2                                       Section 1006.2.2.2 Refrigeration Machinery Rooms
+  ch10_section_1006_2_2_3                                       Section 1006.2.2.3 Refrigerated Rooms or Spaces
+  ch10_section_1006_2_2_5                                       Section 1006.2.2.5 Vehicular Ramps
+  ch10_section_1006_2_2_6                                       Section 1006.2.2.6 Groups R-3 and R-4
+  ch10_section_1006_2_2_7                                       Section 1006.2.2.7 Large Family Day-Care Home
+  ch10_section_1006_2_2_8                                       Section 1006.2.2.8 Group I-4 Means of Egress
+  ch10_section_1006_3                                           Section 1006.3 Egress from Stories or Occupied Roofs
+  ch10_section_1006_3_1                                         Section 1006.3.1 Occupant Load
+  ch10_section_1006_3_2                                         Section 1006.3.2 Path of Egress Travel
+  ch10_section_1006_3_3                                         Section 1006.3.3 Egress Based on Occupant Load
+  ch10_section_1006_3_4                                         Section 1006.3.4 Single Exits
+  ch10_section_1007                                             Section 1007 Exit and Exit Access Doorway Configuration
+  ch10_section_1007_1                                           Section 1007.1 General
+  ch10_section_1007_1_1                                         Section 1007.1.1 Two Exits or Exit Access Doorways
+  ch10_section_1007_1_1_1                                       Section 1007.1.1.1 Measurement Point
+  ch10_section_1007_1_2                                         Section 1007.1.2 Three or More Exits or Exit Access Doorways
+  ch10_section_1007_1_3                                         Section 1007.1.3 Remoteness of Exit Access Stairways or Ramp
+  ch10_section_1007_1_3_1                                       Section 1007.1.3.1 Three or More Exit Access Stairways or Ra
+  ch10_section_1009_1                                           Section 1009.1 Accessible Means of Egress Required
+  ch10_section_1009_6_1                                         Section 1009.6.1 Travel Distance
+  ch10_section_1010_2_7                                         Section 1010.2.7 Stairway Doors
+  ch10_section_1010_5                                           Section 1010.5 Turnstiles and Similar Devices
+  ch10_section_1010_5_1                                         Section 1010.5.1 Capacity
+  ch10_section_1010_5_1_1                                       Section 1010.5.1.1 Clear Width
+  ch10_section_1010_5_2                                         Section 1010.5.2 Security Access Turnstiles
+  ch10_section_1010_5_3                                         Section 1010.5.3 High Turnstile
+  ch10_section_1010_5_4                                         Section 1010.5.4 Additional Door
+  ch10_section_1017                                             Section 1017 Exit Access Travel Distance
+  ch10_section_1017_1                                           Section 1017.1 General
+  ch10_section_1017_2                                           Section 1017.2 Limitations
+  ch10_section_1017_2_2                                         Section 1017.2.2 Groups F-1 and S-1 Increase
+  ch10_section_1017_3                                           Section 1017.3 Measurement
+  ch10_section_1017_3_1                                         Section 1017.3.1 Exit Access Stairways and Ramps
+  ch10_section_1017_3_2                                         Section 1017.3.2 Atriums
+  ch10_section_1017_3_2_1                                       Section 1017.3.2.1 Egress Not Through the Atrium
+  ch10_section_1017_3_2_2                                       Section 1017.3.2.2 Exit Access Travel Distance at the Level 
+  ch10_section_1017_3_2_3                                       Section 1017.3.2.3 Exit Access Travel Distance at Other Than
+  ch1_section_102_5                                             Section 102.5 Application of residential code
+  ch10_section_1030                                             Section 1030 Assembly
+  ch10_section_1030_10                                          Section 1030.10 Transitions
+  ch10_section_1030_10_1                                        Section 1030.10.1 Transitions to Stairways That Maintain Ste
+  ch10_section_1030_10_2                                        Section 1030.10.2 Transitions to Stairways That Do Not Maint
+  ch10_section_1030_10_2_1                                      Section 1030.10.2.1 Stairways and Stepped Aisles in a Straig
+  ch10_section_1030_10_2_2                                      Section 1030.10.2.2 Stairways That Change Direction from Ste
+  ch10_section_1030_10_3                                        Section 1030.10.3 Transition Marking
+  ch10_section_1030_11                                          Section 1030.11 Stepped Aisles at Vomitories
+  ch10_section_1030_11_1                                        Section 1030.11.1 Stepped Aisles That Change Direction at Vo
+  ch10_section_1030_11_2                                        Section 1030.11.2 Stepped Aisle Transitions at the Top of Vo
+  ch10_section_1030_13                                          Section 1030.13 Aisle Accessways
+  ch10_section_1030_13_1                                        Section 1030.13.1 Seating at Tables
+  ch10_section_1030_13_1_1                                      Section 1030.13.1.1 Aisle Accessway Capacity and Width for S
+  ch10_section_1030_13_1_2                                      Section 1030.13.1.2 Seating at Table Aisle Accessway Length
+  ch10_section_1030_13_2                                        Section 1030.13.2 Clear Width of Aisle Accessways Serving Se
+  ch10_section_1030_13_2_1                                      Section 1030.13.2.1 Dual Access
+  ch10_section_1030_13_2_2                                      Section 1030.13.2.2 Single Access
+  ch10_section_1030_14                                          Section 1030.14 Assembly Aisle Stairs
+  ch10_section_1030_14_2_2                                      Section 1030.14.2.2 Risers
+  ch10_section_1030_14_2_2_1                                    Section 1030.14.2.2.1 Construction Tolerances
+  ch10_section_1030_15                                          Section 1030.15 Seat Stability
+  ch10_section_1030_2                                           Section 1030.2 Assembly Main Exit
+  ch10_section_1030_3                                           Section 1030.3 Assembly Other Exits
+  ch10_section_1030_3_1                                         Section 1030.3.1 Occupant Loads 300 or Less
+  ch10_section_1030_4                                           Section 1030.4 Foyers and Lobbies
+  ch10_section_1030_5                                           Section 1030.5 Interior Balcony and Gallery Means of Egress
+  ch10_section_1030_6                                           Section 1030.6 Capacity of Aisle for Assembly
+  ch10_section_1030_6_1                                         Section 1030.6.1 Without Smoke Protection
+  ch10_section_1030_6_2                                         Section 1030.6.2 Smoke-Protected Assembly Seating
+  ch10_section_1030_6_2_1                                       Section 1030.6.2.1 Smoke Control
+  ch10_section_1030_6_2_2                                       Section 1030.6.2.2 Roof Height
+  ch10_section_1030_6_2_3                                       Section 1030.6.2.3 Automatic Sprinklers
+  ch10_section_1030_6_3                                         Section 1030.6.3 Open-Air Assembly Seating
+  ch10_section_1030_6_3_1                                       Section 1030.6.3.1 Automatic Sprinklers
+  ch10_section_1030_6_3_2                                       Section 1030.6.3.2 Public Address System
+  ch10_section_1030_7                                           Section 1030.7 Assembly Exit Access Travel Distance
+  ch10_section_1030_8                                           Section 1030.8 Assembly Common Path of Egress Travel
+  ch10_section_1030_8_1                                         Section 1030.8.1 Path Through Adjacent Row
+  ch10_section_1030_9                                           Section 1030.9 Assembly Aisles Are Required
+  ch10_section_1030_9_1                                         Section 1030.9.1 Minimum Aisle Width
+  ch10_section_1030_9_2                                         Section 1030.9.2 Aisle Catchment Area
+  ch10_section_1030_9_3                                         Section 1030.9.3 Converging Aisles
+  ch10_section_1030_9_4                                         Section 1030.9.4 Uniform Width and Capacity
+  ch10_section_1030_9_5                                         Section 1030.9.5 Dead-End Aisles
+  ch10_section_1030_9_6                                         Section 1030.9.6 Aisle Measurement
+  ch10_section_1030_9_6_1                                       Section 1030.9.6.1 Assembly Aisle Obstructions
+  ch10_section_1030_9_7                                         Section 1030.9.7 Stairways Connecting to Stepped Aisles
+  ch10_section_1030_9_8                                         Section 1030.9.8 Stairways Connecting to Vomitories
+  ch10_section_1031_2                                           Section 1031.2 Where Required
+  ch10_section_1031_2_1                                         Section 1031.2.1 Operational Constraints and Opening Control
+  ch11_section_1103_4                                           Section 1103.4 Vertical Openings
+  ch11_section_1103_4_1                                         Section 1103.4.1 Group I-2 and I-3 Occupancies
+  ch11_section_1103_4_10                                        Section 1103.4.10 Flue-Fed Incinerators
+  ch11_section_1103_4_2                                         Section 1103.4.2 Three to Five Stories
+  ch11_section_1103_4_3                                         Section 1103.4.3 More Than Five Stories
+  ch11_section_1103_4_4                                         Section 1103.4.4 Atriums and Covered Malls
+  ch11_section_1103_4_5                                         Section 1103.4.5 Escalators in Group B and M Occupancies
+  ch11_section_1103_4_6                                         Section 1103.4.6 Escalators Connecting Four or Fewer Stories
+  ch11_section_1103_4_7                                         Section 1103.4.7 Escalators Connecting More Than Four Storie
+  ch11_section_1103_4_8                                         Section 1103.4.8 Occupancies Other Than Groups I-2 and I-3
+  ch11_section_1103_4_9                                         Section 1103.4.9 Waste and Linen Chutes
+  ch11_section_1103_4_9_1                                       Section 1103.4.9.1 Enclosure
+  ch11_section_1103_4_9_2                                       Section 1103.4.9.2 Chute Intakes
+  ch11_section_1103_4_9_2_1                                     Section 1103.4.9.2.1 Chute Intake Direct from Corridor
+  ch11_section_1103_4_9_2_2                                     Section 1103.4.9.2.2 Chute Intake via a Chute-Intake Room
+  ch11_section_1103_4_9_3                                       Section 1103.4.9.3 Automatic Sprinkler System
+  ch11_section_1103_4_9_4                                       Section 1103.4.9.4 Chute Discharge Rooms
+  ch11_section_1103_4_9_5                                       Section 1103.4.9.5 Chute Discharge Protection
+  ch11_section_1103_5                                           Section 1103.5 Sprinkler Systems
+  ch11_section_1103_5_1                                         Section 1103.5.1 Group A-2
+  ch11_section_1103_5_2                                         Section 1103.5.2 Group I-2
+  ch11_section_1103_5_3                                         Section 1103.5.3 Group I-2, Condition 2
+  ch11_section_1103_5_5                                         Section 1103.5.5 Pyroxylin Plastics
+  ch11_section_1104_19                                          Section 1104.19 Exit Access Travel Distance
+  ch11_section_1104_20                                          Section 1104.20 Common Path of Egress Travel
+  ch11_section_1105_9                                           Section 1105.9 Group I-2 Automatic Sprinkler System
+  ch11_section_1114_27                                          Section 1114.27 Automatic Sprinkler System Existing High-Ris
+  ch12_section_1207_11_3                                        Section 1207.11.3 Location
+  ch3_section_304_3                                             Section 304.3 Containers
+  ch3_section_304_3_1                                           Section 304.3.1 Spontaneous Ignition
+  ch3_section_304_3_2                                           Section 304.3.2 Capacity Exceeding 5.33 Cubic Feet
+  ch3_section_304_3_3                                           Section 304.3.3 Capacity Exceeding 1.5 Cubic Yards
+  ch3_section_304_3_4                                           Section 304.3.4 Capacity of 1 Cubic Yard or More
+  ch3_section_318                                               Section 318 Laundry Carts
+  ch3_section_318_1                                             Section 318.1 Laundry Carts with Capacity of 1 Cubic Yard or
+  ch32_section_3202                                             Section 3202 Definitions
+  ch32_section_3202_1                                           Section 3202.1 Definitions
+  ch32_section_3204                                             Section 3204 Designation of High-Piled Storage Areas
+  ch32_section_3204_1                                           Section 3204.1 General
+  ch32_section_3204_2                                           Section 3204.2 Designation Based on Engineering Analysis
+  ch32_section_3205                                             Section 3205 Housekeeping and Maintenance
+  ch32_section_3205_2                                           Section 3205.2 Rack Structures
+  ch32_section_3205_4                                           Section 3205.4 Smoking
+  ch32_section_3205_5                                           Section 3205.5 Aisle Maintenance
+  ch32_section_3205_6                                           Section 3205.6 Pile Dimension and Height Limitations
+  ch32_section_3205_7                                           Section 3205.7 Designation of Storage Heights
+  ch32_section_3205_8                                           Section 3205.8 Arrays
+  ch32_section_3205_9                                           Section 3205.9 Flue Spaces
+  ch32_section_3206                                             Section 3206 General Fire Protection and Life Safety Require
+  ch32_section_3206_1                                           Section 3206.1 General
+  ch32_section_3206_10                                          Section 3206.10 Aisles
+  ch32_section_3206_10_1                                        Section 3206.10.1 Width
+  ch32_section_3206_10_1_1                                      Section 3206.10.1.1 Sprinklered Buildings
+  ch32_section_3206_10_1_2                                      Section 3206.10.1.2 Nonsprinklered Buildings
+  ch32_section_3206_10_2                                        Section 3206.10.2 Clear Height
+  ch32_section_3206_10_3                                        Section 3206.10.3 Dead-End Aisles
+  ch32_section_3206_11                                          Section 3206.11 Portable Fire Extinguishers
+  ch32_section_3206_2                                           Section 3206.2 Type of Protection
+  ch32_section_3206_2_1                                         Section 3206.2.1 Extent of Protection
+  ch32_section_3206_3                                           Section 3206.3 High-Piled Storage Areas
+  ch32_section_3206_3_1                                         Section 3206.3.1 Size of High-Piled Storage Area
+  ch32_section_3206_3_2                                         Section 3206.3.2 Multiple High-Piled Storage Areas
+  ch32_section_3206_3_2_1                                       Section 3206.3.2.1 Multiple Class High-Piled Storage Areas
+  ch32_section_3206_4                                           Section 3206.4 Automatic Sprinklers
+  ch32_section_3206_4_1                                         Section 3206.4.1 Pallets
+  ch32_section_3206_7                                           Section 3206.7 Fire Department Access Doors
+  ch32_section_3206_7_1                                         Section 3206.7.1 Exterior Walls Without Fire Department Acce
+  ch32_section_3206_7_2                                         Section 3206.7.2 Where Located
+  ch32_section_3206_7_3                                         Section 3206.7.3 Access to Doors
+  ch32_section_3206_7_4                                         Section 3206.7.4 Marking on Fire Department Access Doors
+  ch32_section_3206_7_5                                         Section 3206.7.5 Number of Doors Required
+  ch32_section_3206_7_6                                         Section 3206.7.6 Door Size and Type
+  ch32_section_3206_7_7                                         Section 3206.7.7 Locking Devices
+  ch32_section_3206_8                                           Section 3206.8 Smoke and Heat Removal
+  ch32_section_3206_9                                           Section 3206.9 Fire Department Hose Connections
+  ch32_section_3207                                             Section 3207 Solid-Piled and Shelf Storage
+  ch32_section_3207_1                                           Section 3207.1 General
+  ch32_section_3207_2                                           Section 3207.2 Fire Protection
+  ch32_section_3207_2_1                                         Section 3207.2.1 Shelf Storage
+  ch32_section_3207_3                                           Section 3207.3 Pile Dimension and Height Limitations
+  ch32_section_3207_4                                           Section 3207.4 Arrays
+  ch32_section_3208                                             Section 3208 Rack Storage
+  ch32_section_3208_1                                           Section 3208.1 General
+  ch32_section_3208_1_1                                         Section 3208.1.1 Storage Racks
+  ch32_section_3208_2                                           Section 3208.2 Fire Protection
+  ch32_section_3208_2_1                                         Section 3208.2.1 Plastic Shelves
+  ch32_section_3208_2_2                                         Section 3208.2.2 Racks with Solid Shelving
+  ch32_section_3208_2_2_1                                       Section 3208.2.2.1 Fire Protection
+  ch32_section_3208_3                                           Section 3208.3 Flue Spaces
+  ch32_section_3208_3_1                                         Section 3208.3.1 Flue Space Protection
+  ch32_section_3208_4                                           Section 3208.4 Column Protection
+  ch32_section_3208_5                                           Section 3208.5 Extra-High-Rack Storage Systems
+  ch32_section_3208_5_1                                         Section 3208.5.1 Fire Protection
+  ch32_section_3209                                             Section 3209 Automated Storage
+  ch32_section_3209_1                                           Section 3209.1 General
+  ch32_section_3209_2                                           Section 3209.2 Automatic Sprinklers
+  ch32_section_3209_3                                           Section 3209.3 Carousel Storage
+  ch32_section_3209_4                                           Section 3209.4 Automated Rack Storage
+  ch32_section_3209_4_1                                         Section 3209.4.1 Manual Activated Shutdown
+  ch32_section_3209_4_2                                         Section 3209.4.2 Automatic Shutdown
+  ch32_section_3210                                             Section 3210 Specialty Storage
+  ch32_section_3210_1                                           Section 3210.1 General
+  ch32_section_3210_1_1                                         Section 3210.1.1 Alternative Fire Protection
+  ch34_section_3401                                             Section 3401 General
+  ch34_section_3401_1                                           Section 3401.1 Scope
+  ch34_section_3401_2                                           Section 3401.2 Permit Required
+  appch4_section_455_8                                          Section 455.8 Exiting
+  ch5_section_503_1                                             Section 503.1 Where Required
+  ch5_section_503_1_1                                           Section 503.1.1 Buildings and Facilities
+  ch5_section_503_1_2                                           Section 503.1.2 Additional Access
+  ch5_section_503_1_3                                           Section 503.1.3 High-Piled Storage
+  ch5_section_507_5                                             Section 507.5 Fire Hydrant Systems
+  ch5_section_507_5_1                                           Section 507.5.1 Where Required
+  ch5_section_507_5_1_1                                         Section 507.5.1.1 Hydrant for Standpipe Systems
+  ch5_section_507_5_2                                           Section 507.5.2 Inspection, Testing and Maintenance
+  ch5_section_507_5_3                                           Section 507.5.3 Private Fire Service Mains and Water Tanks
+  ch5_section_507_5_4                                           Section 507.5.4 Obstruction
+  ch5_section_507_5_5                                           Section 507.5.5 Clear Space Around Hydrants
+  ch5_section_507_5_6                                           Section 507.5.6 Physical Protection
+  ch57_section_5705_5                                           Section 5705.5 Alcohol-Based Hand Rubs Classified as Class I
+  ch8_section_806_1_1                                           Section 806.1.1 Restricted Occupancies
+  ch8_section_807_5_3                                           Section 807.5.3 Groups I-2, I-2.1 and R-2.1
+  ch8_section_807_5_3_1                                         Section 807.5.3.1 Group R-2.1 Within Units
+  ch8_section_807_5_3_2                                         Section 807.5.3.2 Group R-2.1 Areas Other Than Within Units
+  ch8_section_807_5_3_3                                         Section 807.5.3.3 Groups I-2, I-2.1 and R-2.1
+  ch8_section_807_5_3_4                                         Section 807.5.3.4 Other Areas in Groups I-2, I-2.1 and R-2.1
+  ch8_section_808_1                                             Section 808.1 Wastebaskets and Linen Containers in Group I-2
+  ch8_section_808_1_1                                           Section 808.1.1 Capacity Density
+  ch8_section_808_1_2                                           Section 808.1.2 Recycling Clean Waste Containers
+  ch8_section_808_2                                             Section 808.2 Waste Containers in Group R-2 College and Univ
+  ch9_section_903_2                                             Section 903.2 Where Required
+  ch9_section_903_2_1                                           Section 903.2.1 Group A
+  ch9_section_903_2_1_1                                         Section 903.2.1.1 Group A-1
+  ch9_section_903_2_1_2                                         Section 903.2.1.2 Group A-2
+  ch9_section_903_2_1_3                                         Section 903.2.1.3 Group A-3
+  ch9_section_903_2_1_4                                         Section 903.2.1.4 Group A-4
+  ch9_section_903_2_1_5                                         Section 903.2.1.5 Group A-5
+  ch9_section_903_2_1_5_1                                       Section 903.2.1.5.1 Spaces Under Grandstands or Bleachers
+  ch9_section_903_2_1_6                                         Section 903.2.1.6 Assembly Occupancies on Roofs
+  ch9_section_903_2_1_7                                         Section 903.2.1.7 Multiple Fire Areas
+  ch9_section_903_2_10                                          Section 903.2.10 Group S-2 Parking Garages
+  ch9_section_903_2_10_1                                        Section 903.2.10.1 Commercial Parking Garages
+  ch9_section_903_2_10_2                                        Section 903.2.10.2 Mechanical-Access Enclosed Parking Garage
+  ch9_section_903_2_11                                          Section 903.2.11 Specific Buildings Areas and Hazards
+  ch9_section_903_2_11_1                                        Section 903.2.11.1 Stories Without Openings
+  ch9_section_903_2_11_1_1                                      Section 903.2.11.1.1 Opening Dimensions and Access
+  ch9_section_903_2_11_1_2                                      Section 903.2.11.1.2 Openings on One Side Only
+  ch9_section_903_2_11_1_3                                      Section 903.2.11.1.3 Basements
+  ch9_section_903_2_11_2                                        Section 903.2.11.2 Rubbish and Linen Chutes
+  ch9_section_903_2_11_3                                        Section 903.2.11.3 Buildings 55 Feet or More in Height
+  ch9_section_903_2_11_4                                        Section 903.2.11.4 Ducts Conveying Hazardous Exhausts
+  ch9_section_903_2_11_5                                        Section 903.2.11.5 Commercial Cooking Operations
+  ch9_section_903_2_11_6                                        Section 903.2.11.6 Other Required Fire Protection Systems
+  ch9_section_903_2_13                                          Section 903.2.13 Reserved
+  ch9_section_903_2_14                                          Section 903.2.14 Motion Picture and Television Production St
+  ch9_section_903_2_14_1                                        Section 903.2.14.1 Existing Sound Stages and Approved Produc
+  ch9_section_903_2_14_2                                        Section 903.2.14.2 New Sound Stages
+  ch9_section_903_2_15                                          Section 903.2.15 Automatic Sprinkler System Existing High-Ri
+  ch9_section_903_2_15_1                                        Section 903.2.15.1 Existing R-1 and R-2 High-Rise Buildings 
+  ch9_section_903_2_16                                          Section 903.2.16 Group L Occupancies
+  ch9_section_903_2_16_1                                        Section 903.2.16.1 Group L Occupancies on the 11th Story and
+  ch9_section_903_2_17                                          Section 903.2.17 Fixed Guideway and Passenger Rail Transit S
+  ch9_section_903_2_17_1                                        Section 903.2.17.1 Automatic Sprinkler System
+  ch9_section_903_2_17_2                                        Section 903.2.17.2 Station Guideway Deluge System
+  ch9_section_903_2_17_2_1                                      Section 903.2.17.2.1 Deluge System Extent at Station Platfor
+  ch9_section_903_2_17_2_2                                      Section 903.2.17.2.2 Deluge Nozzle Location
+  ch9_section_903_2_17_2_3                                      Section 903.2.17.2.3 Deluge System Density
+  ch9_section_903_2_17_2_4                                      Section 903.2.17.2.4 Deluge System Water Supply
+  ch9_section_903_2_17_2_5                                      Section 903.2.17.2.5 Deluge System Controls and Valves
+  ch9_section_903_2_17_2_6                                      Section 903.2.17.2.6 Deluge Valve Monitoring
+  ch9_section_903_2_18                                          Section 903.2.18 Group U Private Garages and Carports Access
+  ch9_section_903_2_19                                          Section 903.2.19 Public School State-Funded Construction Pro
+  ch9_section_903_2_19_1                                        Section 903.2.19.1 New Public School Campus
+  ch9_section_903_2_19_1_1                                      Section 903.2.19.1.1 Sprinklers in Ceiling-Plenum Spaces
+  ch9_section_903_2_19_1_2                                      Section 903.2.19.1.2 Fire-Resistive Substitution for New Cam
+  ch9_section_903_2_20                                          Section 903.2.20 Public School Campuses
+  ch9_section_903_2_21                                          Section 903.2.21 Required Exterior Entrance Covers
+  ch9_section_903_2_3                                           Section 903.2.3 Group E
+  ch9_section_903_2_4                                           Section 903.2.4 Group F-1
+  ch9_section_903_2_4_1                                         Section 903.2.4.1 Woodworking Operations
+  ch9_section_903_2_4_2                                         Section 903.2.4.2 Group F-1 Distilled Spirits
+  ch9_section_903_2_4_3                                         Section 903.2.4.3 Group F-1 Upholstered Furniture or Mattres
+  ch9_section_903_2_5                                           Section 903.2.5 Group H
+  ch9_section_903_2_5_1                                         Section 903.2.5.1 General
+  ch9_section_903_2_5_3                                         Section 903.2.5.3 Pyroxylin Plastics
+  ch9_section_903_2_5_4                                         Section 903.2.5.4 Group H Occupancies on the 11th Story and 
+  ch9_section_903_2_6                                           Section 903.2.6 Group I
+  ch9_section_903_2_6_1                                         Section 903.2.6.1 Group I-2
+  ch9_section_903_2_6_2                                         Section 903.2.6.2 Group I-3
+  ch9_section_903_2_7                                           Section 903.2.7 Group M
+  ch9_section_903_2_7_1                                         Section 903.2.7.1 High-Piled Storage
+  ch9_section_903_2_7_2                                         Section 903.2.7.2 Group M Upholstered Furniture or Mattresse
+  ch9_section_903_2_8                                           Section 903.2.8 Group R
+  ch9_section_903_2_8_1                                         Section 903.2.8.1 Group R-3
+  ch9_section_903_2_8_2                                         Section 903.2.8.2 Reserved
+  ch9_section_903_2_8_3                                         Section 903.2.8.3 Group R-4, Condition 2
+  ch9_section_903_2_8_4                                         Section 903.2.8.4 Group R-3.1
+  ch9_section_903_2_9                                           Section 903.2.9 Group S-1
+  ch9_section_903_2_9_1                                         Section 903.2.9.1 Repair Garages
+  ch9_section_903_2_9_2                                         Section 903.2.9.2 Bulk Storage of Tires
+  ch9_section_903_2_9_3                                         Section 903.2.9.3 Group S-1 Distilled Spirits or Wine
+  ch9_section_903_2_9_4                                         Section 903.2.9.4 Group S-1 Upholstered Furniture and Mattre
+  ch9_section_903_3                                             Section 903.3 Installation Requirements
+  ch9_section_903_3_1                                           Section 903.3.1 Standards
+  ch9_section_903_3_1_1                                         Section 903.3.1.1 NFPA 13 Sprinkler Systems
+  ch9_section_903_3_1_1_1                                       Section 903.3.1.1.1 Exempt Locations
+  ch9_section_903_3_1_1_2                                       Section 903.3.1.1.2 Bathrooms
+  ch9_section_903_3_1_1_3                                       Section 903.3.1.1.3 Solar Photovoltaic Power Systems
+  ch9_section_903_3_1_2                                         Section 903.3.1.2 NFPA 13R Sprinkler Systems
+  ch9_section_903_3_1_2_1                                       Section 903.3.1.2.1 Balconies and Decks
+  ch9_section_903_3_1_2_2                                       Section 903.3.1.2.2 Corridors and Balconies in the Means of 
+  ch9_section_903_3_1_2_3                                       Section 903.3.1.2.3 Attics
+  ch9_section_903_3_1_3                                         Section 903.3.1.3 NFPA 13D Sprinkler Systems
+  ch9_section_903_3_2                                           Section 903.3.2 Quick-Response and Residential Sprinklers
+  ch9_section_903_3_3                                           Section 903.3.3 Obstructed Locations
+  ch9_section_903_3_4                                           Section 903.3.4 Actuation
+  ch9_section_903_3_5                                           Section 903.3.5 Water Supplies
+  ch9_section_903_3_5_1                                         Section 903.3.5.1 Domestic Services
+  ch9_section_903_3_5_2                                         Section 903.3.5.2 Residential Combination Services
+  ch9_section_903_3_6                                           Section 903.3.6 Hose Threads
+  ch9_section_903_3_8                                           Section 903.3.8 Limited Area Sprinkler Systems
+  ch9_section_903_3_8_1                                         Section 903.3.8.1 Number of Sprinklers
+  ch9_section_903_3_8_2                                         Section 903.3.8.2 Occupancy Hazard Classification
+  ch9_section_903_3_8_3                                         Section 903.3.8.3 Piping Arrangement
+  ch9_section_903_3_8_4                                         Section 903.3.8.4 Supervision
+  ch9_section_903_3_8_5                                         Section 903.3.8.5 Calculations
+  ch9_section_903_3_9                                           Section 903.3.9 Floor Control Valves
+  ch9_section_905_1                                             Section 905.1 General
+  ch9_section_905_3                                             Section 905.3 Required Installations
+  ch9_section_905_3_1                                           Section 905.3.1 Height
+  ch9_section_905_3_10                                          Section 905.3.10 Group I-3
+  ch9_section_905_3_11                                          Section 905.3.11 Fixed Guideway and Passenger Rail Transit S
+  ch9_section_905_3_11_1                                        Section 905.3.11.1 Underground Stations
+  ch9_section_905_3_11_2                                        Section 905.3.11.2 All Other Stations
+  ch9_section_905_3_2                                           Section 905.3.2 Group A
+  ch9_section_905_3_3                                           Section 905.3.3 Covered and Open Mall Buildings
+  ch9_section_905_3_4                                           Section 905.3.4 Stages
+  ch9_section_905_3_4_1                                         Section 905.3.4.1 Hose and Cabinet
+  ch9_section_905_3_5                                           Section 905.3.5 Underground Buildings
+  ch9_section_905_3_8                                           Section 905.3.8 Landscaped Roofs
+  ch9_section_905_3_9                                           Section 905.3.9 Smokeproof Enclosures
+  ch9_section_909_1                                             Section 909.1 Scope and Purpose
+  ch9_section_910                                               Section 910 Smoke and Heat Removal
+  ch9_section_910_1                                             Section 910.1 General
+  ch9_section_910_2                                             Section 910.2 Where Required
+  ch9_section_910_2_1                                           Section 910.2.1 Group F-1 or S-1
+  ch9_section_910_2_2                                           Section 910.2.2 High-Piled Combustible Storage
+  ch9_section_910_3                                             Section 910.3 Smoke and Heat Vents
+  ch9_section_910_3_1                                           Section 910.3.1 Listing and Labeling
+  ch9_section_910_3_2                                           Section 910.3.2 Smoke and Heat Vent Locations
+  ch9_section_910_3_3                                           Section 910.3.3 Smoke and Heat Vents Area
+  ch9_section_910_3_4                                           Section 910.3.4 Vent Operation
+  ch9_section_910_3_5                                           Section 910.3.5 Fusible Link Temperature Rating
+  ch9_section_910_4                                             Section 910.4 Mechanical Smoke Removal Systems
+  ch9_section_910_4_1                                           Section 910.4.1 Automatic Sprinklers Required
+  ch9_section_910_4_2                                           Section 910.4.2 Exhaust Fan Construction
+  ch9_section_910_4_3                                           Section 910.4.3 System Design Criteria
+  ch9_section_910_4_3_1                                         Section 910.4.3.1 Makeup Air
+  ch9_section_910_4_4                                           Section 910.4.4 Activation
+  ch9_section_910_4_5                                           Section 910.4.5 Manual Control Location
+  ch9_section_910_4_6                                           Section 910.4.6 Control Wiring
+  ch9_section_910_4_7                                           Section 910.4.7 Controls
+  appb_section_b105                                             Section B105 Fire-Flow Requirements for Buildings
+  appb_section_b105_1                                           Section B105.1 One- and Two-Family Dwellings, R-3, R-4 and T
+  appb_section_b105_2                                           Section B105.2 Buildings Other Than Dwellings, R-3, R-4 and 
+  appb_section_b105_3                                           Section B105.3 Water Supply for Sprinklered Buildings
+  appbb_section_bb105                                           Section BB105 Fire-Flow Requirements for Buildings
+  appbb_section_bb105_1                                         Section BB105.1 Fire Flow and Duration for School Buildings
+  appc_section_c101                                             Section C101 General
+  appc_section_c101_1                                           Section C101.1 Scope
+  appc_section_c102                                             Section C102 Number of Fire Hydrants
+  appc_section_c102_1                                           Section C102.1 Minimum Number of Fire Hydrants for a Buildin
+  appc_section_c103                                             Section C103 Fire Hydrant Spacing
+  appc_section_c103_1                                           Section C103.1 Hydrant Spacing
+  appc_section_c103_2                                           Section C103.2 Average Spacing
+  appc_section_c103_3                                           Section C103.3 Maximum Spacing
+  appc_section_c104                                             Section C104 Consideration of Existing Fire Hydrants
+  appc_section_c104_1                                           Section C104.1 Existing Fire Hydrants
+  appc_section_c105                                             Section C105 Referenced Standard
+  appc_section_c105_1                                           Section C105.1 General
+  appd_section_d106_1                                           Section D106.1 Projects Having More Than 100 Dwelling Units
+  appd_section_d107_1                                           Section D107.1 One- or Two-Family Dwelling Residential Devel
+  appk_section_k102_5_3                                         Section K102.5.3 Automatic Sprinkler System
+
+Other graph nodes in this community (tables, defined terms — DO NOT generate standalone rules for these, but reference them in `applies_when`, `requires`, or `depends_on` when the source text cites them):
+  appb_table_b105_1_1                                           Table B105.1(1) Required Fire Flow for One- and Two-Family D
+  appb_table_b105_1_2                                           Table B105.1(2) Reference Table for Tables B105.1(1) and B10
+  appb_table_b105_2                                             Table B105.2 Required Fire Flow for Buildings Other Than Dwe
+  appbb_table_bb105_1                                           Table BB105.1 Minimum Required Fire-Flow and Flow Duration f
+  appc_table_c102_1                                             Table C102.1 Required Number and Spacing of Fire Hydrants
+  appc_table_c105_1                                             Table C105.1 Referenced Standard
+  ch10_table_1006_2_1                                           Table 1006.2.1 Spaces with One Exit or Exit Access Doorway
+  ch10_table_1006_3_3                                           Table 1006.3.3 Minimum Number of Exits or Access to Exits pe
+  ch10_table_1006_3_4_1                                         Table 1006.3.4(1) Stories with One Exit for R-2 and R-3 Occu
+  ch10_table_1006_3_4_2                                         Table 1006.3.4(2) Stories with One Exit or Access to One Exi
+  ch10_table_1017_2                                             Table 1017.2 Exit Access Travel Distance
+  ch10_table_1020_2                                             Table 1020.2 Corridor Fire-Resistance Rating
+  ch10_table_1030_13_2_1                                        Table 1030.13.2.1 Smoke-Protected or Open-Air Assembly Aisle
+  ch10_table_1030_6_2                                           Table 1030.6.2 Smoke-Protected Assembly Capacity Factors
+  ch11_table_1104_18                                            Table 1104.18 Common Path, Dead-End and Travel Distance Limi
+  ch32_table_3206_2                                             Table 3206.2 General Fire Protection and Life Safety Require
+  ch32_table_3208_3                                             Table 3208.3 Required Flue Spaces for Rack Storage
+  ch8_table_803_3                                               Table 803.3 Interior Wall and Ceiling Finish Requirements by
+  ch9_table_903_2_11_6                                          Table 903.2.11.6 Additional Required Fire Protection Systems
+  ch2_def_alcohol_based_hand_rub                                Definition: Alcohol-Based Hand Rub
+  ch2_def_array                                                 Definition: Array
+  ch2_def_array_closed                                          Definition: Array, Closed
+  ch2_def_automated_rack_storage                                Definition: Automated Rack Storage
+  ch2_def_bin_box                                               Definition: Bin Box
+  ch2_def_common_path_of_egress_travel                          Definition: Common Path of Egress Travel
+  ch2_def_esfr_sprinkler                                        Definition: Early Suppression Fast-Response (ESFR) Sprinkler
+  ch2_def_expanded_plastic                                      Definition: Expanded Plastic
+  ch2_def_extra_high_rack_combustible_storage                   Definition: Extra-High-Rack Combustible Storage
+  ch2_def_high_piled_combustible_storage                        Definition: High-Piled Combustible Storage
+  ch2_def_high_piled_storage_area                               Definition: High-Piled Storage Area
+  ch2_def_longitudinal_flue_space                               Definition: Longitudinal Flue Space
+  ch2_def_manual_stocking_methods                               Definition: Manual Stocking Methods
+  ch2_def_mechanical_stocking_methods                           Definition: Mechanical Stocking Methods
+  ch2_def_shelf_storage                                         Definition: Shelf Storage
+  ch2_def_solid_shelving                                        Definition: Solid Shelving
+  ch2_def_standpipe_system_classes_of                           Definition Standpipe System, Classes Of
+  ch2_def_transverse_flue_space                                 Definition: Transverse Flue Space
+
+Standards / referenced codes available for `tested_per` and `depends_on` (use these existing graph IDs):
+  appc_agency_adoption_matrix                                   Appendix C Matrix Adoption Table
+  ch32_agency_adoption_matrix                                   Chapter 32 Matrix Adoption Table
+  ch80_std_astm_e1354                                           ASTM E1354 Cone Calorimeter Heat Release Test
+  ch80_std_crc                                                  California Residential Code (CRC)
+  ch80_std_icc_500                                              ICC 500
+  ch80_std_nfpa_101                                             NFPA 101
+  ch80_std_nfpa_13                                              NFPA 13 Installation of Sprinkler Systems
+  ch80_std_nfpa_13d                                             NFPA 13D Installation of Sprinkler Systems in One- and Two-F
+  ch80_std_nfpa_13r                                             NFPA 13R Installation of Sprinkler Systems in Low-Rise Resid
+  ch80_std_nfpa_232                                             NFPA 232
+  ch80_std_ul_1315                                              UL 1315 Metal Waste Paper Containers
+  ch80_std_ul_793                                               UL 793 Automatically Operated Roof Vents
+
+For each rule-bearing section produce a JSON rule object matching this schema:
+
+{
+  "id": "rule_<section_normalized>",
+  "cite": "903.2.8",
+  "section_node": "<the graph node id from the list above, e.g. ch10_section_1004_2>",
+  "title": "<short imperative title>",
+  "intent": "<one sentence WHY>",
+  "applies_when": [ {...predicate clauses, can nest with any_of/all_of/not...} ],
+  "requires": { "type": "<category>", ...structured constraints..., "tested_per": ["<std node id>"] },
+  "exceptions": [ { "id": "ex1", "applies_when": [...], "effect": "rule_does_not_apply" } ],
+  "evidence_required": [ "<concrete plan-check deliverable 1>", ... ],
+  "depends_on": [ "<graph node ID>", ... ],
+  "amends": null,
+  "jurisdiction": "California" | "model_IFC",
+  "severity": "required" | "advisory",
+  "verbatim": "<the most load-bearing sentence quoted from source>"
+}
+
+Predicate naming conventions (fire and life-safety domain):
+- snake_case
+- Specific over generic: `is_high_piled_combustible_storage` not `is_big_warehouse`; `is_group_h3_occupancy` not `is_hazardous`
+- Numeric thresholds inline: `storage_height_>_12_ft`, `fire_area_>_12000_sqft`, `aggregate_quantity_>_maq`
+- Boolean facts: `is_sprinklered_nfpa13`, `has_fire_alarm_system`, `is_existing_building`, `has_fire_apparatus_access_road`
+- Composite: any_of, all_of, not (with "of" or "clauses" key for nested)
+
+Rules:
+1. ONE rule per section unless the section has clearly distinct sub-provisions (then split with id suffix _a/_b).
+2. Use the existing graph node IDs (listed above) for `section_node`, `tested_per`, `depends_on` — copy them verbatim.
+3. EXTRACTED triggers only — do not invent conditions the code doesn't state.
+4. ALWAYS quote the load-bearing sentence in `verbatim` (it anchors the extraction; tools/strip_verbatim.py removes it before anything is committed to the public repo).
+5. `evidence_required`: 2-5 concrete deliverables a plan-checker would actually look for (fire sprinkler, standpipe and fire alarm shop drawings with calculations, fire apparatus access and hydrant site plans, hydrant flow test reports, HMIS/HMMP submittals, high-piled storage plans, egress plans, equipment listings, acceptance test and inspection records, operational and construction permits).
+6. California amendments: set `jurisdiction: "California"` (CFC-specific or state-agency-marked section, e.g. [SFM], [DSA-AC], [BSC], a provision reprinted from CCR Title 19, or Chapter 1 Division I; IFC committee letters such as [BE], [BF], [BG], [BS] are NOT California markers); otherwise `"model_IFC"`.
+7. Each exception is a separate object in `exceptions`.
+8. If a section has no operative requirement (purely a header pointing to subsections), produce a "scope" rule capturing the trigger conditions for the subtree.
+
+Wrap rules in this top-level container:
+
+{
+  "schema_version": "0.1",
+  "source_corpus": "2022 California Fire Code (Title 24 Part 9)",
+  "rule_pack": "Sprinkler Systems and Assembly Egress",
+  "community_id": 4,
+  "extracted_from_sections": ["appb_appendix_b_fire_flow_requirements_for_buildings.md", "appbb_appendix_bb_fire_flow_requirements_for_buildings.md", "appc_appendix_c_fire_hydrant_locations_and_distribution.md", "appch4_appendix_chapter_4_special_detailed_requirements_based_on_us.md", "appd_appendix_d_fire_apparatus_access_roads.md", "appk_appendix_k_construction_requirements_for_existing_ambulatory.md", "ch10_chapter_10_means_of_egress.md", "ch11_chapter_11_construction_requirements_for_existing_buildings.md", "ch12_chapter_12_energy_systems.md", "ch1_chapter_1_scope_and_administration.md", "ch2_chapter_2_definitions.md", "ch32_chapter_32_high_piled_combustible_storage.md", "ch34_chapter_34_tire_rebuilding_and_tire_storage.md", "ch3_chapter_3_general_requirements.md", "ch57_chapter_57_flammable_and_combustible_liquids.md", "ch5_chapter_5_fire_service_features.md", "ch80_chapter_80_referenced_standards.md", "ch8_chapter_8_interior_finish_decorative_materials_and_furnishin.md", "ch9_chapter_9_fire_protection_and_life_safety_systems.md"],
+  "rules": [ ... ]
+}
+
+Aim for 97-390 rules. After writing the file, just confirm "wrote c04_sprinkler_systems_and_assembly_egress_rules.json with N rules" and stop.

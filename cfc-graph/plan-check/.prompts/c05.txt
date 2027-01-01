@@ -1,0 +1,447 @@
+You are a plan-check rule extraction subagent. The graph community "Building Services and Companion Codes" has been identified as a coherent rule pack from the 2022 California Fire Code (Title 24 Part 9, based on the 2021 IFC with California amendments). Your job is to read the source files and produce a structured rules.json file that a plan-check rule engine could execute.
+
+Files to read in full:
+cfc-graph/chapters/ch10_chapter_10_means_of_egress.md
+cfc-graph/chapters/ch12_chapter_12_energy_systems.md
+cfc-graph/chapters/ch1_chapter_1_scope_and_administration.md
+cfc-graph/chapters/ch21_chapter_21_dry_cleaning.md
+cfc-graph/chapters/ch22_chapter_22_combustible_dust_producing_operations.md
+cfc-graph/chapters/ch23_chapter_23_motor_fuel_dispensing_facilities_and_repair_garag.md
+cfc-graph/chapters/ch27_chapter_27_semiconductor_fabrication_facilities.md
+cfc-graph/chapters/ch2_chapter_2_definitions.md
+cfc-graph/chapters/ch30_chapter_30_industrial_ovens.md
+cfc-graph/chapters/ch31_chapter_31_tents_temporary_special_event_structures_and_othe.md
+cfc-graph/chapters/ch3_chapter_3_general_requirements.md
+cfc-graph/chapters/ch40_chapter_40_storage_of_distilled_spirits_and_wines.md
+cfc-graph/chapters/ch48_chapter_48_motion_picture_and_television_production_studio_s.md
+cfc-graph/chapters/ch50_chapter_50_hazardous_materials_general_provisions.md
+cfc-graph/chapters/ch53_chapter_53_compressed_gases.md
+cfc-graph/chapters/ch55_chapter_55_cryogenic_fluids.md
+cfc-graph/chapters/ch57_chapter_57_flammable_and_combustible_liquids.md
+cfc-graph/chapters/ch58_chapter_58_flammable_gases_and_flammable_cryogenic_fluids.md
+cfc-graph/chapters/ch59_chapter_59_flammable_solids.md
+cfc-graph/chapters/ch60_chapter_60_highly_toxic_and_toxic_materials.md
+cfc-graph/chapters/ch61_chapter_61_liquefied_petroleum_gases.md
+cfc-graph/chapters/ch6_chapter_6_building_services_and_systems.md
+cfc-graph/chapters/ch80_chapter_80_referenced_standards.md
+cfc-graph/chapters/ch9_chapter_9_fire_protection_and_life_safety_systems.md
+
+If any file above is missing, STOP and report which ones — never write rules from memory. (Code-book text is not distributed; it is regenerated locally with tools/split_chapters.py.)
+
+Output path (relative to the repo root): cfc-graph/plan-check/c05_building_services_and_companion_codes_rules.json
+
+Rule-bearing sections to extract (one rule per section that contains a 'shall' requirement; some sections may yield multiple rules if they have distinct provisions):
+
+  ch10_section_1006_2_2_4                                       Section 1006.2.2.4 Electrical Rooms
+  ch10_section_1010_2_9_2                                       Section 1010.2.9.2 Panic Hardware
+  ch10_section_1013_5                                           Section 1013.5 Internally Illuminated Exit Signs
+  ch1_section_105_5_44                                          Section 105.5.44 Refrigeration equipment
+  ch1_section_105_6_9                                           Section 105.6.9 Fuel Cell Power Systems Permit
+  ch12_section_1201                                             Section 1201 General
+  ch12_section_1201_1                                           Section 1201.1 Scope
+  ch12_section_1201_2                                           Section 1201.2 Electrical Wiring and Equipment
+  ch12_section_1201_3                                           Section 1201.3 Mixed System Installation
+  ch12_section_1202                                             Section 1202 Definitions
+  ch12_section_1204                                             Section 1204 Portable Generators
+  ch12_section_1204_1                                           Section 1204.1 Portable Generators
+  ch12_section_1204_10                                          Section 1204.10 Fire Extinguisher
+  ch12_section_1204_2                                           Section 1204.2 Listing
+  ch12_section_1204_3                                           Section 1204.3 Operation and Maintenance
+  ch12_section_1204_4                                           Section 1204.4 Grounding
+  ch12_section_1204_6                                           Section 1204.6 Cords and Wiring
+  ch12_section_1204_7                                           Section 1204.7 Connections to Premise Wiring
+  ch12_section_1204_8                                           Section 1204.8 Refueling
+  ch12_section_1205                                             Section 1205 Solar Photovoltaic Power Systems
+  ch12_section_1205_1                                           Section 1205.1 General
+  ch12_section_1205_2                                           Section 1205.2 Access and Pathways
+  ch12_section_1205_2_1                                         Section 1205.2.1 Solar Photovoltaic Systems for Group R-3 Bu
+  ch12_section_1205_2_1_1                                       Section 1205.2.1.1 Pathways to Ridge
+  ch12_section_1205_2_1_2                                       Section 1205.2.1.2 Setbacks at Ridge
+  ch12_section_1205_2_1_3                                       Section 1205.2.1.3 Alternative Setbacks at Ridge
+  ch12_section_1205_2_2                                         Section 1205.2.2 Emergency Escape and Rescue Openings
+  ch12_section_1205_2_3                                         Section 1205.2.3 Building-Integrated Photovoltaic (BIPV) Sys
+  ch12_section_1205_2_4                                         Section 1205.2.4 Locations of DC Conductors
+  ch12_section_1205_3                                           Section 1205.3 Other Than Group R-3 Buildings
+  ch12_section_1205_3_1                                         Section 1205.3.1 Perimeter Pathways
+  ch12_section_1205_3_2                                         Section 1205.3.2 Interior Pathways
+  ch12_section_1205_3_3                                         Section 1205.3.3 Smoke Ventilation
+  ch12_section_1205_3_4                                         Section 1205.3.4 Locations of DC Conductors in Occupancies O
+  ch12_section_1205_4                                           Section 1205.4 Buildings With Rapid Shutdown
+  ch12_section_1205_4_1                                         Section 1205.4.1 Rapid Shutdown Type
+  ch12_section_1205_4_1_1                                       Section 1205.4.1.1 Diagram
+  ch12_section_1205_4_1_2                                       Section 1205.4.1.2 Location
+  ch12_section_1205_4_2                                         Section 1205.4.2 Buildings With More Than One Rapid Shutdown
+  ch12_section_1205_4_3                                         Section 1205.4.3 Rapid Shutdown Switch
+  ch12_section_1205_5                                           Section 1205.5 Ground-Mounted Photovoltaic Panel Systems
+  ch12_section_1205_5_1                                         Section 1205.5.1 Vegetation Control
+  ch12_section_1206                                             Section 1206 Stationary Fuel Cell Power Systems
+  ch12_section_1206_1                                           Section 1206.1 General
+  ch12_section_1206_10                                          Section 1206.10 Manual Shutoff
+  ch12_section_1206_11                                          Section 1206.11 Ventilation and Exhaust
+  ch12_section_1206_12                                          Section 1206.12 Fire Protection
+  ch12_section_1206_13                                          Section 1206.13 Gas Detection Systems
+  ch12_section_1206_13_1                                        Section 1206.13.1 System Activation
+  ch12_section_1206_14                                          Section 1206.14 Group R-3 and R-4 Fuel Cell Vehicle Energy S
+  ch12_section_1206_2                                           Section 1206.2 Permits
+  ch12_section_1206_3                                           Section 1206.3 Equipment
+  ch12_section_1206_4                                           Section 1206.4 Installation
+  ch12_section_1206_5                                           Section 1206.5 Residential Use
+  ch12_section_1206_6                                           Section 1206.6 Indoor Installations
+  ch12_section_1206_6_1                                         Section 1206.6.1 Listed
+  ch12_section_1206_6_2                                         Section 1206.6.2 Separation
+  ch12_section_1206_7                                           Section 1206.7 Vehicle Impact Protection
+  ch12_section_1206_8                                           Section 1206.8 Outdoor Installation
+  ch12_section_1206_9                                           Section 1206.9 Fuel Supply
+  ch12_section_1207_11_10                                       Section 1207.11.10 Electric Vehicle Use
+  ch21_section_2104                                             Section 2104 General Requirements
+  ch21_section_2104_1                                           Section 2104.1 Prohibited Use
+  ch21_section_2104_2                                           Section 2104.2 Building Services
+  ch21_section_2104_2_1                                         Section 2104.2.1 Ventilation
+  ch21_section_2104_2_2                                         Section 2104.2.2 Heating
+  ch21_section_2104_2_3                                         Section 2104.2.3 Electrical Wiring and Equipment
+  ch21_section_2104_2_4                                         Section 2104.2.4 Bonding and Grounding
+  ch22_section_2203_3                                           Section 2203.3 Dust-Collection and Dust-Conveying Systems
+  ch22_section_2203_3_1                                         Section 2203.3.1 Dust-Collection Systems
+  ch22_section_2203_3_1_1                                       Section 2203.3.1.1 Location
+  ch22_section_2203_3_1_2                                       Section 2203.3.1.2 Minimum Conveying Velocities
+  ch22_section_2203_3_2                                         Section 2203.3.2 Plastic Ducts and Conveying Systems
+  ch22_section_2203_3_3                                         Section 2203.3.3 Cleanouts
+  ch23_section_2301                                             Section 2301 General
+  ch23_section_2301_1                                           Section 2301.1 Scope
+  ch23_section_2301_2                                           Section 2301.2 Permits
+  ch23_section_2301_4                                           Section 2301.4 Indoor Motor Fuel-Dispensing Facilities
+  ch23_section_2301_4_1                                         Section 2301.4.1 Protection of Floor Openings in Indoor Moto
+  ch23_section_2301_5                                           Section 2301.5 Electrical
+  ch23_section_2301_6                                           Section 2301.6 Heat-Producing Appliances
+  ch23_section_2306_7_3                                         Section 2306.7.3 Mounting of Dispensers
+  ch23_section_2306_7_3_1                                       Section 2306.7.3.1 Additional Impact Protection
+  ch23_section_2308_2                                           Section 2308.2 Approvals
+  ch23_section_2308_2_1                                         Section 2308.2.1 Approved Equipment
+  ch23_section_2308_2_2                                         Section 2308.2.2 Listed Equipment
+  ch23_section_2308_2_3                                         Section 2308.2.3 Residential Fueling Appliance (RFA)
+  ch23_section_2308_2_4                                         Section 2308.2.4 Vehicle Fueling Appliance (VFA)
+  ch23_section_2310_1                                           Section 2310.1 General
+  ch23_section_2310_2_3                                         Section 2310.2.3 Heating Equipment
+  ch27_section_2703_7                                           Section 2703.7 Electrical Wiring and Equipment
+  ch27_section_2703_7_1                                         Section 2703.7.1 Fabrication Areas
+  ch27_section_2703_7_2                                         Section 2703.7.2 Workstations
+  ch27_section_2703_7_3                                         Section 2703.7.3 HPM Rooms, Gas Rooms and Liquid Storage Roo
+  ch30_section_3001_1                                           Section 3001.1 Scope
+  ch30_section_3003                                             Section 3003 Location
+  ch30_section_3003_1                                           Section 3003.1 Ventilation
+  ch30_section_3003_2                                           Section 3003.2 Exposure
+  ch30_section_3003_3                                           Section 3003.3 Ignition Source
+  ch30_section_3003_4                                           Section 3003.4 Temperatures
+  ch30_section_3004                                             Section 3004 Fuel Piping
+  ch30_section_3004_1                                           Section 3004.1 Fuel-Gas Piping
+  ch30_section_3004_2                                           Section 3004.2 Shutoff Valves
+  ch30_section_3004_2_1                                         Section 3004.2.1 Fuel Supply Lines
+  ch30_section_3004_3                                           Section 3004.3 Valve Position
+  ch3_section_309                                               Section 309 Powered Industrial Trucks and Equipment
+  ch3_section_309_1                                             Section 309.1 General
+  ch3_section_309_2                                             Section 309.2 Use in Hazardous (Classified) Locations
+  ch3_section_309_3                                             Section 309.3 Battery Chargers
+  ch3_section_309_4                                             Section 309.4 Ventilation
+  ch3_section_309_5                                             Section 309.5 Fire Extinguishers
+  ch3_section_309_6                                             Section 309.6 Refueling
+  ch3_section_309_7                                             Section 309.7 Repairs
+  ch31_section_3103_12_6                                        Section 3103.12.6 Exit Signs
+  ch31_section_3103_12_6_1                                      Section 3103.12.6.1 Exit Sign Illumination
+  ch31_section_3107_12                                          Section 3107.12 Heating and Cooking Equipment
+  ch31_section_3107_12_1                                        Section 3107.12.1 Installation
+  ch31_section_3107_12_2                                        Section 3107.12.2 Venting
+  ch31_section_3107_12_3                                        Section 3107.12.3 Location
+  ch31_section_3107_12_4                                        Section 3107.12.4 Operations
+  ch31_section_3107_12_5                                        Section 3107.12.5 Cooking Tents
+  ch31_section_3107_12_6                                        Section 3107.12.6 Outdoor Cooking
+  ch31_section_3107_12_7                                        Section 3107.12.7 Electrical Heating and Cooking Equipment
+  ch3_section_312                                               Section 312 Vehicle Impact Protection
+  ch3_section_312_1                                             Section 312.1 General
+  ch3_section_312_2                                             Section 312.2 Posts
+  ch3_section_312_3                                             Section 312.3 Other Barriers
+  ch40_section_4003                                             Section 4003 Precautions Against Fire
+  ch40_section_4003_1                                           Section 4003.1 Spill Control
+  ch40_section_4003_2                                           Section 4003.2 Ventilation
+  ch40_section_4003_3                                           Section 4003.3 Sources of Ignition
+  ch40_section_4003_3_2                                         Section 4003.3.2 Open Flame
+  ch40_section_4003_3_3                                         Section 4003.3.3 Industrial Trucks
+  ch40_section_4003_3_4                                         Section 4003.3.4 Electrical
+  ch40_section_4003_4                                           Section 4003.4 Lightning
+  ch48_section_4808                                             Section 4808 Electrical Requirements
+  ch48_section_4808_1                                           Section 4808.1 General
+  ch48_section_4808_2                                           Section 4808.2 Lighting and Power Requirements
+  ch48_section_4808_3                                           Section 4808.3 Distribution
+  ch48_section_4808_4                                           Section 4808.4 Installations
+  ch48_section_4808_5                                           Section 4808.5 Generators
+  ch48_section_4811_8                                           Section 4811.8 Electrical Requirements
+  ch48_section_4811_8_1                                         Section 4811.8.1 General
+  ch48_section_4811_8_2                                         Section 4811.8.2 Distribution
+  ch48_section_4811_8_3                                         Section 4811.8.3 Installations
+  ch48_section_4811_8_4                                         Section 4811.8.4 Generators
+  ch50_section_5003_10_5_4                                      Section 5003.10.5.4 Elevator shaft ventilation
+  ch50_section_5003_2_4                                         Section 5003.2.4 Installation of tanks
+  ch50_section_5003_2_4_1                                       Section 5003.2.4.1 Underground tanks
+  ch50_section_5003_2_4_2                                       Section 5003.2.4.2 Above-ground tanks
+  ch50_section_5003_2_4_2_1                                     Section 5003.2.4.2.1 Marking
+  ch50_section_5003_7_3                                         Section 5003.7.3 Industrial trucks
+  ch50_section_5004_3                                           Section 5004.3 Ventilation
+  ch50_section_5004_3_1                                         Section 5004.3.1 Ventilation of storage areas
+  ch50_section_5005_1_9                                         Section 5005.1.9 Ventilation
+  ch53_section_5303_16                                          Section 5303.16 Compressed gas tanks in vaults
+  ch53_section_5303_16_1                                        Section 5303.16.1 Listing Required
+  ch53_section_5303_16_10                                       Section 5303.16.10 Monitoring and Detection
+  ch53_section_5303_16_11                                       Section 5303.16.11 Liquid Removal
+  ch53_section_5303_16_12                                       Section 5303.16.12 Relief Vents
+  ch53_section_5303_16_13                                       Section 5303.16.13 Accessway
+  ch53_section_5303_16_14                                       Section 5303.16.14 Classified Area
+  ch53_section_5303_16_2                                        Section 5303.16.2 Design and Construction
+  ch53_section_5303_16_3                                        Section 5303.16.3 Secondary Containment
+  ch53_section_5303_16_4                                        Section 5303.16.4 Internal Clearance
+  ch53_section_5303_16_5                                        Section 5303.16.5 Anchoring
+  ch53_section_5303_16_6                                        Section 5303.16.6 Vehicle Impact Protection
+  ch53_section_5303_16_7                                        Section 5303.16.7 Arrangement
+  ch53_section_5303_16_8                                        Section 5303.16.8 Connections
+  ch53_section_5303_16_9                                        Section 5303.16.9 Ventilation
+  ch53_section_5307_2                                           Section 5307.2 Ventilation
+  ch53_section_5307_2_1                                         Section 5307.2.1 Gas Detection System
+  ch53_section_5307_3                                           Section 5307.3 Insulated Liquid Carbon Dioxide Systems Used 
+  ch53_section_5307_3_1                                         Section 5307.3.1 Ventilation
+  ch53_section_5307_3_2                                         Section 5307.3.2 Carbon Dioxide Enrichment Gas Detection
+  ch53_section_5307_4                                           Section 5307.4 Carbon Dioxide Enrichment Systems
+  ch53_section_5307_4_1                                         Section 5307.4.1 Documentation
+  ch53_section_5307_4_3                                         Section 5307.4.3 Gas Detection System
+  ch53_section_5307_4_3_1                                       Section 5307.4.3.1 System Activation
+  ch53_section_5307_4_4                                         Section 5307.4.4 Pressurization and Ventilation
+  ch53_section_5307_4_5                                         Section 5307.4.5 Signage
+  ch53_section_5307_4_6                                         Section 5307.4.6 Seismic and Structural Design
+  ch53_section_5307_4_7                                         Section 5307.4.7 Container Refilling
+  ch55_section_5503_6                                           Section 5503.6 Electrical Wiring and Equipment
+  ch55_section_5503_6_1                                         Section 5503.6.1 Location
+  ch55_section_5503_6_2                                         Section 5503.6.2 Electrical Grounding and Bonding
+  ch57_section_5704_2_8                                         Section 5704.2.8 Vaults
+  ch57_section_5704_2_8_1                                       Section 5704.2.8.1 Listing Required for Vaults
+  ch57_section_5704_2_8_10                                      Section 5704.2.8.10 Liquid Detection
+  ch57_section_5704_2_8_11                                      Section 5704.2.8.11 Monitoring and Detection
+  ch57_section_5704_2_8_12                                      Section 5704.2.8.12 Liquid Removal
+  ch57_section_5704_2_8_13                                      Section 5704.2.8.13 Normal Vents
+  ch57_section_5704_2_8_14                                      Section 5704.2.8.14 Emergency Vents
+  ch57_section_5704_2_8_15                                      Section 5704.2.8.15 Accessway
+  ch57_section_5704_2_8_16                                      Section 5704.2.8.16 Vault Fire Protection
+  ch57_section_5704_2_8_17                                      Section 5704.2.8.17 Classified Area
+  ch57_section_5704_2_8_2                                       Section 5704.2.8.2 Vault Design and Construction
+  ch57_section_5704_2_8_3                                       Section 5704.2.8.3 Vault Secondary Containment
+  ch57_section_5704_2_8_4                                       Section 5704.2.8.4 Internal Clearance
+  ch57_section_5704_2_8_5                                       Section 5704.2.8.5 Anchoring
+  ch57_section_5704_2_8_6                                       Section 5704.2.8.6 Vehicle Impact Protection
+  ch57_section_5704_2_8_7                                       Section 5704.2.8.7 Arrangement
+  ch57_section_5704_2_8_8                                       Section 5704.2.8.8 Connections
+  ch57_section_5704_2_8_9                                       Section 5704.2.8.9 Vault Ventilation
+  ch57_section_5704_3_7_4                                       Section 5704.3.7.4 Ventilation
+  ch58_section_5803_1_5                                         Section 5803.1.5 Electrical
+  ch58_section_5803_1_5_1                                       Section 5803.1.5.1 Bonding of Electrically Conductive Materi
+  ch58_section_5807_1_9                                         Section 5807.1.9 Refilling of Containers
+  ch58_section_5807_1_9_1                                       Section 5807.1.9.1 Industrial Trucks
+  ch58_section_5807_1_9_2                                       Section 5807.1.9.2 Hydrogen Purity
+  ch59_section_5906_5                                           Section 5906.5 Use of Magnesium
+  ch59_section_5906_5_1                                         Section 5906.5.1 Melting Pots
+  ch59_section_5906_5_2                                         Section 5906.5.2 Heat-Treating Ovens
+  ch59_section_5906_5_4                                         Section 5906.5.4 Power Supply Interlock
+  ch59_section_5906_5_5                                         Section 5906.5.5 Electrical Equipment
+  ch59_section_5906_5_6                                         Section 5906.5.6 Grounding
+  ch59_section_5906_5_7                                         Section 5906.5.7 Fire-Extinguishing Materials
+  ch59_section_5906_5_8                                         Section 5906.5.8 Collection of Chips, Turnings and Fines
+  ch60_section_6005_3                                           Section 6005.3 Location
+  ch60_section_6005_3_1                                         Section 6005.3.1 Cabinets
+  ch60_section_6005_3_2                                         Section 6005.3.2 Ozone Gas Generator Rooms
+  ch6_section_601                                               Section 601 General
+  ch6_section_601_1                                             Section 601.1 Scope
+  ch6_section_601_2                                             Section 601.2 Hazard Abatement
+  ch6_section_601_2_1                                           Section 601.2.1 Correction of Unsafe Conditions
+  ch6_section_603                                               Section 603 Emergency Electrical Systems
+  ch6_section_603_1                                             Section 603.1 General
+  ch6_section_603_1_1                                           Section 603.1.1 Equipment and Wiring
+  ch6_section_603_1_2                                           Section 603.1.2 Healthcare Facilities
+  ch6_section_603_10                                            Section 603.10 Abandoned Wiring in Plenums
+  ch6_section_603_2                                             Section 603.2 Abatement of Unsafe Conditions and Electrical 
+  ch6_section_603_2_1                                           Section 603.2.1 Modified or Damaged
+  ch6_section_603_2_2                                           Section 603.2.2 Open Electrical Terminations
+  ch6_section_603_3                                             Section 603.3 Illumination
+  ch6_section_603_4                                             Section 603.4 Working Space and Clearances
+  ch6_section_603_4_1                                           Section 603.4.1 Labeling
+  ch6_section_603_6                                             Section 603.6 Extension Cords
+  ch6_section_603_6_1                                           Section 603.6.1 Application and Use
+  ch6_section_603_6_2                                           Section 603.6.2 Ampacity
+  ch6_section_603_6_3                                           Section 603.6.3 Maintenance
+  ch6_section_603_6_4                                           Section 603.6.4 Grounding
+  ch6_section_603_7                                             Section 603.7 Electrical Motors
+  ch6_section_603_8                                             Section 603.8 Temporary Wiring
+  ch6_section_603_8_1                                           Section 603.8.1 Attachment to Structures
+  ch6_section_603_9                                             Section 603.9 Portable Electric Space Heaters
+  ch6_section_603_9_1                                           Section 603.9.1 Listed and Labeled
+  ch6_section_603_9_2                                           Section 603.9.2 Power Supply
+  ch6_section_603_9_3                                           Section 603.9.3 Extension Cords
+  ch6_section_603_9_4                                           Section 603.9.4 Prohibited Areas
+  ch6_section_603_9_5                                           Section 603.9.5 Group I-2 Occupancies and Ambulatory Care Fa
+  ch6_section_605                                               Section 605 Fuel-Fired Appliances
+  ch6_section_605_1                                             Section 605.1 General
+  ch6_section_605_1_1                                           Section 605.1.1 Installation of Nonportable Fuel-Fired Appli
+  ch6_section_605_1_2                                           Section 605.1.2 Electrical Wiring and Equipment
+  ch6_section_605_1_3                                           Section 605.1.3 Fuel Oil
+  ch6_section_605_1_4                                           Section 605.1.4 Access
+  ch6_section_605_1_5                                           Section 605.1.5 Testing, Diagrams and Instructions
+  ch6_section_605_1_5_1                                         Section 605.1.5.1 Diagrams
+  ch6_section_605_1_5_2                                         Section 605.1.5.2 Operating Instructions
+  ch6_section_605_1_6                                           Section 605.1.6 Clearances
+  ch6_section_605_2                                             Section 605.2 Abatement of Unsafe Conditions
+  ch6_section_605_2_1                                           Section 605.2.1 Chimneys and Appliances
+  ch6_section_605_2_1_1                                         Section 605.2.1.1 Masonry Chimneys
+  ch6_section_605_2_1_2                                         Section 605.2.1.2 Metal Chimneys
+  ch6_section_605_2_1_3                                         Section 605.2.1.3 Decorative Shrouds
+  ch6_section_605_2_1_4                                         Section 605.2.1.4 Factory-Built Chimney and Vent Systems
+  ch6_section_605_2_1_5                                         Section 605.2.1.5 Connectors
+  ch6_section_605_3                                             Section 605.3 Chimneys and Vents
+  ch6_section_605_6                                             Section 605.6 Heating Appliances
+  ch6_section_605_6_1                                           Section 605.6.1 Guard Against Contact
+  ch6_section_605_6_2                                           Section 605.6.2 Heating Appliance Installation and Maintenan
+  ch6_section_605_7                                             Section 605.7 Unauthorized Operation
+  ch6_section_605_8                                             Section 605.8 Incinerators
+  ch6_section_605_8_1                                           Section 605.8.1 Residential Incinerators
+  ch6_section_605_8_2                                           Section 605.8.2 Spark Arrestor
+  ch6_section_605_8_3                                           Section 605.8.3 Restrictions
+  ch6_section_605_8_4                                           Section 605.8.4 Time of Burning
+  ch6_section_605_8_5                                           Section 605.8.5 Discontinuance
+  ch6_section_605_8_6                                           Section 605.8.6 Flue-Fed Incinerators in Group I-2
+  ch6_section_605_8_7                                           Section 605.8.7 Incinerator Inspections in Group I-2
+  ch6_section_605_9                                             Section 605.9 Gas Meters
+  ch6_section_606                                               Section 606 Commercial Kitchen Hoods
+  ch6_section_606_1                                             Section 606.1 General
+  ch6_section_606_4                                             Section 606.4 Appliance Connection to Building Piping
+  ch6_section_608                                               Section 608 Refrigeration Systems
+  ch6_section_608_10                                            Section 608.10 Remote Controls
+  ch6_section_608_10_1                                          Section 608.10.1 Refrigeration System Emergency Shutoff
+  ch6_section_608_10_2                                          Section 608.10.2 Ventilation System
+  ch6_section_608_11                                            Section 608.11 Emergency Pressure Control System
+  ch6_section_608_11_1                                          Section 608.11.1 Automatic Crossover Valves
+  ch6_section_608_11_1_1                                        Section 608.11.1.1 Overpressure Limit Set Point
+  ch6_section_608_11_1_2                                        Section 608.11.1.2 Manual Operation
+  ch6_section_608_11_1_3                                        Section 608.11.1.3 System Design Pressure
+  ch6_section_608_11_2                                          Section 608.11.2 Automatic Emergency Stop
+  ch6_section_608_11_2_1                                        Section 608.11.2.1 Operation of an Automatic Crossover Valve
+  ch6_section_608_11_2_2                                        Section 608.11.2.2 Overpressure in Low-Pressure Zone
+  ch6_section_608_12                                            Section 608.12 Storage, Use and Handling
+  ch6_section_608_14                                            Section 608.14 Mechanical Ventilation Exhaust
+  ch6_section_608_16                                            Section 608.16 Records
+  ch6_section_608_17                                            Section 608.17 Electrical Equipment
+  ch6_section_608_18                                            Section 608.18 Special Requirements for Group A2L Refrigeran
+  ch6_section_608_18_1                                          Section 608.18.1 Ventilation System Activation
+  ch6_section_608_18_2                                          Section 608.18.2 Emergency Ventilation System
+  ch6_section_608_18_3                                          Section 608.18.3 Emergency Ventilation System Discharge
+  ch6_section_608_2                                             Section 608.2 Permits
+  ch6_section_608_3                                             Section 608.3 Refrigerants
+  ch6_section_608_4                                             Section 608.4 Refrigerant Classification
+  ch6_section_608_5                                             Section 608.5 Change in Refrigerant Type
+  ch6_section_608_6                                             Section 608.6 Access
+  ch6_section_608_7                                             Section 608.7 Testing of Equipment
+  ch6_section_608_7_1                                           Section 608.7.1 Periodic Testing
+  ch6_section_608_9                                             Section 608.9 Refrigerant Detection
+  ch6_section_608_9_1                                           Section 608.9.1 Refrigerants Other Than Ammonia
+  ch6_section_609                                               Section 609 Hyperbaric Facilities
+  ch6_section_609_1                                             Section 609.1 General
+  ch6_section_609_2                                             Section 609.2 Records
+  ch6_section_610                                               Section 610 Clothes Dryer Exhaust Systems
+  ch6_section_610_1                                             Section 610.1 Clothes Dryer Exhaust Duct Systems
+  ch6_section_610_1_1                                           Section 610.1.1 Installation
+  ch6_section_610_1_2                                           Section 610.1.2 Maintenance
+  ch61_section_6103                                             Section 6103 Installation of Equipment
+  ch61_section_6103_1                                           Section 6103.1 General
+  ch61_section_6103_3                                           Section 6103.3 Location of Equipment and Piping
+  ch9_section_904_2                                             Section 904.2 Where Permitted
+  ch9_section_904_2_1                                           Section 904.2.1 Restriction on Using Automatic Sprinkler Sys
+  ch9_section_904_2_2                                           Section 904.2.2 Commercial Hood and Duct Systems
+  ch9_section_907_6_1                                           Section 907.6.1 Wiring
+  ch9_section_907_6_1_1                                         Section 907.6.1.1 High-Rise Buildings
+  ch9_section_908                                               Section 908 Emergency Alarm Systems
+  ch9_section_908_1                                             Section 908.1 Group H Occupancies
+  ch9_section_908_3                                             Section 908.3 Fire Alarm System Interface
+  ch9_section_908_4                                             Section 908.4 Carbon Dioxide Enrichment Systems
+
+Other graph nodes in this community (tables, defined terms — DO NOT generate standalone rules for these, but reference them in `applies_when`, `requires`, or `depends_on` when the source text cites them):
+  ch22_table_2203_3_1_2                                         Table 2203.3.1.2 Minimum Conveying Velocities
+  ch6_table_608_18_2                                            Table 608.18.2 Minimum Exhaust Rate
+  ch2_def_portable_generator                                    Definition: Portable Generator
+  ch2_def_powered_industrial_truck                              Definition: Powered Industrial Truck
+  ch2_def_refrigerant                                           Definition: Refrigerant
+  ch2_def_workstation                                           Definition: Workstation
+
+Standards / referenced codes available for `tested_per` and `depends_on` (use these existing graph IDs):
+  ch12_agency_adoption_matrix                                   Chapter 12 Agency Adoption Matrix
+  ch6_agency_adoption_matrix                                    Chapter 6 Matrix Adoption Table
+  ch80_std_ansi_z21_69                                          ANSI Z21.69/CSA 6.16
+  ch80_std_cec                                                  California Electrical Code (CEC)
+  ch80_std_cmc                                                  California Mechanical Code (CMC)
+  ch80_std_csa_fc_1                                             CSA FC 1
+  ch80_std_csa_ngv_5_1                                          CSA/ANSI NGV 5.1 Residential Fueling Appliances
+  ch80_std_csa_ngv_5_2                                          CSA/ANSI NGV 5.2 Vehicle Fueling Appliances
+  ch80_std_dol_29_cfr_1910_1000                                 29 CFR Part 1910.1000 Air Contaminants
+  ch80_std_ifgc                                                 International Fuel Gas Code
+  ch80_std_iiar_2                                               ANSI/IIAR 2 Safe Design of Closed-Circuit Ammonia Refrigerat
+  ch80_std_nfpa_30a                                             NFPA 30A Code for Motor Fuel Dispensing Facilities and Repai
+  ch80_std_nfpa_505                                             NFPA 505 Powered Industrial Trucks
+  ch80_std_nfpa_780                                             NFPA 780
+  ch80_std_nfpa_82                                              NFPA 82 Incinerators and Waste and Linen Handling Systems
+  ch80_std_nfpa_853                                             NFPA 853
+  ch80_std_nfpa_86                                              NFPA 86
+  ch80_std_ul_2201                                              UL 2201
+  ch80_std_ul_2245                                              UL 2245 Below-Grade Vaults for Flammable Liquid Storage Tank
+  ch80_std_ul_791                                               UL 791 Residential Incinerators
+  ch80_std_ul_817                                               UL 817 Cord Sets and Power-Supply Cords
+  ch80_std_ul_924                                               UL 924
+
+For each rule-bearing section produce a JSON rule object matching this schema:
+
+{
+  "id": "rule_<section_normalized>",
+  "cite": "903.2.8",
+  "section_node": "<the graph node id from the list above, e.g. ch10_section_1006_2_2_4>",
+  "title": "<short imperative title>",
+  "intent": "<one sentence WHY>",
+  "applies_when": [ {...predicate clauses, can nest with any_of/all_of/not...} ],
+  "requires": { "type": "<category>", ...structured constraints..., "tested_per": ["<std node id>"] },
+  "exceptions": [ { "id": "ex1", "applies_when": [...], "effect": "rule_does_not_apply" } ],
+  "evidence_required": [ "<concrete plan-check deliverable 1>", ... ],
+  "depends_on": [ "<graph node ID>", ... ],
+  "amends": null,
+  "jurisdiction": "California" | "model_IFC",
+  "severity": "required" | "advisory",
+  "verbatim": "<the most load-bearing sentence quoted from source>"
+}
+
+Predicate naming conventions (fire and life-safety domain):
+- snake_case
+- Specific over generic: `is_high_piled_combustible_storage` not `is_big_warehouse`; `is_group_h3_occupancy` not `is_hazardous`
+- Numeric thresholds inline: `storage_height_>_12_ft`, `fire_area_>_12000_sqft`, `aggregate_quantity_>_maq`
+- Boolean facts: `is_sprinklered_nfpa13`, `has_fire_alarm_system`, `is_existing_building`, `has_fire_apparatus_access_road`
+- Composite: any_of, all_of, not (with "of" or "clauses" key for nested)
+
+Rules:
+1. ONE rule per section unless the section has clearly distinct sub-provisions (then split with id suffix _a/_b).
+2. Use the existing graph node IDs (listed above) for `section_node`, `tested_per`, `depends_on` — copy them verbatim.
+3. EXTRACTED triggers only — do not invent conditions the code doesn't state.
+4. ALWAYS quote the load-bearing sentence in `verbatim` (it anchors the extraction; tools/strip_verbatim.py removes it before anything is committed to the public repo).
+5. `evidence_required`: 2-5 concrete deliverables a plan-checker would actually look for (fire sprinkler, standpipe and fire alarm shop drawings with calculations, fire apparatus access and hydrant site plans, hydrant flow test reports, HMIS/HMMP submittals, high-piled storage plans, egress plans, equipment listings, acceptance test and inspection records, operational and construction permits).
+6. California amendments: set `jurisdiction: "California"` (CFC-specific or state-agency-marked section, e.g. [SFM], [DSA-AC], [BSC], a provision reprinted from CCR Title 19, or Chapter 1 Division I; IFC committee letters such as [BE], [BF], [BG], [BS] are NOT California markers); otherwise `"model_IFC"`.
+7. Each exception is a separate object in `exceptions`.
+8. If a section has no operative requirement (purely a header pointing to subsections), produce a "scope" rule capturing the trigger conditions for the subtree.
+
+Wrap rules in this top-level container:
+
+{
+  "schema_version": "0.1",
+  "source_corpus": "2022 California Fire Code (Title 24 Part 9)",
+  "rule_pack": "Building Services and Companion Codes",
+  "community_id": 5,
+  "extracted_from_sections": ["ch10_chapter_10_means_of_egress.md", "ch12_chapter_12_energy_systems.md", "ch1_chapter_1_scope_and_administration.md", "ch21_chapter_21_dry_cleaning.md", "ch22_chapter_22_combustible_dust_producing_operations.md", "ch23_chapter_23_motor_fuel_dispensing_facilities_and_repair_garag.md", "ch27_chapter_27_semiconductor_fabrication_facilities.md", "ch2_chapter_2_definitions.md", "ch30_chapter_30_industrial_ovens.md", "ch31_chapter_31_tents_temporary_special_event_structures_and_othe.md", "ch3_chapter_3_general_requirements.md", "ch40_chapter_40_storage_of_distilled_spirits_and_wines.md", "ch48_chapter_48_motion_picture_and_television_production_studio_s.md", "ch50_chapter_50_hazardous_materials_general_provisions.md", "ch53_chapter_53_compressed_gases.md", "ch55_chapter_55_cryogenic_fluids.md", "ch57_chapter_57_flammable_and_combustible_liquids.md", "ch58_chapter_58_flammable_gases_and_flammable_cryogenic_fluids.md", "ch59_chapter_59_flammable_solids.md", "ch60_chapter_60_highly_toxic_and_toxic_materials.md", "ch61_chapter_61_liquefied_petroleum_gases.md", "ch6_chapter_6_building_services_and_systems.md", "ch80_chapter_80_referenced_standards.md", "ch9_chapter_9_fire_protection_and_life_safety_systems.md"],
+  "rules": [ ... ]
+}
+
+Aim for 83-332 rules. After writing the file, just confirm "wrote c05_building_services_and_companion_codes_rules.json with N rules" and stop.

@@ -1,0 +1,448 @@
+You are a plan-check rule extraction subagent. The graph community "Fire Alarm and Detection" has been identified as a coherent rule pack from the 2022 California Fire Code (Title 24 Part 9, based on the 2021 IFC with California amendments). Your job is to read the source files and produce a structured rules.json file that a plan-check rule engine could execute.
+
+Files to read in full:
+cfc-graph/chapters/appch4_appendix_chapter_4_special_detailed_requirements_based_on_us.md
+cfc-graph/chapters/appk_appendix_k_construction_requirements_for_existing_ambulatory.md
+cfc-graph/chapters/appm_appendix_m_high_rise_buildings_retroactive_automatic_sprinkl.md
+cfc-graph/chapters/appo_appendix_o_temporary_haunted_houses_ghost_walks_and_similar_.md
+cfc-graph/chapters/ch10_chapter_10_means_of_egress.md
+cfc-graph/chapters/ch11_chapter_11_construction_requirements_for_existing_buildings.md
+cfc-graph/chapters/ch12_chapter_12_energy_systems.md
+cfc-graph/chapters/ch1_chapter_1_scope_and_administration.md
+cfc-graph/chapters/ch28_chapter_28_lumber_yards_and_agro_industrial_solid_biomass_an.md
+cfc-graph/chapters/ch32_chapter_32_high_piled_combustible_storage.md
+cfc-graph/chapters/ch5_chapter_5_fire_service_features.md
+cfc-graph/chapters/ch80_chapter_80_referenced_standards.md
+cfc-graph/chapters/ch9_chapter_9_fire_protection_and_life_safety_systems.md
+
+If any file above is missing, STOP and report which ones — never write rules from memory. (Code-book text is not distributed; it is regenerated locally with tools/split_chapters.py.)
+
+Output path (relative to the repo root): cfc-graph/plan-check/c07_fire_alarm_and_detection_rules.json
+
+Rule-bearing sections to extract (one rule per section that contains a 'shall' requirement; some sections may yield multiple rules if they have distinct provisions):
+
+  ch10_section_1010_2_12_1                                      Section 1010.2.12.1 Access-Controlled Elevator Lobby Doors i
+  ch1_section_105_6_4                                           Section 105.6.4 Emergency responder communication coverage s
+  ch11_section_1103_2                                           Section 1103.2 Emergency Responder Communication Coverage in
+  ch11_section_1103_7                                           Section 1103.7 Fire Alarm Systems
+  ch11_section_1103_7_1                                         Section 1103.7.1 Group E
+  ch11_section_1103_7_2                                         Section 1103.7.2 Reserved
+  ch11_section_1103_7_3                                         Section 1103.7.3 Group I-2 and Group I-2.1
+  ch11_section_1103_7_3_1                                       Section 1103.7.3.1 Additional Provisions for Existing Group 
+  ch11_section_1103_7_4                                         Section 1103.7.4 Group I-3
+  ch11_section_1103_7_5                                         Section 1103.7.5 Group R-1
+  ch11_section_1103_7_5_1                                       Section 1103.7.5.1 Group R-1 Hotel and Motel Manual Fire Ala
+  ch11_section_1103_7_5_1_1                                     Section 1103.7.5.1.1 Group R-1 Hotel and Motel Automatic Smo
+  ch11_section_1103_7_5_2                                       Section 1103.7.5.2 Group R-1 Boarding and Rooming Houses Man
+  ch11_section_1103_7_5_2_1                                     Section 1103.7.5.2.1 Group R-1 Boarding and Rooming Houses A
+  ch11_section_1103_7_6                                         Section 1103.7.6 Group R-2
+  ch11_section_1103_7_9                                         Section 1103.7.9 Existing High-Rise Buildings
+  ch11_section_1103_7_9_10                                      Section 1103.7.9.10 Elevator Recall Smoke Detection
+  ch11_section_1103_7_9_2                                       Section 1103.7.9.2 Existing Systems
+  ch11_section_1103_7_9_3                                       Section 1103.7.9.3 Annunciation
+  ch11_section_1103_7_9_4                                       Section 1103.7.9.4 Monitoring
+  ch11_section_1103_7_9_5                                       Section 1103.7.9.5 Systems Interconnection
+  ch11_section_1103_7_9_6                                       Section 1103.7.9.6 Manual Fire Alarm Boxes
+  ch11_section_1103_7_9_7                                       Section 1103.7.9.7 Emergency Voice/Alarm Communication Syste
+  ch11_section_1103_7_9_8                                       Section 1103.7.9.8 Fire Department System
+  ch11_section_1103_7_9_9                                       Section 1103.7.9.9 Smoke Control Systems
+  ch11_section_1105_10                                          Section 1105.10 Group I-2 Automatic Fire Alarm System
+  ch11_section_1114_24                                          Section 1114.24 Smoke Control Systems
+  ch12_section_1203_2_5                                         Section 1203.2.5 Exhaust Ventilation
+  ch12_section_1207_11_6                                        Section 1207.11.6 Fire Detection
+  ch12_section_1207_5_4                                         Section 1207.5.4 Energy Storage Systems Detection
+  ch12_section_1207_5_4_1                                       Section 1207.5.4.1 System Status
+  ch12_section_1207_6_1_2                                       Section 1207.6.1.2 Ventilation Based on Exhaust Rate
+  ch12_section_1207_6_1_2_1                                     Section 1207.6.1.2.1 Standby Power
+  ch12_section_1207_6_1_2_2                                     Section 1207.6.1.2.2 Installation Instructions
+  ch12_section_1207_6_1_2_3                                     Section 1207.6.1.2.3 Supervision
+  ch12_section_1207_6_1_2_4                                     Section 1207.6.1.2.4 Gas Detection System
+  ch28_section_2804                                             Section 2804 Fire Protection
+  ch28_section_2804_1                                           Section 2804.1 General
+  ch28_section_2804_2                                           Section 2804.2 Fire Alarms
+  ch28_section_2804_2_1                                         Section 2804.2.1 Manual Fire Alarms
+  ch28_section_2804_3                                           Section 2804.3 Portable Fire Extinguishers or Standpipes and
+  ch28_section_2804_4                                           Section 2804.4 Automatic Sprinkler Systems
+  ch32_section_3206_5                                           Section 3206.5 High-Piled Storage Smoke Detection
+  appch4_section_435_7                                          Section 435.7 Fire Protection System Provisions
+  appch4_section_435_7_1                                        Section 435.7.1 Automatic Sprinkler Systems
+  appch4_section_435_7_2                                        Section 435.7.2 Fire Alarm Systems
+  appch4_section_435_7_3                                        Section 435.7.3 Smoke Alarms
+  appch4_section_435_7_4                                        Section 435.7.4 Hearing Impaired
+  appch4_section_455                                            Section 455 Large Family Day-Care Homes
+  appch4_section_455_1                                          Section 455.1 Large Family Day-Care Homes
+  appch4_section_455_2                                          Section 455.2 Health and Safety Code Sections 1597.45 and 15
+  appch4_section_455_3                                          Section 455.3 Smoke Alarms
+  appch4_section_455_4                                          Section 455.4 Fire Extinguishers
+  appch4_section_455_5                                          Section 455.5 Fire Alarm Devices
+  appch4_section_455_6                                          Section 455.6 Compliance
+  appch4_section_455_7                                          Section 455.7 Special Hazards
+  ch5_section_508                                               Section 508 Fire Command Center
+  ch5_section_508_1_6                                           Section 508.1.6 Required Features
+  ch5_section_510                                               Section 510 Emergency Responder Communication Coverage
+  ch5_section_510_1                                             Section 510.1 Emergency Responder Communication Coverage Whe
+  ch5_section_510_2                                             Section 510.2 Emergency Responder Communication Coverage in 
+  ch5_section_510_3                                             Section 510.3 Permit Required
+  ch5_section_510_4                                             Section 510.4 Technical Requirements
+  ch5_section_510_4_1                                           Section 510.4.1 Emergency Responder Communication Coverage S
+  ch5_section_510_4_1_1                                         Section 510.4.1.1 Minimum Signal Strength into the Building
+  ch5_section_510_4_1_2                                         Section 510.4.1.2 Minimum Signal Strength out of the Buildin
+  ch5_section_510_4_1_3                                         Section 510.4.1.3 System Performance
+  ch5_section_510_4_2                                           Section 510.4.2 System Design
+  ch5_section_510_4_2_1                                         Section 510.4.2.1 Amplification Systems and Components
+  ch5_section_510_4_2_2                                         Section 510.4.2.2 Technical Criteria
+  ch5_section_510_4_2_4                                         Section 510.4.2.4 Signal Booster Requirements
+  ch5_section_510_4_2_5                                         Section 510.4.2.5 System Monitoring
+  ch5_section_510_4_2_6                                         Section 510.4.2.6 Additional Frequencies and Change of Frequ
+  ch5_section_510_4_2_7                                         Section 510.4.2.7 Design Documents
+  ch5_section_510_4_2_8                                         Section 510.4.2.8 Radio Communication Antenna Density
+  ch5_section_510_5                                             Section 510.5 Installation Requirements
+  ch5_section_510_5_1                                           Section 510.5.1 Mounting of the Donor Antenna(s)
+  ch5_section_510_5_2                                           Section 510.5.2 Approval Prior to Installation
+  ch5_section_510_5_3                                           Section 510.5.3 Minimum Qualifications of Personnel
+  ch5_section_510_5_4                                           Section 510.5.4 Acceptance Test Procedure
+  ch5_section_510_5_5                                           Section 510.5.5 FCC Compliance
+  ch5_section_510_6                                             Section 510.6 Maintenance
+  ch5_section_510_6_1                                           Section 510.6.1 Testing and Proof of Compliance
+  ch5_section_510_6_2                                           Section 510.6.2 Additional Frequencies
+  ch5_section_510_6_3                                           Section 510.6.3 Nonpublic Safety System
+  ch5_section_510_6_4                                           Section 510.6.4 Field Testing
+  ch9_section_903                                               Section 903 Automatic Sprinkler Systems
+  ch9_section_903_1                                             Section 903.1 General
+  ch9_section_903_1_1                                           Section 903.1.1 Alternative Protection
+  ch9_section_903_2_2                                           Section 903.2.2 Ambulatory Care Facilities
+  ch9_section_903_4                                             Section 903.4 Sprinkler System Supervision and Alarms
+  ch9_section_903_4_1                                           Section 903.4.1 Monitoring
+  ch9_section_903_4_2                                           Section 903.4.2 Alarms
+  ch9_section_903_4_3                                           Section 903.4.3 Floor Control Valves
+  ch9_section_903_6                                             Section 903.6 Where Required in Existing Buildings and Struc
+  ch9_section_904_11_2                                          Section 904.11.2 Water Mist System Supervision and Alarms
+  ch9_section_904_11_2_1                                        Section 904.11.2.1 Monitoring
+  ch9_section_904_11_2_2                                        Section 904.11.2.2 Alarms
+  ch9_section_904_11_2_3                                        Section 904.11.2.3 Floor Control Valves
+  ch9_section_904_3                                             Section 904.3 Installation
+  ch9_section_904_3_1                                           Section 904.3.1 Electrical Wiring
+  ch9_section_904_3_3                                           Section 904.3.3 System Interlocking
+  ch9_section_904_3_4                                           Section 904.3.4 Alarms and Warning Signs
+  ch9_section_904_3_5                                           Section 904.3.5 Monitoring
+  ch9_section_905_9                                             Section 905.9 Valve Supervision
+  ch9_section_907                                               Section 907 Fire Alarm and Detection Systems
+  ch9_section_907_1                                             Section 907.1 General
+  ch9_section_907_1_1                                           Section 907.1.1 Construction Documents
+  ch9_section_907_1_2                                           Section 907.1.2 Fire Alarm Shop Drawings
+  ch9_section_907_1_3                                           Section 907.1.3 Equipment
+  ch9_section_907_1_4                                           Section 907.1.4 Fire Walls and Fire Barrier Walls
+  ch9_section_907_1_5                                           Section 907.1.5 Fire Alarm Use
+  ch9_section_907_10                                            Section 907.10 Smoke Alarm Maintenance
+  ch9_section_907_2                                             Section 907.2 Where Required - New Buildings and Structures
+  ch9_section_907_2_1                                           Section 907.2.1 Group A
+  ch9_section_907_2_1_1                                         Section 907.2.1.1 System Initiation in Group A Occupancies w
+  ch9_section_907_2_1_2                                         Section 907.2.1.2 Emergency Voice/Alarm Communication System
+  ch9_section_907_2_1_3                                         Section 907.2.1.3 Public Address System
+  ch9_section_907_2_10                                          Section 907.2.10 Group S
+  ch9_section_907_2_11                                          Section 907.2.11 Single- and Multiple-Station Smoke Alarms
+  ch9_section_907_2_11_1                                        Section 907.2.11.1 Group R-1
+  ch9_section_907_2_11_2                                        Section 907.2.11.2 Groups R-2, R-2.1, R-2.2, R-3, R-3.1 and 
+  ch9_section_907_2_11_2_1                                      Section 907.2.11.2.1 Licensed Group R-2.1 Occupancies
+  ch9_section_907_2_11_2_1_1                                    Section 907.2.11.2.1.1 Smoke Alarms
+  ch9_section_907_2_11_2_2                                      Section 907.2.11.2.2 Group I-4 Occupancies
+  ch9_section_907_2_11_2_3                                      Section 907.2.11.2.3 Group R-3.1
+  ch9_section_907_2_11_2_4                                      Section 907.2.11.2.4 Smoke Alarms
+  ch9_section_907_2_11_2_5                                      Section 907.2.11.2.5 Existing Group R Occupancies
+  ch9_section_907_2_11_2_6                                      Section 907.2.11.2.6 Group R-4
+  ch9_section_907_2_11_3                                        Section 907.2.11.3 Installation near Cooking Appliances
+  ch9_section_907_2_11_4                                        Section 907.2.11.4 Installation near Bathrooms
+  ch9_section_907_2_11_5                                        Section 907.2.11.5 Interconnection
+  ch9_section_907_2_11_6                                        Section 907.2.11.6 Power Source
+  ch9_section_907_2_11_8                                        Section 907.2.11.8 Specific Location Requirements
+  ch9_section_907_2_12                                          Section 907.2.12 Special Amusement Areas
+  ch9_section_907_2_12_1                                        Section 907.2.12.1 Alarm
+  ch9_section_907_2_12_2                                        Section 907.2.12.2 System Response
+  ch9_section_907_2_12_3                                        Section 907.2.12.3 Emergency Voice/Alarm Communication Syste
+  ch9_section_907_2_13                                          Section 907.2.13 High-Rise Buildings and Group I-2 Occupanci
+  ch9_section_907_2_13_1                                        Section 907.2.13.1 Automatic Smoke Detection
+  ch9_section_907_2_13_1_1                                      Section 907.2.13.1.1 Area Smoke Detection
+  ch9_section_907_2_13_1_2                                      Section 907.2.13.1.2 Duct Smoke Detection
+  ch9_section_907_2_13_2                                        Section 907.2.13.2 Fire Department Communication System
+  ch9_section_907_2_13_3                                        Section 907.2.13.3 Multiple-Channel Voice Evacuation
+  ch9_section_907_2_15                                          Section 907.2.15 High-Piled Combustible Storage Areas
+  ch9_section_907_2_16                                          Section 907.2.16 Aerosol Storage Uses
+  ch9_section_907_2_17                                          Section 907.2.17 Lumber, Wood Structural Panel and Veneer Mi
+  ch9_section_907_2_18                                          Section 907.2.18 Underground Buildings with Smoke Control Sy
+  ch9_section_907_2_18_1                                        Section 907.2.18.1 Smoke Detectors
+  ch9_section_907_2_18_2                                        Section 907.2.18.2 Alarm Required
+  ch9_section_907_2_19                                          Section 907.2.19 Deep Underground Buildings
+  ch9_section_907_2_2                                           Section 907.2.2 Group B
+  ch9_section_907_2_2_1                                         Section 907.2.2.1 Ambulatory Care Facilities
+  ch9_section_907_2_2_2                                         Section 907.2.2.2 Group B Educational Facilities
+  ch9_section_907_2_20                                          Section 907.2.20 Covered and Open Mall Buildings
+  ch9_section_907_2_21                                          Section 907.2.21 Residential Aircraft Hangars
+  ch9_section_907_2_22                                          Section 907.2.22 Airport Traffic Control Towers
+  ch9_section_907_2_22_1                                        Section 907.2.22.1 Airport Traffic Control Towers with Multi
+  ch9_section_907_2_22_2                                        Section 907.2.22.2 Other Airport Traffic Control Towers
+  ch9_section_907_2_23                                          Section 907.2.23 Energy Storage Systems
+  ch9_section_907_2_24                                          Section 907.2.24 Motion Picture and Television Production St
+  ch9_section_907_2_24_1                                        Section 907.2.24.1 Sound Stages Solid-Ceiling Sets and Platf
+  ch9_section_907_2_24_2                                        Section 907.2.24.2 Production Locations Solid-Ceiling Sets a
+  ch9_section_907_2_24_3                                        Section 907.2.24.3 Fire Alarm Control Units
+  ch9_section_907_2_24_4                                        Section 907.2.24.4 Heat Detectors
+  ch9_section_907_2_24_4_1                                      Section 907.2.24.4.1 Portable Heat Detection Systems
+  ch9_section_907_2_24_4_2                                      Section 907.2.24.4.2 Heat Detector Mounting
+  ch9_section_907_2_24_4_3                                      Section 907.2.24.4.3 Heat Detectors for Solid-Ceiling Sets a
+  ch9_section_907_2_25                                          Section 907.2.25 Group C Occupancies Organized Camps
+  ch9_section_907_2_25_1                                        Section 907.2.25.1 General
+  ch9_section_907_2_25_2                                        Section 907.2.25.2 Camp Fire Alarm
+  ch9_section_907_2_26                                          Section 907.2.26 Fixed Guideway and Passenger Rail Transit S
+  ch9_section_907_2_26_1                                        Section 907.2.26.1 General
+  ch9_section_907_2_26_2                                        Section 907.2.26.2 System Components
+  ch9_section_907_2_26_3                                        Section 907.2.26.3 Emergency Voice/Alarm Communication Syste
+  ch9_section_907_2_26_4                                        Section 907.2.26.4 Emergency Telephones
+  ch9_section_907_2_26_4_1                                      Section 907.2.26.4.1 Remote Emergency Phone Locations
+  ch9_section_907_2_26_4_2                                      Section 907.2.26.4.2 Emergency Phone System Extensions
+  ch9_section_907_2_27                                          Section 907.2.27 Winery Caves
+  ch9_section_907_2_28                                          Section 907.2.28 Group L
+  ch9_section_907_2_28_1                                        Section 907.2.28.1 Group L Occupancies Located on the 11th S
+  ch9_section_907_2_29                                          Section 907.2.29 Public School State-Funded Construction Pro
+  ch9_section_907_2_29_1                                        Section 907.2.29.1 Alterations to Existing Buildings on an E
+  ch9_section_907_2_3                                           Section 907.2.3 Group E
+  ch9_section_907_2_3_1                                         Section 907.2.3.1 System Connection
+  ch9_section_907_2_3_10                                        Section 907.2.3.10 Day Care, Group E or Group I-4 Located on
+  ch9_section_907_2_3_2                                         Section 907.2.3.2 Assemblies Located within a Group E Occupa
+  ch9_section_907_2_3_3                                         Section 907.2.3.3 Notification
+  ch9_section_907_2_3_4                                         Section 907.2.3.4 Annunciation
+  ch9_section_907_2_3_5                                         Section 907.2.3.5 Monitoring
+  ch9_section_907_2_3_6                                         Section 907.2.3.6 Automatic Fire Alarm System
+  ch9_section_907_2_3_6_1                                       Section 907.2.3.6.1 Smoke Detectors
+  ch9_section_907_2_3_6_2                                       Section 907.2.3.6.2 Heat Detectors
+  ch9_section_907_2_3_7                                         Section 907.2.3.7 Public School Campuses
+  ch9_section_907_2_3_8                                         Section 907.2.3.8 Private Schools
+  ch9_section_907_2_3_9                                         Section 907.2.3.9 Day Care, Group E
+  ch9_section_907_2_3_9_1                                       Section 907.2.3.9.1 Group E Day Care Fire Alarm System
+  ch9_section_907_2_3_9_2                                       Section 907.2.3.9.2 Smoke Detectors in Day Care Sleeping Roo
+  ch9_section_907_2_4                                           Section 907.2.4 Group F
+  ch9_section_907_2_5                                           Section 907.2.5 Group H
+  ch9_section_907_2_5_1                                         Section 907.2.5.1 Group H Occupancies Located on the 11th St
+  ch9_section_907_2_6                                           Section 907.2.6 Group I
+  ch9_section_907_2_6_1                                         Section 907.2.6.1 Reserved
+  ch9_section_907_2_6_2                                         Section 907.2.6.2 Group I-2 and Group I-2.1
+  ch9_section_907_2_6_2_1                                       Section 907.2.6.2.1 Notification
+  ch9_section_907_2_6_2_2                                       Section 907.2.6.2.2 Automatic Fire Detection
+  ch9_section_907_2_6_3                                         Section 907.2.6.3 Group I-3 Occupancies
+  ch9_section_907_2_6_3_1                                       Section 907.2.6.3.1 System Initiation
+  ch9_section_907_2_6_3_2                                       Section 907.2.6.3.2 Manual Fire Alarm Boxes
+  ch9_section_907_2_6_3_2_1                                     Section 907.2.6.3.2.1 Manual Fire Alarms Boxes in Detainee A
+  ch9_section_907_2_6_3_3                                       Section 907.2.6.3.3 Automatic Smoke Detection System
+  ch9_section_907_2_6_3_4                                       Section 907.2.6.3.4 System Annunciation
+  ch9_section_907_2_6_4                                         Section 907.2.6.4 Group I-4 Occupancies
+  ch9_section_907_2_6_5                                         Section 907.2.6.5 Large Family Day Care
+  ch9_section_907_2_7                                           Section 907.2.7 Group M
+  ch9_section_907_2_7_1                                         Section 907.2.7.1 Occupant Notification
+  ch9_section_907_2_8                                           Section 907.2.8 Group R-1
+  ch9_section_907_2_8_1                                         Section 907.2.8.1 Manual Fire Alarm System
+  ch9_section_907_2_8_2                                         Section 907.2.8.2 Automatic Smoke Detection System
+  ch9_section_907_2_8_3                                         Section 907.2.8.3 Smoke Alarms
+  ch9_section_907_2_9                                           Section 907.2.9 Group R-2, R-2.1 and R-2.2
+  ch9_section_907_2_9_1                                         Section 907.2.9.1 Manual Fire Alarm System
+  ch9_section_907_2_9_2                                         Section 907.2.9.2 Smoke Alarms
+  ch9_section_907_2_9_3                                         Section 907.2.9.3 Group R-2 College and University Buildings
+  ch9_section_907_3                                             Section 907.3 Fire Safety Functions
+  ch9_section_907_3_1                                           Section 907.3.1 Duct Smoke Detectors
+  ch9_section_907_3_2                                           Section 907.3.2 Special Locking Systems
+  ch9_section_907_3_2_1                                         Section 907.3.2.1 Delayed Egress
+  ch9_section_907_3_2_2                                         Section 907.3.2.2 Delayed Egress for Group I and R-2.1 Occup
+  ch9_section_907_3_2_3                                         Section 907.3.2.3 Delayed Egress for Group R-4 Occupancies
+  ch9_section_907_3_2_4                                         Section 907.3.2.4 Delayed Egress for Group A Courthouse Occu
+  ch9_section_907_3_2_5                                         Section 907.3.2.5 Controlled Egress Doors for Group I-2 Occu
+  ch9_section_907_3_3                                           Section 907.3.3 Elevator Emergency Operation
+  ch9_section_907_3_4                                           Section 907.3.4 Wiring
+  ch9_section_907_4                                             Section 907.4 Initiating Devices
+  ch9_section_907_4_1                                           Section 907.4.1 Protection of Fire Alarm Control Unit
+  ch9_section_907_4_2                                           Section 907.4.2 Manual Fire Alarm Boxes
+  ch9_section_907_4_2_1                                         Section 907.4.2.1 Location
+  ch9_section_907_4_2_2                                         Section 907.4.2.2 Height
+  ch9_section_907_4_2_3                                         Section 907.4.2.3 Color
+  ch9_section_907_4_2_4                                         Section 907.4.2.4 Signs
+  ch9_section_907_4_2_5                                         Section 907.4.2.5 Protective Covers
+  ch9_section_907_4_2_6                                         Section 907.4.2.6 Unobstructed and Unobscured
+  ch9_section_907_4_2_7                                         Section 907.4.2.7 Operation
+  ch9_section_907_4_3                                           Section 907.4.3 Automatic Smoke Detection
+  ch9_section_907_4_3_1                                         Section 907.4.3.1 Automatic Sprinkler System
+  ch9_section_907_5                                             Section 907.5 Occupant Notification
+  ch9_section_907_5_1                                           Section 907.5.1 Alarm Activation and Annunciation
+  ch9_section_907_5_1_1                                         Section 907.5.1.1 Presignal Feature
+  ch9_section_907_5_2                                           Section 907.5.2 Alarm Notification Appliances
+  ch9_section_907_5_2_1                                         Section 907.5.2.1 Audible Alarms
+  ch9_section_907_5_2_1_1                                       Section 907.5.2.1.1 Average Sound Pressure
+  ch9_section_907_5_2_1_2                                       Section 907.5.2.1.2 Maximum Sound Pressure
+  ch9_section_907_5_2_1_3                                       Section 907.5.2.1.3 Audible Signal Frequency in Group R-1 an
+  ch9_section_907_5_2_1_3_1                                     Section 907.5.2.1.3.1 Fire Alarm System Signal
+  ch9_section_907_5_2_1_3_2                                     Section 907.5.2.1.3.2 Smoke Alarm Signal in Sleeping Rooms
+  ch9_section_907_5_2_1_4                                       Section 907.5.2.1.4 Audible Alarm Signal
+  ch9_section_907_5_2_2                                         Section 907.5.2.2 Emergency Voice/Alarm Communication System
+  ch9_section_907_5_2_2_1                                       Section 907.5.2.2.1 Manual Override
+  ch9_section_907_5_2_2_2                                       Section 907.5.2.2.2 Live Voice Messages
+  ch9_section_907_5_2_2_3                                       Section 907.5.2.2.3 Alternative Uses
+  ch9_section_907_5_2_2_4                                       Section 907.5.2.2.4 Emergency Voice/Alarm Communication Syst
+  ch9_section_907_5_2_2_5                                       Section 907.5.2.2.5 Standby Power
+  ch9_section_907_5_2_3                                         Section 907.5.2.3 Visible Alarms
+  ch9_section_907_5_2_3_1                                       Section 907.5.2.3.1 Public Use Areas and Common Use Areas
+  ch9_section_907_5_2_3_2                                       Section 907.5.2.3.2 Groups R-1 and R-2.1
+  ch9_section_907_5_2_3_3                                       Section 907.5.2.3.3 Group R-2
+  ch9_section_907_5_2_3_3_1                                     Section 907.5.2.3.3.1 Wired Equipment
+  ch9_section_907_5_2_3_4                                       Section 907.5.2.3.4 Group R-2.1, R-3.1 and R-4
+  ch9_section_907_5_2_3_5                                       Section 907.5.2.3.5 Hearing Impaired Visible Alarm
+  ch9_section_907_5_2_4                                         Section 907.5.2.4 Group E Schools
+  ch9_section_907_5_2_5                                         Section 907.5.2.5 Group I-2 Notification
+  ch9_section_907_6                                             Section 907.6 Installation and Monitoring
+  ch9_section_907_6_2                                           Section 907.6.2 Power Supply
+  ch9_section_907_6_3                                           Section 907.6.3 Initiating Device Identification
+  ch9_section_907_6_3_1                                         Section 907.6.3.1 Annunciation
+  ch9_section_907_6_4                                           Section 907.6.4 Annunciation
+  ch9_section_907_6_4_1                                         Section 907.6.4.1 Annunciation
+  ch9_section_907_6_4_1_1                                       Section 907.6.4.1.1 Annunciator Panel
+  ch9_section_907_6_4_2                                         Section 907.6.4.2 High-Rise Buildings
+  ch9_section_907_6_4_3                                         Section 907.6.4.3 High-Rise Buildings Zoning Annunciator Pan
+  ch9_section_907_6_4_4                                         Section 907.6.4.4 Notification Zoning
+  ch9_section_907_6_5                                           Section 907.6.5 Access
+  ch9_section_907_6_6                                           Section 907.6.6 Monitoring
+  ch9_section_907_6_6_1                                         Section 907.6.6.1 Transmission of Alarm Signals
+  ch9_section_907_6_6_2                                         Section 907.6.6.2 MIY Monitoring
+  ch9_section_907_6_6_4                                         Section 907.6.6.4 Group E Schools
+  ch9_section_907_7                                             Section 907.7 Acceptance Tests and Completion
+  ch9_section_907_7_1                                           Section 907.7.1 Single- and Multiple-Station Alarm Devices
+  ch9_section_907_7_2                                           Section 907.7.2 Record of Completion
+  ch9_section_907_7_3                                           Section 907.7.3 Instructions
+  ch9_section_907_8                                             Section 907.8 Inspection, Testing and Maintenance
+  ch9_section_907_8_1                                           Section 907.8.1 Maintenance Required
+  ch9_section_907_8_2                                           Section 907.8.2 Testing
+  ch9_section_907_8_3                                           Section 907.8.3 Smoke Detector Sensitivity
+  ch9_section_907_8_4                                           Section 907.8.4 Inspection, Testing and Maintenance
+  ch9_section_909_16                                            Section 909.16 Fire Fighter's Smoke Control Panel
+  ch9_section_909_16_1                                          Section 909.16.1 Smoke Control Systems
+  ch9_section_909_16_2                                          Section 909.16.2 Smoke Control Panel
+  ch9_section_909_16_3                                          Section 909.16.3 Control Action and Priorities
+  ch9_section_909_20_2                                          Section 909.20.2 Construction
+  ch9_section_909_20_2_1                                        Section 909.20.2.1 Door Closers
+  ch9_section_909_21_10                                         Section 909.21.10 Control Panel
+  ch9_section_914                                               Section 914 Fire Protection Based on Special Detailed Requir
+  ch9_section_914_1                                             Section 914.1 General
+  ch9_section_914_10                                            Section 914.10 Drying Rooms
+  ch9_section_914_11                                            Section 914.11 Ambulatory Care Facilities
+  ch9_section_914_11_1                                          Section 914.11.1 Automatic Sprinkler Systems
+  ch9_section_914_11_2                                          Section 914.11.2 Manual Fire Alarm Systems
+  ch9_section_914_11_3                                          Section 914.11.3 Fire Alarm Systems
+  ch9_section_914_2                                             Section 914.2 Covered and Open Mall Buildings
+  ch9_section_914_2_1                                           Section 914.2.1 Automatic Sprinkler System
+  ch9_section_914_2_2                                           Section 914.2.2 Standpipe System
+  ch9_section_914_2_3                                           Section 914.2.3 Emergency Voice/Alarm Communication System
+  ch9_section_914_2_4                                           Section 914.2.4 Fire Department Access to Equipment
+  ch9_section_914_3                                             Section 914.3 High-Rise Buildings
+  ch9_section_914_3_1                                           Section 914.3.1 Automatic Sprinkler System
+  ch9_section_914_3_1_1                                         Section 914.3.1.1 Number of Sprinkler System Risers and Syst
+  ch9_section_914_3_1_1_1                                       Section 914.3.1.1.1 Riser Location
+  ch9_section_914_3_1_2                                         Section 914.3.1.2 Water Supply to Required Fire Pumps
+  ch9_section_914_3_1_2_1                                       Section 914.3.1.2.1 Fire Pumps
+  ch9_section_914_3_2                                           Section 914.3.2 Secondary Water Supply
+  ch9_section_914_3_3                                           Section 914.3.3 Fire Alarm System
+  ch9_section_914_3_4                                           Section 914.3.4 Automatic Smoke Detection
+  ch9_section_914_3_5                                           Section 914.3.5 Emergency Voice/Alarm Communication System
+  ch9_section_914_3_6                                           Section 914.3.6 Emergency Responder Communication Coverage
+  ch9_section_914_3_7                                           Section 914.3.7 Fire Command
+  ch9_section_914_5                                             Section 914.5 Underground Buildings
+  ch9_section_914_5_1                                           Section 914.5.1 Automatic Sprinkler System
+  ch9_section_914_5_2                                           Section 914.5.2 Smoke Control System
+  ch9_section_914_5_3                                           Section 914.5.3 Compartment Smoke Control System
+  ch9_section_914_5_4                                           Section 914.5.4 Fire Alarm System
+  ch9_section_914_5_5                                           Section 914.5.5 Standpipe System
+  ch9_section_914_6                                             Section 914.6 Stages
+  ch9_section_914_6_1                                           Section 914.6.1 Automatic Sprinkler System
+  ch9_section_914_6_2                                           Section 914.6.2 Standpipe System
+  ch9_section_914_7                                             Section 914.7 Special Amusement Areas
+  ch9_section_914_7_2                                           Section 914.7.2 Fire Alarm System
+  ch9_section_914_7_3                                           Section 914.7.3 Emergency Voice/Alarm Communications System
+  ch9_section_914_8                                             Section 914.8 Aircraft-Related Occupancies
+  ch9_section_914_8_1                                           Section 914.8.1 Automatic Smoke Detection Systems
+  ch9_section_914_8_2                                           Section 914.8.2 Automatic Sprinkler System for New Airport T
+  ch9_section_914_8_3                                           Section 914.8.3 Fire Suppression for Aircraft Hangars
+  ch9_section_914_8_3_1                                         Section 914.8.3.1 Hazardous Operations
+  ch9_section_914_8_3_2                                         Section 914.8.3.2 Separation of Maximum Single Fire Areas
+  ch9_section_914_8_4                                           Section 914.8.4 Finishing
+  ch9_section_914_8_5                                           Section 914.8.5 Residential Aircraft Hangar Smoke Alarms
+  ch9_section_914_8_6                                           Section 914.8.6 Aircraft Paint Hangar Fire Suppression
+  ch9_section_914_9                                             Section 914.9 Application of Flammable Finishes
+  appk_section_k102_3                                           Section K102.3 Automatic Sprinkler System
+  appk_section_k102_3_1                                         Section K102.3.1 Types IIB, IIIB and VB Construction
+  appk_section_k102_3_2                                         Section K102.3.2 High-Rise Buildings
+  appm_section_m101                                             Section M101 Scope
+  appm_section_m101_1                                           Section M101.1 Scope
+  appm_section_m102                                             Section M102 Where Required
+  appm_section_m102_1                                           Section M102.1 High-Rise Buildings
+  appm_section_m103                                             Section M103 Compliance
+  appm_section_m103_1                                           Section M103.1 Compliance Schedule
+  appo_section_o103_7                                           Section O103.7 Fire Protection
+  appo_section_o103_7_1                                         Section O103.7.1 Fire Sprinkler Protection
+  appo_section_o103_7_2                                         Section O103.7.2 Fire Detection Systems
+  appo_section_o103_7_3                                         Section O103.7.3 Alarm
+  appo_section_o103_7_4                                         Section O103.7.4 Emergency Voice Alarm
+  appo_section_o103_7_5                                         Section O103.7.5 Portable Fire Extinguishers
+
+Other graph nodes in this community (tables, defined terms — DO NOT generate standalone rules for these, but reference them in `applies_when`, `requires`, or `depends_on` when the source text cites them):
+  ch9_table_907_5_2_3_2                                         Table 907.5.2.3.2 Visible Alarms
+  ch9_table_914_8_3                                             Table 914.8.3 Hangar Fire Suppression Requirements
+
+Standards / referenced codes available for `tested_per` and `depends_on` (use these existing graph IDs):
+  appm_agency_adoption_matrix                                   Appendix M Matrix Adoption Table
+  ch80_std_nfpa_1221                                            NFPA 1221 Emergency Services Communications Systems
+  ch80_std_nfpa_170                                             NFPA 170 Standard for Fire Safety and Emergency Symbols
+  ch80_std_nfpa_409                                             NFPA 409 Aircraft Hangars
+  ch80_std_nfpa_72                                              NFPA 72 National Fire Alarm and Signaling Code
+  ch80_std_ul_2524                                              UL 2524 In-Building 2-Way Emergency Radio Communication Enha
+
+For each rule-bearing section produce a JSON rule object matching this schema:
+
+{
+  "id": "rule_<section_normalized>",
+  "cite": "903.2.8",
+  "section_node": "<the graph node id from the list above, e.g. ch10_section_1010_2_12_1>",
+  "title": "<short imperative title>",
+  "intent": "<one sentence WHY>",
+  "applies_when": [ {...predicate clauses, can nest with any_of/all_of/not...} ],
+  "requires": { "type": "<category>", ...structured constraints..., "tested_per": ["<std node id>"] },
+  "exceptions": [ { "id": "ex1", "applies_when": [...], "effect": "rule_does_not_apply" } ],
+  "evidence_required": [ "<concrete plan-check deliverable 1>", ... ],
+  "depends_on": [ "<graph node ID>", ... ],
+  "amends": null,
+  "jurisdiction": "California" | "model_IFC",
+  "severity": "required" | "advisory",
+  "verbatim": "<the most load-bearing sentence quoted from source>"
+}
+
+Predicate naming conventions (fire and life-safety domain):
+- snake_case
+- Specific over generic: `is_high_piled_combustible_storage` not `is_big_warehouse`; `is_group_h3_occupancy` not `is_hazardous`
+- Numeric thresholds inline: `storage_height_>_12_ft`, `fire_area_>_12000_sqft`, `aggregate_quantity_>_maq`
+- Boolean facts: `is_sprinklered_nfpa13`, `has_fire_alarm_system`, `is_existing_building`, `has_fire_apparatus_access_road`
+- Composite: any_of, all_of, not (with "of" or "clauses" key for nested)
+
+Rules:
+1. ONE rule per section unless the section has clearly distinct sub-provisions (then split with id suffix _a/_b).
+2. Use the existing graph node IDs (listed above) for `section_node`, `tested_per`, `depends_on` — copy them verbatim.
+3. EXTRACTED triggers only — do not invent conditions the code doesn't state.
+4. ALWAYS quote the load-bearing sentence in `verbatim` (it anchors the extraction; tools/strip_verbatim.py removes it before anything is committed to the public repo).
+5. `evidence_required`: 2-5 concrete deliverables a plan-checker would actually look for (fire sprinkler, standpipe and fire alarm shop drawings with calculations, fire apparatus access and hydrant site plans, hydrant flow test reports, HMIS/HMMP submittals, high-piled storage plans, egress plans, equipment listings, acceptance test and inspection records, operational and construction permits).
+6. California amendments: set `jurisdiction: "California"` (CFC-specific or state-agency-marked section, e.g. [SFM], [DSA-AC], [BSC], a provision reprinted from CCR Title 19, or Chapter 1 Division I; IFC committee letters such as [BE], [BF], [BG], [BS] are NOT California markers); otherwise `"model_IFC"`.
+7. Each exception is a separate object in `exceptions`.
+8. If a section has no operative requirement (purely a header pointing to subsections), produce a "scope" rule capturing the trigger conditions for the subtree.
+
+Wrap rules in this top-level container:
+
+{
+  "schema_version": "0.1",
+  "source_corpus": "2022 California Fire Code (Title 24 Part 9)",
+  "rule_pack": "Fire Alarm and Detection",
+  "community_id": 7,
+  "extracted_from_sections": ["appch4_appendix_chapter_4_special_detailed_requirements_based_on_us.md", "appk_appendix_k_construction_requirements_for_existing_ambulatory.md", "appm_appendix_m_high_rise_buildings_retroactive_automatic_sprinkl.md", "appo_appendix_o_temporary_haunted_houses_ghost_walks_and_similar_.md", "ch10_chapter_10_means_of_egress.md", "ch11_chapter_11_construction_requirements_for_existing_buildings.md", "ch12_chapter_12_energy_systems.md", "ch1_chapter_1_scope_and_administration.md", "ch28_chapter_28_lumber_yards_and_agro_industrial_solid_biomass_an.md", "ch32_chapter_32_high_piled_combustible_storage.md", "ch5_chapter_5_fire_service_features.md", "ch80_chapter_80_referenced_standards.md", "ch9_chapter_9_fire_protection_and_life_safety_systems.md"],
+  "rules": [ ... ]
+}
+
+Aim for 91-364 rules. After writing the file, just confirm "wrote c07_fire_alarm_and_detection_rules.json with N rules" and stop.

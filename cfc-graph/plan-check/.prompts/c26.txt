@@ -1,0 +1,170 @@
+You are a plan-check rule extraction subagent. The graph community "Smoke Control Systems" has been identified as a coherent rule pack from the 2022 California Fire Code (Title 24 Part 9, based on the 2021 IFC with California amendments). Your job is to read the source files and produce a structured rules.json file that a plan-check rule engine could execute.
+
+Files to read in full:
+cfc-graph/chapters/ch80_chapter_80_referenced_standards.md
+cfc-graph/chapters/ch9_chapter_9_fire_protection_and_life_safety_systems.md
+
+If any file above is missing, STOP and report which ones — never write rules from memory. (Code-book text is not distributed; it is regenerated locally with tools/split_chapters.py.)
+
+Output path (relative to the repo root): cfc-graph/plan-check/c26_smoke_control_systems_rules.json
+
+Rule-bearing sections to extract (one rule per section that contains a 'shall' requirement; some sections may yield multiple rules if they have distinct provisions):
+
+  ch9_section_901_6_2                                           Section 901.6.2 Integrated Testing
+  ch9_section_901_6_2_1                                         Section 901.6.2.1 High-Rise Buildings
+  ch9_section_901_6_2_2                                         Section 901.6.2.2 Smoke Control Systems
+  ch9_section_907_2_14                                          Section 907.2.14 Atriums Connecting More Than Two Stories
+  ch9_section_909                                               Section 909 Smoke Control Systems
+  ch9_section_909_10                                            Section 909.10 Equipment
+  ch9_section_909_10_1                                          Section 909.10.1 Exhaust Fans
+  ch9_section_909_10_2                                          Section 909.10.2 Ducts
+  ch9_section_909_10_3                                          Section 909.10.3 Equipment, Inlets and Outlets
+  ch9_section_909_10_4                                          Section 909.10.4 Automatic Dampers
+  ch9_section_909_10_5                                          Section 909.10.5 Fans
+  ch9_section_909_12                                            Section 909.12 Detection and Control Systems
+  ch9_section_909_12_1                                          Section 909.12.1 Verification
+  ch9_section_909_12_2                                          Section 909.12.2 Wiring
+  ch9_section_909_12_3                                          Section 909.12.3 Activation
+  ch9_section_909_12_3_1                                        Section 909.12.3.1 Pressurization, Airflow or Exhaust Method
+  ch9_section_909_12_3_2                                        Section 909.12.3.2 Passive Method
+  ch9_section_909_12_4                                          Section 909.12.4 Automatic Control
+  ch9_section_909_13                                            Section 909.13 Control Air Tubing
+  ch9_section_909_13_1                                          Section 909.13.1 Materials
+  ch9_section_909_13_2                                          Section 909.13.2 Isolation from Other Functions
+  ch9_section_909_13_3                                          Section 909.13.3 Testing
+  ch9_section_909_14                                            Section 909.14 Marking and Identification
+  ch9_section_909_15                                            Section 909.15 Control Diagrams
+  ch9_section_909_17                                            Section 909.17 System Acceptance
+  ch9_section_909_18                                            Section 909.18 Acceptance Testing
+  ch9_section_909_18_1                                          Section 909.18.1 Detection Devices
+  ch9_section_909_18_2                                          Section 909.18.2 Ducts
+  ch9_section_909_18_3                                          Section 909.18.3 Dampers
+  ch9_section_909_18_4                                          Section 909.18.4 Inlets and Outlets
+  ch9_section_909_18_5                                          Section 909.18.5 Fans
+  ch9_section_909_18_6                                          Section 909.18.6 Smoke Barriers
+  ch9_section_909_18_7                                          Section 909.18.7 Controls
+  ch9_section_909_18_8                                          Section 909.18.8 Testing for Smoke Control
+  ch9_section_909_18_8_1                                        Section 909.18.8.1 Scope of Testing
+  ch9_section_909_18_8_2                                        Section 909.18.8.2 Qualifications
+  ch9_section_909_18_8_3                                        Section 909.18.8.3 Reports
+  ch9_section_909_18_8_3_1                                      Section 909.18.8.3.1 Report Filing
+  ch9_section_909_18_9                                          Section 909.18.9 Identification and Documentation
+  ch9_section_909_19                                            Section 909.19 System Acceptance
+  ch9_section_909_2                                             Section 909.2 General Design Requirements
+  ch9_section_909_20_6                                          Section 909.20.6 Ventilating Equipment
+  ch9_section_909_20_6_1                                        Section 909.20.6.1 Ventilation Systems
+  ch9_section_909_20_6_2                                        Section 909.20.6.2 Standby Power
+  ch9_section_909_20_6_3                                        Section 909.20.6.3 Acceptance and Testing
+  ch9_section_909_21                                            Section 909.21 Elevator Hoistway Pressurization Alternative
+  ch9_section_909_21_1                                          Section 909.21.1 Pressurization Requirements
+  ch9_section_909_21_1_1                                        Section 909.21.1.1 Use of Ventilation Systems
+  ch9_section_909_21_11                                         Section 909.21.11 System Response Time
+  ch9_section_909_21_2                                          Section 909.21.2 Rational Analysis
+  ch9_section_909_21_3                                          Section 909.21.3 Ducts for System
+  ch9_section_909_21_4                                          Section 909.21.4 Fan System
+  ch9_section_909_21_4_1                                        Section 909.21.4.1 Fire Resistance
+  ch9_section_909_21_4_2                                        Section 909.21.4.2 Smoke Detection
+  ch9_section_909_21_4_3                                        Section 909.21.4.3 Separate Systems
+  ch9_section_909_21_4_4                                        Section 909.21.4.4 Fan Capacity
+  ch9_section_909_21_5                                          Section 909.21.5 Standby Power
+  ch9_section_909_21_6                                          Section 909.21.6 Activation of Pressurization System
+  ch9_section_909_21_7                                          Section 909.21.7 Testing
+  ch9_section_909_21_8                                          Section 909.21.8 Marking and Identification
+  ch9_section_909_21_9                                          Section 909.21.9 Control Diagrams
+  ch9_section_909_22                                            Section 909.22 Maintenance
+  ch9_section_909_22_1                                          Section 909.22.1 Schedule
+  ch9_section_909_22_2                                          Section 909.22.2 Records
+  ch9_section_909_22_3                                          Section 909.22.3 Testing
+  ch9_section_909_22_4                                          Section 909.22.4 Dedicated Smoke Control Systems
+  ch9_section_909_22_5                                          Section 909.22.5 Nondedicated Smoke Control Systems
+  ch9_section_909_22_6                                          Section 909.22.6 Components Bypassing Weekly Test
+  ch9_section_909_3                                             Section 909.3 Special Inspection and Test Requirements
+  ch9_section_909_4                                             Section 909.4 Analysis
+  ch9_section_909_4_1                                           Section 909.4.1 Stack Effect
+  ch9_section_909_4_2                                           Section 909.4.2 Temperature Effect of Fire
+  ch9_section_909_4_3                                           Section 909.4.3 Wind Effect
+  ch9_section_909_4_4                                           Section 909.4.4 Systems
+  ch9_section_909_4_5                                           Section 909.4.5 Climate
+  ch9_section_909_4_6                                           Section 909.4.6 Duration of Operation
+  ch9_section_909_4_7                                           Section 909.4.7 Smoke Control System Interaction
+  ch9_section_909_5                                             Section 909.5 Smoke Barrier Construction
+  ch9_section_909_5_1                                           Section 909.5.1 Total Leakage Area
+  ch9_section_909_5_2                                           Section 909.5.2 Testing of Leakage Area
+  ch9_section_909_5_3                                           Section 909.5.3 Opening Protection
+  ch9_section_909_5_3_1                                         Section 909.5.3.1 Group I-2, I-2.1, R-2.1 and Ambulatory Car
+  ch9_section_909_5_3_2                                         Section 909.5.3.2 Ducts and Air Transfer Openings
+  ch9_section_909_6                                             Section 909.6 Pressurization Method
+  ch9_section_909_6_1                                           Section 909.6.1 Minimum Pressure Difference
+  ch9_section_909_6_2                                           Section 909.6.2 Maximum Pressure Difference
+  ch9_section_909_6_3                                           Section 909.6.3 Pressurized Stairways and Elevator Hoistways
+  ch9_section_909_7                                             Section 909.7 Airflow Design Method
+  ch9_section_909_7_1                                           Section 909.7.1 Prohibited Conditions
+  ch9_section_909_8                                             Section 909.8 Exhaust Method
+  ch9_section_909_8_1                                           Section 909.8.1 Smoke Layer
+  ch9_section_909_9                                             Section 909.9 Design Fire
+  ch9_section_909_9_1                                           Section 909.9.1 Factors Considered
+  ch9_section_909_9_2                                           Section 909.9.2 Design Fire Fuel
+  ch9_section_909_9_3                                           Section 909.9.3 Heat-Release Assumptions
+  ch9_section_909_9_4                                           Section 909.9.4 Sprinkler Effectiveness Assumptions
+  ch9_section_913_2_2                                           Section 913.2.2 Circuits Supplying Fire Pumps
+  ch9_section_914_4                                             Section 914.4 Atriums
+  ch9_section_914_4_1                                           Section 914.4.1 Automatic Sprinkler System
+  ch9_section_914_4_2                                           Section 914.4.2 Fire Alarm System
+
+Other graph nodes in this community (tables, defined terms — DO NOT generate standalone rules for these, but reference them in `applies_when`, `requires`, or `depends_on` when the source text cites them):
+  (none)
+
+Standards / referenced codes available for `tested_per` and `depends_on` (use these existing graph IDs):
+  ch80_std_nfpa_4                                               NFPA 4 Integrated Fire Protection and Life Safety System Tes
+  ch80_std_nfpa_92                                              NFPA 92 Standard for Smoke Control Systems
+  ch80_std_ul_2196                                              UL 2196 Tests of Fire Resistive Cables
+  ch80_std_ul_864                                               UL 864 Control Units and Accessories for Fire Alarm Systems
+
+For each rule-bearing section produce a JSON rule object matching this schema:
+
+{
+  "id": "rule_<section_normalized>",
+  "cite": "903.2.8",
+  "section_node": "<the graph node id from the list above, e.g. ch9_section_901_6_2>",
+  "title": "<short imperative title>",
+  "intent": "<one sentence WHY>",
+  "applies_when": [ {...predicate clauses, can nest with any_of/all_of/not...} ],
+  "requires": { "type": "<category>", ...structured constraints..., "tested_per": ["<std node id>"] },
+  "exceptions": [ { "id": "ex1", "applies_when": [...], "effect": "rule_does_not_apply" } ],
+  "evidence_required": [ "<concrete plan-check deliverable 1>", ... ],
+  "depends_on": [ "<graph node ID>", ... ],
+  "amends": null,
+  "jurisdiction": "California" | "model_IFC",
+  "severity": "required" | "advisory",
+  "verbatim": "<the most load-bearing sentence quoted from source>"
+}
+
+Predicate naming conventions (fire and life-safety domain):
+- snake_case
+- Specific over generic: `is_high_piled_combustible_storage` not `is_big_warehouse`; `is_group_h3_occupancy` not `is_hazardous`
+- Numeric thresholds inline: `storage_height_>_12_ft`, `fire_area_>_12000_sqft`, `aggregate_quantity_>_maq`
+- Boolean facts: `is_sprinklered_nfpa13`, `has_fire_alarm_system`, `is_existing_building`, `has_fire_apparatus_access_road`
+- Composite: any_of, all_of, not (with "of" or "clauses" key for nested)
+
+Rules:
+1. ONE rule per section unless the section has clearly distinct sub-provisions (then split with id suffix _a/_b).
+2. Use the existing graph node IDs (listed above) for `section_node`, `tested_per`, `depends_on` — copy them verbatim.
+3. EXTRACTED triggers only — do not invent conditions the code doesn't state.
+4. ALWAYS quote the load-bearing sentence in `verbatim` (it anchors the extraction; tools/strip_verbatim.py removes it before anything is committed to the public repo).
+5. `evidence_required`: 2-5 concrete deliverables a plan-checker would actually look for (fire sprinkler, standpipe and fire alarm shop drawings with calculations, fire apparatus access and hydrant site plans, hydrant flow test reports, HMIS/HMMP submittals, high-piled storage plans, egress plans, equipment listings, acceptance test and inspection records, operational and construction permits).
+6. California amendments: set `jurisdiction: "California"` (CFC-specific or state-agency-marked section, e.g. [SFM], [DSA-AC], [BSC], a provision reprinted from CCR Title 19, or Chapter 1 Division I; IFC committee letters such as [BE], [BF], [BG], [BS] are NOT California markers); otherwise `"model_IFC"`.
+7. Each exception is a separate object in `exceptions`.
+8. If a section has no operative requirement (purely a header pointing to subsections), produce a "scope" rule capturing the trigger conditions for the subtree.
+
+Wrap rules in this top-level container:
+
+{
+  "schema_version": "0.1",
+  "source_corpus": "2022 California Fire Code (Title 24 Part 9)",
+  "rule_pack": "Smoke Control Systems",
+  "community_id": 26,
+  "extracted_from_sections": ["ch80_chapter_80_referenced_standards.md", "ch9_chapter_9_fire_protection_and_life_safety_systems.md"],
+  "rules": [ ... ]
+}
+
+Aim for 25-100 rules. After writing the file, just confirm "wrote c26_smoke_control_systems_rules.json with N rules" and stop.

@@ -1,0 +1,193 @@
+You are a plan-check rule extraction subagent. The graph community "Doors and Hardware" has been identified as a coherent rule pack from the 2022 California Fire Code (Title 24 Part 9, based on the 2021 IFC with California amendments). Your job is to read the source files and produce a structured rules.json file that a plan-check rule engine could execute.
+
+Files to read in full:
+cfc-graph/chapters/appch4_appendix_chapter_4_special_detailed_requirements_based_on_us.md
+cfc-graph/chapters/ch10_chapter_10_means_of_egress.md
+cfc-graph/chapters/ch11_chapter_11_construction_requirements_for_existing_buildings.md
+cfc-graph/chapters/ch12_chapter_12_energy_systems.md
+cfc-graph/chapters/ch27_chapter_27_semiconductor_fabrication_facilities.md
+cfc-graph/chapters/ch7_chapter_7_fire_and_smoke_protection_features.md
+cfc-graph/chapters/ch80_chapter_80_referenced_standards.md
+cfc-graph/chapters/ch9_chapter_9_fire_protection_and_life_safety_systems.md
+
+If any file above is missing, STOP and report which ones — never write rules from memory. (Code-book text is not distributed; it is regenerated locally with tools/split_chapters.py.)
+
+Output path (relative to the repo root): cfc-graph/plan-check/c23_doors_and_hardware_rules.json
+
+Rule-bearing sections to extract (one rule per section that contains a 'shall' requirement; some sections may yield multiple rules if they have distinct provisions):
+
+  ch10_section_1004_9                                           Section 1004.9 Posting of Occupant Load
+  ch10_section_1008                                             Section 1008 Means of Egress Illumination
+  ch10_section_1008_1                                           Section 1008.1 Means of Egress Illumination
+  ch10_section_1008_2                                           Section 1008.2 Illumination Required
+  ch10_section_1008_2_1                                         Section 1008.2.1 Illumination Level Under Normal Power
+  ch10_section_1008_2_2                                         Section 1008.2.2 Group I-2
+  ch10_section_1008_2_3                                         Section 1008.2.3 Exit Discharge
+  ch10_section_1008_3                                           Section 1008.3 Emergency Power for Illumination
+  ch10_section_1008_3_1                                         Section 1008.3.1 General
+  ch10_section_1008_3_2                                         Section 1008.3.2 Buildings
+  ch10_section_1008_3_3                                         Section 1008.3.3 Rooms and Spaces
+  ch10_section_1008_3_4                                         Section 1008.3.4 Duration
+  ch10_section_1008_3_5                                         Section 1008.3.5 Illumination Level Under Emergency Power
+  ch10_section_1010                                             Section 1010 Doors, Gates and Turnstiles
+  ch10_section_1010_1                                           Section 1010.1 Doors
+  ch10_section_1010_1_1                                         Section 1010.1.1 Size of Doors
+  ch10_section_1010_1_1_1                                       Section 1010.1.1.1 Projections into Clear Opening
+  ch10_section_1010_1_2                                         Section 1010.1.2 Egress Door Types
+  ch10_section_1010_1_2_1                                       Section 1010.1.2.1 Direction of Swing
+  ch10_section_1010_1_3                                         Section 1010.1.3 Forces to Unlatch and Open Doors
+  ch10_section_1010_1_3_1                                       Section 1010.1.3.1 Location of Applied Forces
+  ch10_section_1010_1_3_2                                       Section 1010.1.3.2 Manual Horizontal Sliding Doors
+  ch10_section_1010_1_4                                         Section 1010.1.4 Floor Elevation
+  ch10_section_1010_1_5                                         Section 1010.1.5 Landings at Doors
+  ch10_section_1010_1_6                                         Section 1010.1.6 Thresholds
+  ch10_section_1010_1_7                                         Section 1010.1.7 Door Arrangement
+  ch10_section_1010_2                                           Section 1010.2 Door Operations
+  ch10_section_1010_2_1                                         Section 1010.2.1 Unlatching
+  ch10_section_1010_2_10                                        Section 1010.2.10 Monitored or Recorded Egress
+  ch10_section_1010_2_11                                        Section 1010.2.11 Door Hardware Release of Electrically Lock
+  ch10_section_1010_2_12                                        Section 1010.2.12 Sensor Release of Electrically Locked Egre
+  ch10_section_1010_2_13                                        Section 1010.2.13 Delayed Egress
+  ch10_section_1010_2_13_1                                      Section 1010.2.13.1 Delayed Egress Locking System
+  ch10_section_1010_2_14                                        Section 1010.2.14 Controlled Egress Doors in Groups I-1 and 
+  ch10_section_1010_2_15                                        Section 1010.2.15 Egress Doors in Secured Areas
+  ch10_section_1010_2_2                                         Section 1010.2.2 Hardware
+  ch10_section_1010_2_3                                         Section 1010.2.3 Hardware Height
+  ch10_section_1010_2_4                                         Section 1010.2.4 Locks and Latches
+  ch10_section_1010_2_5                                         Section 1010.2.5 Bolt Locks
+  ch10_section_1010_2_6                                         Section 1010.2.6 Closet Doors
+  ch10_section_1010_2_8                                         Section 1010.2.8 Locking Arrangements in Educational Occupan
+  ch10_section_1010_2_8_1                                       Section 1010.2.8.1 Special Provisions School Classrooms
+  ch10_section_1010_2_8_2                                       Section 1010.2.8.2 Group E Lockable Doors from the Inside
+  ch10_section_1010_2_9                                         Section 1010.2.9 Panic and Fire Exit Hardware
+  ch10_section_1010_2_9_1                                       Section 1010.2.9.1 Refrigeration Machinery Room
+  ch10_section_1010_2_9_4                                       Section 1010.2.9.4 Balanced Doors
+  ch10_section_1010_3                                           Section 1010.3 Special Doors
+  ch10_section_1010_3_1                                         Section 1010.3.1 Revolving Doors
+  ch10_section_1010_3_1_1                                       Section 1010.3.1.1 Egress Component
+  ch10_section_1010_3_1_2                                       Section 1010.3.1.2 Other Than Egress Component
+  ch10_section_1010_3_3                                         Section 1010.3.3 Special-Purpose Horizontal Sliding, Accordi
+  ch10_section_1010_3_4                                         Section 1010.3.4 Security Grilles
+  ch10_section_1010_4                                           Section 1010.4 Gates
+  ch10_section_1010_4_1                                         Section 1010.4.1 Stadiums
+  ch10_section_1022_2                                           Section 1022.2 Exterior Exit Doors
+  ch10_section_1022_2_1                                         Section 1022.2.1 Detailed Requirements
+  ch10_section_1022_2_2                                         Section 1022.2.2 Arrangement
+  ch10_section_1025                                             Section 1025 Luminous Egress Path Markings
+  ch10_section_1025_2                                           Section 1025.2 Markings Within Exit Components
+  ch10_section_1025_2_1                                         Section 1025.2.1 Steps
+  ch10_section_1025_2_2                                         Section 1025.2.2 Landings
+  ch10_section_1025_2_3                                         Section 1025.2.3 Handrails
+  ch10_section_1025_2_4                                         Section 1025.2.4 Perimeter Demarcation Lines
+  ch10_section_1025_2_4_1                                       Section 1025.2.4.1 Floor-Mounted Demarcation Lines
+  ch10_section_1025_2_4_2                                       Section 1025.2.4.2 Wall-Mounted Demarcation Lines
+  ch10_section_1025_2_4_3                                       Section 1025.2.4.3 Transition
+  ch10_section_1025_2_5                                         Section 1025.2.5 Obstacles
+  ch10_section_1025_2_6                                         Section 1025.2.6 Doors Within the Exit Path
+  ch10_section_1025_2_6_1                                       Section 1025.2.6.1 Emergency Exit Symbol
+  ch10_section_1025_2_6_2                                       Section 1025.2.6.2 Door Hardware Markings
+  ch10_section_1025_2_6_3                                       Section 1025.2.6.3 Door Frame Markings
+  ch10_section_1025_3                                           Section 1025.3 Uniformity
+  ch10_section_1025_4                                           Section 1025.4 Self-Luminous and Photoluminescent
+  ch10_section_1025_5                                           Section 1025.5 Illumination
+  ch10_section_1028_5                                           Section 1028.5 Access to a Public Way
+  ch10_section_1032_2                                           Section 1032.2 Reliability
+  ch10_section_1032_2_1                                         Section 1032.2.1 Security Devices and Egress Locks
+  ch10_section_1032_2_1_1                                       Section 1032.2.1.1 Fire Escapes
+  ch10_section_1032_2_1_2                                       Section 1032.2.1.2 Maintenance
+  ch10_section_1032_2_1_3                                       Section 1032.2.1.3 Examination
+  ch10_section_1032_2_2                                         Section 1032.2.2 Locking Arrangements in Educational Occupan
+  ch11_section_1104_25                                          Section 1104.25 Egress Path Markings
+  ch12_section_1203_2_12                                        Section 1203.2.12 Special Purpose Horizontal Sliding Doors
+  ch27_section_2702                                             Section 2702 Emergency and Standby Power Systems
+  appch4_section_435_8_10                                       Section 435.8.10 Delayed Egress Locks
+  ch7_section_701_5                                             Section 701.5 Maintaining Protection
+  ch7_section_703                                               Section 703 Penetrations
+  ch7_section_703_2                                             Section 703.2 Repair of Penetrations
+  ch7_section_704                                               Section 704 Joints and Voids
+  ch7_section_704_1                                             Section 704.1 Maintaining Protection
+  ch7_section_704_2                                             Section 704.2 Repair of Joints and Voids
+  ch7_section_705                                               Section 705 Door and Window Openings
+  ch7_section_705_1                                             Section 705.1 General
+  ch7_section_705_2                                             Section 705.2 Inspection and Maintenance
+  ch7_section_705_2_1                                           Section 705.2.1 Labeling Requirements
+  ch7_section_705_2_2                                           Section 705.2.2 Signs
+  ch7_section_705_2_3                                           Section 705.2.3 Hold-Open Devices and Closers
+  ch7_section_705_2_4                                           Section 705.2.4 Door Operation
+  ch7_section_705_2_5                                           Section 705.2.5 Smoke- and Heat-Activated Doors
+  ch7_section_705_2_6                                           Section 705.2.6 Testing
+  ch7_section_706                                               Section 706 Duct and Air Transfer Openings
+  ch7_section_706_1                                             Section 706.1 Maintaining Protection
+  ch7_section_706_2                                             Section 706.2 Unprotected Openings
+  ch7_section_707                                               Section 707 Concealed Spaces
+  ch7_section_708                                               Section 708 Spray Fire-Resistant Materials and Intumescent F
+  ch7_section_708_1                                             Section 708.1 Maintaining Protection
+  ch7_section_709                                               Section 709 Exterior Walls
+  ch9_section_909_20_4                                          Section 909.20.4 Mechanical Ventilation Alternative
+  ch9_section_909_20_4_1                                        Section 909.20.4.1 Vestibule Doors
+  ch9_section_909_20_4_2                                        Section 909.20.4.2 Vestibule Ventilation
+  ch9_section_909_20_4_2_1                                      Section 909.20.4.2.1 Engineered Ventilation System
+  ch9_section_909_20_4_3                                        Section 909.20.4.3 Smoke Trap
+  ch9_section_909_20_4_4                                        Section 909.20.4.4 Stairway or Ramp Shaft Air Movement Syste
+
+Other graph nodes in this community (tables, defined terms — DO NOT generate standalone rules for these, but reference them in `applies_when`, `requires`, or `depends_on` when the source text cites them):
+  ch10_table_1010_3_1_1                                         Table 1010.3.1(1) Maximum Door Speed Manual Revolving Doors
+  ch10_table_1010_3_1_2                                         Table 1010.3.1(2) Maximum Door Speed Automatic or Power-Oper
+
+Standards / referenced codes available for `tested_per` and `depends_on` (use these existing graph IDs):
+  ch7_agency_adoption_matrix                                    Chapter 7 Agency Adoption Matrix
+  ch80_std_astm_e2072                                           ASTM E2072
+  ch80_std_bhma_a156_27                                         BHMA A156.27
+  ch80_std_nfpa_105                                             NFPA 105 Smoke Door Assemblies
+  ch80_std_nfpa_80                                              NFPA 80
+  ch80_std_ul_1994                                              UL 1994
+  ch80_std_ul_294                                               UL 294
+
+For each rule-bearing section produce a JSON rule object matching this schema:
+
+{
+  "id": "rule_<section_normalized>",
+  "cite": "903.2.8",
+  "section_node": "<the graph node id from the list above, e.g. ch10_section_1004_9>",
+  "title": "<short imperative title>",
+  "intent": "<one sentence WHY>",
+  "applies_when": [ {...predicate clauses, can nest with any_of/all_of/not...} ],
+  "requires": { "type": "<category>", ...structured constraints..., "tested_per": ["<std node id>"] },
+  "exceptions": [ { "id": "ex1", "applies_when": [...], "effect": "rule_does_not_apply" } ],
+  "evidence_required": [ "<concrete plan-check deliverable 1>", ... ],
+  "depends_on": [ "<graph node ID>", ... ],
+  "amends": null,
+  "jurisdiction": "California" | "model_IFC",
+  "severity": "required" | "advisory",
+  "verbatim": "<the most load-bearing sentence quoted from source>"
+}
+
+Predicate naming conventions (fire and life-safety domain):
+- snake_case
+- Specific over generic: `is_high_piled_combustible_storage` not `is_big_warehouse`; `is_group_h3_occupancy` not `is_hazardous`
+- Numeric thresholds inline: `storage_height_>_12_ft`, `fire_area_>_12000_sqft`, `aggregate_quantity_>_maq`
+- Boolean facts: `is_sprinklered_nfpa13`, `has_fire_alarm_system`, `is_existing_building`, `has_fire_apparatus_access_road`
+- Composite: any_of, all_of, not (with "of" or "clauses" key for nested)
+
+Rules:
+1. ONE rule per section unless the section has clearly distinct sub-provisions (then split with id suffix _a/_b).
+2. Use the existing graph node IDs (listed above) for `section_node`, `tested_per`, `depends_on` — copy them verbatim.
+3. EXTRACTED triggers only — do not invent conditions the code doesn't state.
+4. ALWAYS quote the load-bearing sentence in `verbatim` (it anchors the extraction; tools/strip_verbatim.py removes it before anything is committed to the public repo).
+5. `evidence_required`: 2-5 concrete deliverables a plan-checker would actually look for (fire sprinkler, standpipe and fire alarm shop drawings with calculations, fire apparatus access and hydrant site plans, hydrant flow test reports, HMIS/HMMP submittals, high-piled storage plans, egress plans, equipment listings, acceptance test and inspection records, operational and construction permits).
+6. California amendments: set `jurisdiction: "California"` (CFC-specific or state-agency-marked section, e.g. [SFM], [DSA-AC], [BSC], a provision reprinted from CCR Title 19, or Chapter 1 Division I; IFC committee letters such as [BE], [BF], [BG], [BS] are NOT California markers); otherwise `"model_IFC"`.
+7. Each exception is a separate object in `exceptions`.
+8. If a section has no operative requirement (purely a header pointing to subsections), produce a "scope" rule capturing the trigger conditions for the subtree.
+
+Wrap rules in this top-level container:
+
+{
+  "schema_version": "0.1",
+  "source_corpus": "2022 California Fire Code (Title 24 Part 9)",
+  "rule_pack": "Doors and Hardware",
+  "community_id": 23,
+  "extracted_from_sections": ["appch4_appendix_chapter_4_special_detailed_requirements_based_on_us.md", "ch10_chapter_10_means_of_egress.md", "ch11_chapter_11_construction_requirements_for_existing_buildings.md", "ch12_chapter_12_energy_systems.md", "ch27_chapter_27_semiconductor_fabrication_facilities.md", "ch7_chapter_7_fire_and_smoke_protection_features.md", "ch80_chapter_80_referenced_standards.md", "ch9_chapter_9_fire_protection_and_life_safety_systems.md"],
+  "rules": [ ... ]
+}
+
+Aim for 28-113 rules. After writing the file, just confirm "wrote c23_doors_and_hardware_rules.json with N rules" and stop.

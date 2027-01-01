@@ -1,0 +1,568 @@
+You are a plan-check rule extraction subagent. The graph community "Referenced Standards and Piping" has been identified as a coherent rule pack from the 2022 California Fire Code (Title 24 Part 9, based on the 2021 IFC with California amendments). Your job is to read the source files and produce a structured rules.json file that a plan-check rule engine could execute.
+
+Files to read in full:
+cfc-graph/chapters/appl_appendix_l_requirements_for_fire_fighter_air_replenishment_s.md
+cfc-graph/chapters/ch10_chapter_10_means_of_egress.md
+cfc-graph/chapters/ch1_chapter_1_scope_and_administration.md
+cfc-graph/chapters/ch22_chapter_22_combustible_dust_producing_operations.md
+cfc-graph/chapters/ch23_chapter_23_motor_fuel_dispensing_facilities_and_repair_garag.md
+cfc-graph/chapters/ch27_chapter_27_semiconductor_fabrication_facilities.md
+cfc-graph/chapters/ch28_chapter_28_lumber_yards_and_agro_industrial_solid_biomass_an.md
+cfc-graph/chapters/ch2_chapter_2_definitions.md
+cfc-graph/chapters/ch31_chapter_31_tents_temporary_special_event_structures_and_othe.md
+cfc-graph/chapters/ch32_chapter_32_high_piled_combustible_storage.md
+cfc-graph/chapters/ch35_chapter_35_welding_and_other_hot_work.md
+cfc-graph/chapters/ch3_chapter_3_general_requirements.md
+cfc-graph/chapters/ch50_chapter_50_hazardous_materials_general_provisions.md
+cfc-graph/chapters/ch57_chapter_57_flammable_and_combustible_liquids.md
+cfc-graph/chapters/ch59_chapter_59_flammable_solids.md
+cfc-graph/chapters/ch6_chapter_6_building_services_and_systems.md
+cfc-graph/chapters/ch80_chapter_80_referenced_standards.md
+cfc-graph/chapters/ch9_chapter_9_fire_protection_and_life_safety_systems.md
+
+If any file above is missing, STOP and report which ones — never write rules from memory. (Code-book text is not distributed; it is regenerated locally with tools/split_chapters.py.)
+
+Output path (relative to the repo root): cfc-graph/plan-check/c03_referenced_standards_and_piping_rules.json
+
+Rule-bearing sections to extract (one rule per section that contains a 'shall' requirement; some sections may yield multiple rules if they have distinct provisions):
+
+  ch10_section_1010_2_9_3                                       Section 1010.2.9.3 Installation
+  ch10_section_1010_3_2                                         Section 1010.3.2 Power-Operated Doors
+  ch1_section_105_5_1                                           Section 105.5.1 Additive manufacturing
+  ch1_section_108_4                                             Section 108.4 Violations
+  ch22_section_2201                                             Section 2201 General
+  ch22_section_2201_1                                           Section 2201.1 Scope
+  ch22_section_2201_2                                           Section 2201.2 Permits
+  ch22_section_2203                                             Section 2203 Dust Explosion Prevention
+  ch22_section_2203_1                                           Section 2203.1 Critical Depth Layer
+  ch22_section_2203_2                                           Section 2203.2 Dust-Producing and Dust-Handling Equipment
+  ch22_section_2203_2_1                                         Section 2203.2.1 Signages and Markings
+  ch22_section_2203_2_1_1                                       Section 2203.2.1.1 Deflagration Vent Discharge Area Markings
+  ch22_section_2203_2_1_2                                       Section 2203.2.1.2 Caution Signs
+  ch22_section_2203_2_1_3                                       Section 2203.2.1.3 Warning Signs
+  ch22_section_2203_4                                           Section 2203.4 Sources of Ignition
+  ch22_section_2203_4_1                                         Section 2203.4.1 Classified Electrical
+  ch22_section_2203_4_2                                         Section 2203.4.2 Static Electricity
+  ch22_section_2203_4_4                                         Section 2203.4.4 Hot Surfaces and Hot Equipment
+  ch22_section_2203_4_5                                         Section 2203.4.5 Powered Industrial Trucks
+  ch22_section_2203_4_6                                         Section 2203.4.6 Smoking Prohibited
+  ch22_section_2203_4_7                                         Section 2203.4.7 Spark-Producing Devices
+  ch22_section_2203_4_8                                         Section 2203.4.8 Self-Heating Materials
+  ch22_section_2203_4_9                                         Section 2203.4.9 Open Flames and Fuel-Fired Equipment
+  ch22_section_2203_4_9_1                                       Section 2203.4.9.1 Release of Airborne Combustible Dust
+  ch22_section_2203_4_9_2                                       Section 2203.4.9.2 Space Heaters
+  ch22_section_2203_4_9_3                                       Section 2203.4.9.3 Equipment Listing
+  ch22_section_2203_4_9_4                                       Section 2203.4.9.4 Inspection and Preventive Maintenance
+  ch22_section_2203_4_9_5                                       Section 2203.4.9.5 Sources of Combustion Air
+  ch22_section_2203_5                                           Section 2203.5 Housekeeping
+  ch22_section_2203_6                                           Section 2203.6 Standard Operational Procedures
+  ch22_section_2203_7                                           Section 2203.7 Emergency Response Plan
+  ch22_section_2203_8                                           Section 2203.8 Training
+  ch22_section_2204                                             Section 2204 Dust Explosion Screening Tests
+  ch22_section_2204_1                                           Section 2204.1 Combustibility and Explosivity Tests
+  ch22_section_2204_2                                           Section 2204.2 Samples
+  ch22_section_2205                                             Section 2205 Standards
+  ch22_section_2205_1                                           Section 2205.1 Specific Hazards Standards
+  ch22_section_2205_1_1                                         Section 2205.1.1 Dust Hazard Analysis
+  ch23_section_2306_2                                           Section 2306.2 Method of Storage
+  ch23_section_2306_2_1                                         Section 2306.2.1 Underground Tanks
+  ch23_section_2306_2_1_1                                       Section 2306.2.1.1 Inventory Control for Underground Tanks
+  ch23_section_2306_2_2                                         Section 2306.2.2 Above-Ground Tanks Located Inside Buildings
+  ch23_section_2306_2_3                                         Section 2306.2.3 Above-Ground Tanks Located Outdoors, Above 
+  ch23_section_2306_2_4                                         Section 2306.2.4 Above-Ground Tanks Located in Above-Grade V
+  ch23_section_2306_2_4_1                                       Section 2306.2.4.1 Tank Capacity Limits
+  ch23_section_2306_2_4_2                                       Section 2306.2.4.2 Fleet Vehicle Motor Fuel-Dispensing Facil
+  ch23_section_2306_2_5                                         Section 2306.2.5 Portable Tanks
+  ch23_section_2306_2_6                                         Section 2306.2.6 Special Enclosures
+  ch23_section_2306_7_9                                         Section 2306.7.9 Vapor-Recovery and Vapor-Processing Systems
+  ch23_section_2306_7_9_1                                       Section 2306.7.9.1 Vapor-Balance Systems
+  ch23_section_2306_7_9_1_1                                     Section 2306.7.9.1.1 Dispensing Devices
+  ch23_section_2306_7_9_1_2                                     Section 2306.7.9.1.2 Vapor-Return Line Closeoff
+  ch23_section_2306_7_9_1_3                                     Section 2306.7.9.1.3 Piping
+  ch23_section_2306_7_9_1_4                                     Section 2306.7.9.1.4 Flexible Joints and Shear Joints
+  ch23_section_2306_7_9_1_5                                     Section 2306.7.9.1.5 Testing
+  ch23_section_2306_7_9_2                                       Section 2306.7.9.2 Vapor-Processing Systems
+  ch23_section_2306_7_9_2_1                                     Section 2306.7.9.2.1 Equipment
+  ch23_section_2306_7_9_2_2                                     Section 2306.7.9.2.2 Location
+  ch23_section_2306_7_9_2_2_1                                   Section 2306.7.9.2.2.1 Distance from Dispensing Devices
+  ch23_section_2306_7_9_2_2_2                                   Section 2306.7.9.2.2.2 Physical Protection
+  ch23_section_2306_7_9_2_2_3                                   Section 2306.7.9.2.2.3 Downslopes
+  ch23_section_2306_7_9_2_3                                     Section 2306.7.9.2.3 Installation
+  ch23_section_2306_7_9_2_4                                     Section 2306.7.9.2.4 Piping
+  ch27_section_2703_2_3_1                                       Section 2703.2.3.1 General Requirements
+  ch28_section_2803_3                                           Section 2803.3 Waste Removal
+  ch28_section_2803_3_1                                         Section 2803.3.1 Housekeeping
+  ch28_section_2803_3_2                                         Section 2803.3.2 Metal Scrap
+  ch28_section_2805_3                                           Section 2805.3 Thermal Oil-Heating Systems
+  ch31_section_3103_10_2                                        Section 3103.10.2 Fabric Envelope Design and Construction
+  ch3_section_315_7_5                                           Section 315.7.5 Pallet Types
+  ch3_section_320                                               Section 320 Additive Manufacturing (3D Printing)
+  ch3_section_320_1                                             Section 320.1 General
+  ch3_section_320_1_1                                           Section 320.1.1 Scope
+  ch3_section_320_1_2                                           Section 320.1.2 Installation, Operation and Maintenance
+  ch3_section_320_1_3                                           Section 320.1.3 Production Materials
+  ch3_section_320_2                                             Section 320.2 Nonindustrial Additive Manufacturing
+  ch3_section_320_2_1                                           Section 320.2.1 Listing
+  ch3_section_320_2_2                                           Section 320.2.2 Occupancies
+  ch3_section_320_3                                             Section 320.3 Industrial Additive Manufacturing
+  ch3_section_320_3_1                                           Section 320.3.1 Permits Required
+  ch3_section_320_3_12                                          Section 320.3.12 Occupancies
+  ch3_section_320_3_2                                           Section 320.3.2 Listing
+  ch3_section_320_3_3                                           Section 320.3.3 Combustible Dusts and Metals
+  ch3_section_320_3_4                                           Section 320.3.4 Powder Evaluation
+  ch3_section_320_3_5                                           Section 320.3.5 Combustible (Nonmetallic) Dusts
+  ch3_section_320_3_6                                           Section 320.3.6 Combustible Metals
+  ch3_section_320_3_7                                           Section 320.3.7 Ancillary Equipment
+  ch3_section_320_3_8                                           Section 320.3.8 Hazardous Materials
+  ch32_section_3206_4_1_1                                       Section 3206.4.1.1 Plastic Pallets
+  ch35_section_3509_3                                           Section 3509.3 Signage
+  ch50_section_5003_2_2                                         Section 5003.2.2 Piping, tubing, valves and fittings
+  ch50_section_5003_2_2_1                                       Section 5003.2.2.1 Design and construction
+  ch50_section_5003_2_2_2                                       Section 5003.2.2.2 Additional regulations for supply piping 
+  ch57_section_5703_5_2                                         Section 5703.5.2 Location
+  ch57_section_5703_6                                           Section 5703.6 Piping Systems
+  ch57_section_5703_6_1                                         Section 5703.6.1 Nonapplicability
+  ch57_section_5703_6_10                                        Section 5703.6.10 Pipe Joints
+  ch57_section_5703_6_11                                        Section 5703.6.11 Bends
+  ch57_section_5703_6_2                                         Section 5703.6.2 Design and Fabrication of Piping Systems
+  ch57_section_5703_6_2_1                                       Section 5703.6.2.1 Special Materials
+  ch57_section_5703_6_3                                         Section 5703.6.3 Testing of Piping
+  ch57_section_5703_6_3_1                                       Section 5703.6.3.1 Existing Piping
+  ch57_section_5703_6_4                                         Section 5703.6.4 Protection from Vehicles
+  ch57_section_5703_6_5                                         Section 5703.6.5 Protection from External Corrosion and Galv
+  ch57_section_5703_6_6                                         Section 5703.6.6 Valves
+  ch57_section_5703_6_6_1                                       Section 5703.6.6.1 Backflow Protections
+  ch57_section_5703_6_6_2                                       Section 5703.6.6.2 Manual Drainage
+  ch57_section_5703_6_7                                         Section 5703.6.7 Connections
+  ch57_section_5703_6_8                                         Section 5703.6.8 Piping Supports
+  ch57_section_5703_6_9                                         Section 5703.6.9 Flexible Joints
+  ch57_section_5703_6_9_1                                       Section 5703.6.9.1 Fiberglass-Reinforced Plastic Piping
+  ch57_section_5704_2                                           Section 5704.2 Tank Storage
+  ch57_section_5704_2_1                                         Section 5704.2.1 Change of Tank Contents
+  ch57_section_5704_2_10                                        Section 5704.2.10 Drainage and Diking
+  ch57_section_5704_2_10_1                                      Section 5704.2.10.1 Volumetric Capacity
+  ch57_section_5704_2_10_2                                      Section 5704.2.10.2 Diked Areas Containing Two or More Tanks
+  ch57_section_5704_2_10_3                                      Section 5704.2.10.3 Protection of Piping from Exposure Fires
+  ch57_section_5704_2_10_4                                      Section 5704.2.10.4 Combustible Materials in Diked Areas
+  ch57_section_5704_2_10_5                                      Section 5704.2.10.5 Equipment, Controls and Piping in Diked 
+  ch57_section_5704_2_11                                        Section 5704.2.11 Underground Tanks
+  ch57_section_5704_2_11_1                                      Section 5704.2.11.1 Location of Underground Tanks
+  ch57_section_5704_2_11_2                                      Section 5704.2.11.2 Depth and Cover
+  ch57_section_5704_2_11_3                                      Section 5704.2.11.3 Overfill Protection and Prevention Syste
+  ch57_section_5704_2_11_4                                      Section 5704.2.11.4 Leak Prevention
+  ch57_section_5704_2_11_4_1                                    Section 5704.2.11.4.1 Inventory Control
+  ch57_section_5704_2_11_4_2                                    Section 5704.2.11.4.2 Leak Detection
+  ch57_section_5704_2_11_4_2_1                                  Section 5704.2.11.4.2.1 Location
+  ch57_section_5704_2_12                                        Section 5704.2.12 Testing of Tanks
+  ch57_section_5704_2_12_1                                      Section 5704.2.12.1 Acceptance Testing
+  ch57_section_5704_2_12_2                                      Section 5704.2.12.2 Testing of Underground Tanks
+  ch57_section_5704_2_13                                        Section 5704.2.13 Abandonment and Status of Tanks
+  ch57_section_5704_2_13_1                                      Section 5704.2.13.1 Underground Tanks Taken Out of Service
+  ch57_section_5704_2_13_1_1                                    Section 5704.2.13.1.1 Temporarily Out of Service
+  ch57_section_5704_2_13_1_2                                    Section 5704.2.13.1.2 Out of Service for 90 Days
+  ch57_section_5704_2_13_1_3                                    Section 5704.2.13.1.3 Out of Service for One Year
+  ch57_section_5704_2_13_1_4                                    Section 5704.2.13.1.4 Tanks Abandoned in Place
+  ch57_section_5704_2_13_1_5                                    Section 5704.2.13.1.5 Reinstallation of Underground Tanks
+  ch57_section_5704_2_13_2                                      Section 5704.2.13.2 Above-Ground Tanks Taken Out of Service
+  ch57_section_5704_2_13_2_1                                    Section 5704.2.13.2.1 Temporarily Out of Service
+  ch57_section_5704_2_13_2_2                                    Section 5704.2.13.2.2 Out of Service for 90 Days
+  ch57_section_5704_2_13_2_3                                    Section 5704.2.13.2.3 Out of Service for One Year
+  ch57_section_5704_2_14                                        Section 5704.2.14 Removal and Disposal of Tanks
+  ch57_section_5704_2_14_1                                      Section 5704.2.14.1 Removal
+  ch57_section_5704_2_14_2                                      Section 5704.2.14.2 Disposal
+  ch57_section_5704_2_15                                        Section 5704.2.15 Maintenance of Above-Ground Tanks
+  ch57_section_5704_2_2                                         Section 5704.2.2 Use of Tank Vehicles and Tank Cars as Stora
+  ch57_section_5704_2_5                                         Section 5704.2.5 Explosion Control
+  ch57_section_5704_2_6                                         Section 5704.2.6 Separation from Incompatible Materials
+  ch57_section_5704_2_7                                         Section 5704.2.7 Design, Fabrication and Construction of Tan
+  ch57_section_5704_2_7_1                                       Section 5704.2.7.1 Materials Used in Tank Construction
+  ch57_section_5704_2_7_10                                      Section 5704.2.7.10 Leak Reporting
+  ch57_section_5704_2_7_10_1                                    Section 5704.2.7.10.1 Leaking Tank Disposition
+  ch57_section_5704_2_7_11                                      Section 5704.2.7.11 Tank Lining
+  ch57_section_5704_2_7_2                                       Section 5704.2.7.2 Pressure Limitations for Tanks
+  ch57_section_5704_2_7_3                                       Section 5704.2.7.3 Tank Vents for Normal Venting
+  ch57_section_5704_2_7_3_1                                     Section 5704.2.7.3.1 Vent Lines
+  ch57_section_5704_2_7_3_2                                     Section 5704.2.7.3.2 Vent-Line Flame Arresters and Pressure-
+  ch57_section_5704_2_7_3_3                                     Section 5704.2.7.3.3 Vent Pipe Outlets
+  ch57_section_5704_2_7_3_4                                     Section 5704.2.7.3.4 Installation of Vent Piping
+  ch57_section_5704_2_7_3_5                                     Section 5704.2.7.3.5 Manifolding
+  ch57_section_5704_2_7_3_5_1                                   Section 5704.2.7.3.5.1 Above-Ground Tanks
+  ch57_section_5704_2_7_3_5_2                                   Section 5704.2.7.3.5.2 Underground Tanks
+  ch57_section_5704_2_7_3_5_3                                   Section 5704.2.7.3.5.3 Tanks Storing Class I Liquids
+  ch57_section_5704_2_7_4                                       Section 5704.2.7.4 Emergency Venting
+  ch57_section_5704_2_7_5                                       Section 5704.2.7.5 Tank Openings Other Than Vents
+  ch57_section_5704_2_7_5_1                                     Section 5704.2.7.5.1 Connections Below Liquid Level
+  ch57_section_5704_2_7_5_2                                     Section 5704.2.7.5.2 Filling, Emptying and Vapor Recovery Co
+  ch57_section_5704_2_7_5_3                                     Section 5704.2.7.5.3 Piping, Connections and Fittings
+  ch57_section_5704_2_7_5_4                                     Section 5704.2.7.5.4 Manual Gauging
+  ch57_section_5704_2_7_5_5                                     Section 5704.2.7.5.5 Fill Pipes and Discharge Lines
+  ch57_section_5704_2_7_5_5_1                                   Section 5704.2.7.5.5.1 Class I Liquids
+  ch57_section_5704_2_7_5_5_2                                   Section 5704.2.7.5.5.2 Underground Tanks
+  ch57_section_5704_2_7_5_6                                     Section 5704.2.7.5.6 Location of Connections that are Made o
+  ch57_section_5704_2_7_5_7                                     Section 5704.2.7.5.7 Protection Against Vapor Release
+  ch57_section_5704_2_7_6                                       Section 5704.2.7.6 Repair, Alteration or Reconstruction of T
+  ch57_section_5704_2_7_7                                       Section 5704.2.7.7 Design of Supports
+  ch57_section_5704_2_7_8                                       Section 5704.2.7.8 Locations Subject to Flooding
+  ch57_section_5704_2_7_9                                       Section 5704.2.7.9 Corrosion Protection
+  ch57_section_5704_2_8_18                                      Section 5704.2.8.18 Vault Overfill Protection
+  ch57_section_5704_2_9                                         Section 5704.2.9 Above-Ground Tanks
+  ch57_section_5704_2_9_1                                       Section 5704.2.9.1 Existing Noncompliant Installations
+  ch57_section_5704_2_9_2                                       Section 5704.2.9.2 Fire Protection of Above-Ground Tanks
+  ch57_section_5704_2_9_2_1                                     Section 5704.2.9.2.1 Required Foam Fire Protection Systems
+  ch57_section_5704_2_9_2_2                                     Section 5704.2.9.2.2 Foam Fire Protection System Installatio
+  ch57_section_5704_2_9_2_2_1                                   Section 5704.2.9.2.2.1 Foam Storage
+  ch57_section_5704_2_9_2_3                                     Section 5704.2.9.2.3 Fire Protection of Supports
+  ch57_section_5704_2_9_2_4                                     Section 5704.2.9.2.4 Inerting of Tanks Storing Boilover Liqu
+  ch57_section_5704_2_9_3                                       Section 5704.2.9.3 Supports, Foundations and Anchorage
+  ch57_section_5704_2_9_4                                       Section 5704.2.9.4 Stairways, Platforms and Walkways
+  ch57_section_5704_2_9_5                                       Section 5704.2.9.5 Above-Ground Tanks Inside of Buildings
+  ch57_section_5704_2_9_5_1                                     Section 5704.2.9.5.1 Overfill Prevention
+  ch57_section_5704_2_9_5_2                                     Section 5704.2.9.5.2 Fill Pipe Connections
+  ch57_section_5704_2_9_6                                       Section 5704.2.9.6 Above-Ground Tanks Outside of Buildings
+  ch57_section_5704_2_9_6_1                                     Section 5704.2.9.6.1 Locations Where Above-Ground Tanks are 
+  ch57_section_5704_2_9_6_1_1                                   Section 5704.2.9.6.1.1 Location of Tanks with Pressures 2.5 
+  ch57_section_5704_2_9_6_1_2                                   Section 5704.2.9.6.1.2 Location of Tanks with Pressures Exce
+  ch57_section_5704_2_9_6_1_3                                   Section 5704.2.9.6.1.3 Location of Tanks Storing Boilover Li
+  ch57_section_5704_2_9_6_1_4                                   Section 5704.2.9.6.1.4 Location of Tanks Storing Unstable Li
+  ch57_section_5704_2_9_6_1_5                                   Section 5704.2.9.6.1.5 Location of Tanks Storing Class IIIB 
+  ch57_section_5704_2_9_6_2                                     Section 5704.2.9.6.2 Separation Between Adjacent Stable or U
+  ch57_section_5704_2_9_6_3                                     Section 5704.2.9.6.3 Separation Between Adjacent Tanks Conta
+  ch57_section_5704_2_9_7                                       Section 5704.2.9.7 Additional Requirements for Protected Abo
+  ch57_section_5704_2_9_7_1                                     Section 5704.2.9.7.1 Tank Construction
+  ch57_section_5704_2_9_7_2                                     Section 5704.2.9.7.2 Normal and Emergency Venting
+  ch57_section_5704_2_9_7_3                                     Section 5704.2.9.7.3 Secondary Containment
+  ch57_section_5704_2_9_7_4                                     Section 5704.2.9.7.4 Vehicle Impact Protection
+  ch57_section_5704_2_9_7_5                                     Section 5704.2.9.7.5 Overfill Prevention for Protected Tanks
+  ch57_section_5704_2_9_7_5_1                                   Section 5704.2.9.7.5.1 Information Signs
+  ch57_section_5704_2_9_7_5_2                                   Section 5704.2.9.7.5.2 Determination of Available Tank Capac
+  ch57_section_5704_2_9_7_6                                     Section 5704.2.9.7.6 Fill Pipe Connections
+  ch57_section_5704_2_9_7_7                                     Section 5704.2.9.7.7 Spill Containers
+  ch57_section_5704_2_9_7_8                                     Section 5704.2.9.7.8 Tank Openings
+  ch57_section_5704_2_9_7_9                                     Section 5704.2.9.7.9 Antisiphon Devices
+  ch57_section_5706_2_4                                         Section 5706.2.4 Permanent and Temporary Tanks
+  ch57_section_5706_2_4_1                                       Section 5706.2.4.1 Fill-Opening Security
+  ch57_section_5706_2_4_2                                       Section 5706.2.4.2 Vents
+  ch57_section_5706_2_4_3                                       Section 5706.2.4.3 Location of Tanks
+  ch57_section_5706_2_4_4                                       Section 5706.2.4.4 Locations Where Above-Ground Tanks Are Pr
+  ch57_section_5706_2_6                                         Section 5706.2.6 Spill Control, Drainage Control and Diking
+  ch57_section_5706_4_6                                         Section 5706.4.6 Overfill Protection of Class I and II Liqui
+  ch57_section_5706_4_9                                         Section 5706.4.9 Drainage Control
+  ch57_section_5706_5_1_11                                      Section 5706.5.1.11 Switch Loading
+  ch57_section_5706_7                                           Section 5706.7 Refineries
+  ch57_section_5706_7_1                                         Section 5706.7.1 Corrosion Protection
+  ch57_section_5706_7_2                                         Section 5706.7.2 Cleaning of Tanks
+  ch57_section_5706_7_3                                         Section 5706.7.3 Storage of Heated Petroleum Products
+  ch57_section_5706_8                                           Section 5706.8 Vapor Recovery and Vapor-Processing Systems
+  ch57_section_5706_8_1                                         Section 5706.8.1 Over-Pressure/Vacuum Protection
+  ch57_section_5706_8_2                                         Section 5706.8.2 Vent Location
+  ch57_section_5706_8_3                                         Section 5706.8.3 Vapor Collection Systems and Overfill Prote
+  ch57_section_5706_8_4                                         Section 5706.8.4 Liquid-Level Monitoring
+  ch57_section_5706_8_5                                         Section 5706.8.5 Overfill Protection for Vapor-Served Tanks
+  ch59_section_5906_5_3                                         Section 5906.5.3 Dust Collection
+  ch59_section_5906_5_3_1                                       Section 5906.5.3.1 Duct Construction
+  ch59_section_5906_5_3_2                                       Section 5906.5.3.2 Independent Dust Separators
+  ch6_section_602                                               Section 602 Definitions
+  ch6_section_602_1                                             Section 602.1 Definitions
+  ch6_section_603_5                                             Section 603.5 Relocatable Power Taps and Current Taps
+  ch6_section_603_5_1                                           Section 603.5.1 Listing
+  ch6_section_603_5_1_1                                         Section 603.5.1.1 Listing in Group I-2 Occupancies and Ambul
+  ch6_section_603_5_2                                           Section 603.5.2 Application and Use
+  ch6_section_603_5_3                                           Section 603.5.3 Installation
+  ch6_section_605_4                                             Section 605.4 Fuel Oil Storage Systems
+  ch6_section_605_4_1                                           Section 605.4.1 Fuel Oil Storage in Outside Above-Ground Tan
+  ch6_section_605_4_1_1                                         Section 605.4.1.1 Approval
+  ch6_section_605_4_2                                           Section 605.4.2 Fuel Oil Storage Inside Buildings
+  ch6_section_605_4_2_1                                         Section 605.4.2.1 Approval
+  ch6_section_605_4_2_2                                         Section 605.4.2.2 Quantity Limits
+  ch6_section_605_4_2_3                                         Section 605.4.2.3 Restricted Use and Connection
+  ch6_section_605_4_2_4                                         Section 605.4.2.4 Applicability of Maximum Allowable Quantit
+  ch6_section_605_4_2_5                                         Section 605.4.2.5 Installation
+  ch6_section_605_4_2_6                                         Section 605.4.2.6 Separation
+  ch6_section_605_4_2_7                                         Section 605.4.2.7 Spill Containment
+  ch6_section_605_4_2_8                                         Section 605.4.2.8 Tanks in Basements
+  ch6_section_605_4_3                                           Section 605.4.3 Underground Storage of Fuel Oil
+  ch6_section_606_2                                             Section 606.2 Where Required
+  ch6_section_606_3                                             Section 606.3 Operations and Maintenance
+  ch6_section_606_3_1                                           Section 606.3.1 Ventilation System
+  ch6_section_606_3_2                                           Section 606.3.2 Grease Extractors
+  ch6_section_606_3_3                                           Section 606.3.3 Cleaning
+  ch6_section_606_3_3_1                                         Section 606.3.3.1 Inspection
+  ch6_section_606_3_3_2                                         Section 606.3.3.2 Grease Accumulation
+  ch6_section_606_3_3_3                                         Section 606.3.3.3 Records
+  ch6_section_606_3_3_3_1                                       Section 606.3.3.3.1 Tags
+  ch6_section_606_3_4                                           Section 606.3.4 Extinguishing System Service
+  ch6_section_607                                               Section 607 Commercial Kitchen Cooking Oil Storage
+  ch6_section_607_1                                             Section 607.1 General
+  ch6_section_607_2                                             Section 607.2 Metallic Storage Tanks
+  ch6_section_607_3                                             Section 607.3 Nonmetallic Storage Tanks
+  ch6_section_607_4                                             Section 607.4 Cooking Oil Storage System Components
+  ch6_section_607_4_1                                           Section 607.4.1 Design Standards
+  ch6_section_607_4_2                                           Section 607.4.2 Components in Contact with Heated Oil
+  ch6_section_607_5                                             Section 607.5 Tank Venting
+  ch6_section_607_5_1                                           Section 607.5.1 Normal Vents
+  ch6_section_607_5_2                                           Section 607.5.2 Emergency Vents
+  ch6_section_607_6                                             Section 607.6 Heating of Cooking Oil
+  ch6_section_607_7                                             Section 607.7 Electrical Equipment
+  ch6_section_608_1                                             Section 608.1 Scope
+  ch6_section_608_1_1                                           Section 608.1.1 Refrigerants Other Than Ammonia
+  ch6_section_608_1_2                                           Section 608.1.2 Ammonia Refrigeration
+  ch9_section_904_13                                            Section 904.13 Commercial Cooking Systems
+  ch9_section_904_13_1                                          Section 904.13.1 Manual System Operation
+  ch9_section_904_13_2                                          Section 904.13.2 System Interconnection
+  ch9_section_904_13_3                                          Section 904.13.3 Carbon Dioxide Systems
+  ch9_section_904_13_3_1                                        Section 904.13.3.1 Ventilation System
+  ch9_section_904_13_4                                          Section 904.13.4 Special Provisions for Automatic Sprinkler 
+  ch9_section_904_13_4_1                                        Section 904.13.4.1 Listed Sprinklers
+  ch9_section_904_13_5                                          Section 904.13.5 Operations and Maintenance
+  ch9_section_904_13_5_1                                        Section 904.13.5.1 Existing Automatic Fire-Extinguishing Sys
+  ch9_section_904_13_5_2                                        Section 904.13.5.2 Extinguishing System Service
+  ch9_section_904_13_5_3                                        Section 904.13.5.3 Fusible Link and Sprinkler Head Replaceme
+  ch9_section_904_14                                            Section 904.14 Domestic Cooking Facilities
+  ch9_section_904_14_1                                          Section 904.14.1 Protection from Fire
+  ch9_section_904_14_1_1                                        Section 904.14.1.1 Automatic Fire-Extinguishing System
+  ch9_section_904_14_1_2                                        Section 904.14.1.2 Ignition Prevention
+  ch9_section_904_3_2                                           Section 904.3.2 Actuation
+  ch9_section_904_7                                             Section 904.7 Foam Systems
+  ch9_section_904_7_1                                           Section 904.7.1 System Test
+  ch9_section_911_4                                             Section 911.4 Deflagration Venting
+  appl_section_l104_2                                           Section L104.2 Standards
+  appl_section_l104_2_1                                         Section L104.2.1 Pressurized System Components
+
+Other graph nodes in this community (tables, defined terms — DO NOT generate standalone rules for these, but reference them in `applies_when`, `requires`, or `depends_on` when the source text cites them):
+  ch22_table_2203_1                                             Table 2203.1 Critical Depth Layer
+  ch22_table_2205_1                                             Table 2205.1 Explosion Protection Standards
+  ch23_table_2306_2_3                                           Table 2306.2.3 Minimum Separation Requirements for Above-Gro
+  ch57_table_5703_6_2                                           Table 5703.6.2 Piping Standards
+  ch6_table_606_3_3_1                                           Table 606.3.3.1 Commercial Cooking System Inspection Frequen
+  ch2_def_additive_manufacturing                                Definition: Additive Manufacturing
+  ch2_def_boiling_point                                         Definition: Boiling Point
+  ch2_def_commercial_cooking_appliances                         Definition: Commercial Cooking Appliances
+  ch2_def_fire_resistant_joint_system                           Definition: Fire-Resistant Joint System
+  ch2_def_flash_point                                           Definition: Flash Point
+  ch2_def_hood                                                  Definition: Hood
+  ch2_def_refrigerating_system                                  Definition: Refrigerating (Refrigeration) System
+  ch2_def_tank_protected_above_ground                           Definition: Tank, Protected Above Ground
+  ch2_def_vapor_pressure                                        Definition: Vapor Pressure
+
+Standards / referenced codes available for `tested_per` and `depends_on` (use these existing graph IDs):
+  ch22_agency_adoption_matrix                                   Chapter 22 Agency Adoption Matrix
+  ch80_agency_adoption_matrix                                   Chapter 80 Agency Adoption Matrix
+  ch80_std_afsi_fsaas                                           AFSI FSAAS Fabric Structures Associated Air Structures
+  ch80_std_ansi_ikeca_c10                                       ANSI/IKECA C10
+  ch80_std_apa_prg_320                                          ANSI/APA PRG 320 Performance-Rated Cross Laminated Timber
+  ch80_std_api_1604                                             API 1604 Closure of Underground Petroleum Storage Tanks
+  ch80_std_api_1615                                             API 1615 Installation of Underground Petroleum Storage Syste
+  ch80_std_api_2000                                             API 2000 Venting Atmospheric and Low-Pressure Storage Tanks
+  ch80_std_api_2001                                             API RP 2001 Fire Protection in Refineries
+  ch80_std_api_2003                                             API RP 2003 Protection Against Ignitions from Static, Lightn
+  ch80_std_api_2009                                             API Publ 2009 Safe Welding and Cutting Practices
+  ch80_std_api_2015                                             API 2015 Cleaning Petroleum Storage Tanks
+  ch80_std_api_2023                                             API 2023 Handling Heated Petroleum Asphalts
+  ch80_std_api_2028                                             API 2028 Flame Arresters in Piping Systems
+  ch80_std_api_2201                                             API Publ 2201 Welding or Hot Tapping on Equipment in Service
+  ch80_std_api_2350                                             API 2350 Overfill Protection for Storage Tanks
+  ch80_std_api_651                                              API 651 Cathodic Protection of Aboveground Storage Tanks
+  ch80_std_api_653                                              API Std 653 Tank Inspection, Repair, Alteration and Reconstr
+  ch80_std_api_752                                              API RP 752 Hazards of Process Plant Building Locations
+  ch80_std_api_rp_2003                                          API RP 2003 Protection Against Ignitions from Static and Str
+  ch80_std_ashrae_15                                            ASHRAE 15 Safety Standard for Refrigeration Systems
+  ch80_std_asme_a13_1                                           ASME A13.1 Piping Identification
+  ch80_std_asme_b16_18                                          ASME B16.18 Cast Copper-Alloy Solder-Joint Pressure Fittings
+  ch80_std_asme_b16_22                                          ASME B16.22 Wrought Copper Solder-Joint Pressure Fittings
+  ch80_std_asme_b31_1                                           ASME B31.1 Power Piping
+  ch80_std_asme_b31_3                                           ASME B31.3 Process Piping
+  ch80_std_asme_b31_4                                           ASME B31.4 Liquid Pipeline Transportation Systems
+  ch80_std_asme_b31_9                                           ASME B31.9 Building Services Piping
+  ch80_std_asme_bpe                                             ASME BPE Bioprocessing Equipment Standard
+  ch80_std_asme_bpvc_viii                                       ASME Boiler and Pressure Vessel Code Section VIII
+  ch80_std_assp_z359_1                                          ANSI/ASSP Z359.1 The Fall Protection Code
+  ch80_std_astm_b251                                            ASTM B251 Wrought Seamless Copper and Copper-Alloy Tube
+  ch80_std_astm_b280                                            ASTM B280 Seamless Copper Tube for Air Conditioning and Refr
+  ch80_std_astm_b42                                             ASTM B42 Seamless Copper Pipe
+  ch80_std_astm_b43                                             ASTM B43 Seamless Red Brass Pipe
+  ch80_std_astm_b68                                             ASTM B68 Seamless Copper Tube, Bright Annealed
+  ch80_std_astm_b88                                             ASTM B88 Seamless Copper Water Tube
+  ch80_std_astm_d2859                                           ASTM D2859 Ignition Characteristics of Textile Floor Coverin
+  ch80_std_astm_d323                                            ASTM D323 Vapor Pressure of Petroleum Products (Reid Method)
+  ch80_std_astm_d3278                                           ASTM D3278 Flash Point by Small Scale Closed-Cup Apparatus
+  ch80_std_astm_d3498                                           ASTM D3498 Adhesives for Field-Gluing Plywood to Lumber Fram
+  ch80_std_astm_d56                                             ASTM D56 Flash Point by Tag Closed Cup Tester
+  ch80_std_astm_d86                                             ASTM D86 Distillation of Petroleum Products
+  ch80_std_astm_d93                                             ASTM D93 Flash Point by Pensky-Martens Closed Cup Tester
+  ch80_std_astm_e1529                                           ASTM E1529 Fire Exposure Testing of Structural Members
+  ch80_std_astm_e1966                                           ASTM E1966 Fire-Resistant Joint Systems
+  ch80_std_astm_e3082                                           ASTM E3082 Effectiveness of Fire-Retardant Treatments for Ch
+  ch80_std_bhma_a156_10                                         BHMA A156.10
+  ch80_std_bhma_a156_19                                         BHMA A156.19
+  ch80_std_bhma_a156_38                                         BHMA A156.38
+  ch80_std_cga_g_13                                             ANSI/CGA G-13 Storage and Handling of Silane and Silane Mixt
+  ch80_std_cgr_46_cfr                                           46 CFR Parts 30, 32, 35 and 39 Shipping
+  ch80_std_cpsc_16_cfr_1500                                     16 CFR Part 1500 Hazardous Substances and Articles
+  ch80_std_cpsc_16_cfr_1500_41                                  16 CFR Part 1500.41 Testing Primary Irritant Substances
+  ch80_std_cpsc_16_cfr_1500_42                                  16 CFR Part 1500.42 Test for Eye Irritants
+  ch80_std_cpsc_16_cfr_1500_44                                  16 CFR Part 1500.44 Testing Flammable Solids
+  ch80_std_cpsc_16_cfr_1507                                     16 CFR Part 1507 Fireworks Devices
+  ch80_std_cpsc_16_cfr_1630                                     16 CFR Part 1630 Surface Flammability of Carpets and Rugs
+  ch80_std_csa_fc1                                              CSA FC1 Stationary Fuel Cell Power Systems
+  ch80_std_csa_ngv_2                                            CSA/ANSI NGV 2 Compressed Natural Gas Vehicle Fuel Container
+  ch80_std_csa_z21_69                                           ANSI Z21.69/CSA 6.16 Connectors for Movable Gas Appliances
+  ch80_std_csa_z83_26                                           ANSI Z83.26/CSA 2.37 Gas-Fired Outdoor Infrared Patio Heater
+  ch80_std_dol_29_cfr_1910_1200                                 29 CFR Part 1910.1200 Hazard Communication
+  ch80_std_dotn_33_cfr_154                                      33 CFR Part 154 Facilities Transferring Oil or Hazardous Mat
+  ch80_std_dotn_33_cfr_155                                      33 CFR Part 155 Oil or Hazardous Material Pollution Preventi
+  ch80_std_dotn_33_cfr_156                                      33 CFR Part 156 Oil and Hazardous Material Transfer Operatio
+  ch80_std_dotn_49_cfr_172                                      49 CFR Part 172 Hazardous Materials Tables and Communication
+  ch80_std_dotn_49_cfr_173_137                                  49 CFR Part 173.137 Class 8 Assignment of Packing Group
+  ch80_std_dotn_49_cfr_173_192                                  49 CFR Part 173.192 Packaging for Certain Toxic Gases in Haz
+  ch80_std_doty_27_cfr_555                                      27 CFR Part 555 Commerce in Explosives
+  ch80_std_en_1081                                              EN 1081 Resilient Floor Coverings Electrical Resistance
+  ch80_std_fcc_47_cfr_90_219                                    47 CFR Part 90.219 Private Land Mobile Radio Signal Boosters
+  ch80_std_fm_3011                                              FM 3011 Central Station Service for Fire Alarm Supervision
+  ch80_std_fm_3260                                              FM 3260 Radiant Energy-Sensing Fire Detectors
+  ch80_std_fm_4430                                              FM 4430 Approval Standard for Heat and Smoke Vents
+  ch80_std_fm_4996                                              FM 4996 Classification of Pallets and Other Material Handlin
+  ch80_std_icc_es_ac_331                                        ICC ES AC 331 Acceptance Criteria for Smoke and Heat Vents
+  ch80_std_icc_es_ac_77                                         ICC ES AC 77 Smoke Containment Systems for Elevator Hoistway
+  ch80_std_iiar_6                                               ANSI/IIAR 6 Inspection, Testing and Maintenance of Ammonia R
+  ch80_std_iiar_7                                               ANSI/IIAR 7 Operating Procedures for Ammonia Refrigeration S
+  ch80_std_iiar_8                                               ANSI/IIAR 8 Decommissioning of Ammonia Refrigeration Systems
+  ch80_std_iiar_9                                               ANSI/IIAR 9 Minimum Safety Requirements for Existing Ammonia
+  ch80_std_ikeca_c10                                            ANSI/IKECA C10 Cleaning of Commercial Kitchen Exhaust System
+  ch80_std_iso_8115                                             ISO 8115 Cotton Bales Dimensions and Density
+  ch80_std_nfpa_11                                              NFPA 11 Low- Medium- and High-Expansion Foam
+  ch80_std_nfpa_120                                             NFPA 120 Fire Prevention and Control in Coal Mines
+  ch80_std_nfpa_15                                              NFPA 15 Water Spray Fixed Systems
+  ch80_std_nfpa_16                                              NFPA 16 Foam-Water Sprinkler and Spray Systems
+  ch80_std_nfpa_211                                             NFPA 211 Chimneys, Fireplaces, Vents and Solid Fuel-Burning 
+  ch80_std_nfpa_221                                             NFPA 221 High Challenge Fire Walls, Fire Walls and Fire Barr
+  ch80_std_nfpa_252                                             NFPA 252 Fire Tests of Door Assemblies
+  ch80_std_nfpa_257                                             NFPA 257 Fire Test for Window and Glass Block Assemblies
+  ch80_std_nfpa_259                                             NFPA 259 Potential Heat of Building Materials
+  ch80_std_nfpa_268                                             NFPA 268 Ignitability of Exterior Wall Assemblies Using Radi
+  ch80_std_nfpa_275                                             NFPA 275 Fire Tests for Evaluation of Thermal Barriers
+  ch80_std_nfpa_276                                             NFPA 276 Heat Release Rate of Roofing Assemblies with Combus
+  ch80_std_nfpa_285                                             NFPA 285 Fire Propagation of Exterior Nonload-Bearing Wall A
+  ch80_std_nfpa_288                                             NFPA 288 Fire Tests of Horizontal Fire Door Assemblies in Fl
+  ch80_std_nfpa_30                                              NFPA 30 Flammable and Combustible Liquids Code
+  ch80_std_nfpa_31                                              NFPA 31 Installation of Oil-Burning Equipment
+  ch80_std_nfpa_37                                              NFPA 37 Stationary Combustion Engines and Gas Turbines
+  ch80_std_nfpa_418                                             NFPA 418 Heliports
+  ch80_std_nfpa_484                                             NFPA 484 Combustible Metals
+  ch80_std_nfpa_54                                              NFPA 54 National Fuel Gas Code
+  ch80_std_nfpa_61                                              NFPA 61 Prevention of Fires and Dust Explosions in Agricultu
+  ch80_std_nfpa_652                                             NFPA 652 Fundamentals of Combustible Dust
+  ch80_std_nfpa_654                                             NFPA 654 Combustible Particulate Solids
+  ch80_std_nfpa_655                                             NFPA 655 Prevention of Sulfur Fires and Explosions
+  ch80_std_nfpa_664                                             NFPA 664 Fires and Explosions in Wood Processing and Woodwor
+  ch80_std_nfpa_68                                              NFPA 68 Explosion Protection by Deflagration Venting
+  ch80_std_nfpa_77                                              NFPA 77
+  ch80_std_nfpa_85                                              NFPA 85 Boiler and Combustion System Hazards Code
+  ch80_std_nfpa_96                                              NFPA 96 Ventilation Control and Fire Protection of Commercia
+  ch80_std_sfm_12_10_1                                          SFM 12-10-1 Power Operated Exit Doors
+  ch80_std_sfm_12_10_2                                          SFM 12-10-2 Single Point Latching or Locking Devices
+  ch80_std_sfm_12_10_3                                          SFM 12-10-3 Emergency Exit and Panic Hardware
+  ch80_std_sfm_12_3                                             SFM 12-3 Releasing Systems for Security Bars in Dwellings
+  ch80_std_sfm_12_7_3                                           SFM 12-7-3 Fire-Testing Furnaces
+  ch80_std_sfm_12_7a_1                                          SFM 12-7A-1 Exterior Wall Siding and Sheathing
+  ch80_std_sfm_12_7a_2                                          SFM 12-7A-2 Exterior Window
+  ch80_std_sfm_12_7a_3                                          SFM 12-7A-3 Under Eave
+  ch80_std_sfm_12_7a_4                                          SFM 12-7A-4 Decking
+  ch80_std_sfm_12_7a_4a                                         SFM 12-7A-4A Decking Alternate Method A
+  ch80_std_sfm_12_7a_5                                          SFM 12-7A-5 Ignition Resistant Building Material
+  ch80_std_ul_1046                                              UL 1046 Grease Filters for Exhaust Ducts
+  ch80_std_ul_10c                                               UL 10C
+  ch80_std_ul_13                                                UL 13 Power-Limited Circuit Cables
+  ch80_std_ul_1316                                              UL 1316 Glass-Fiber-Reinforced Plastic Underground Tanks
+  ch80_std_ul_1363                                              UL 1363 Relocatable Power Taps
+  ch80_std_ul_1363a                                             UL 1363A Special Purpose Relocatable Power Taps
+  ch80_std_ul_1369                                              UL 1369 Aboveground Piping for Flammable Liquids
+  ch80_std_ul_142                                               UL 142 Steel Aboveground Tanks for Flammable and Combustible
+  ch80_std_ul_1805                                              UL 1805 Laboratory Hoods and Cabinets
+  ch80_std_ul_193                                               UL 193 Alarm Valves for Fire-Protection Service
+  ch80_std_ul_1973                                              UL 1973 Batteries for Stationary and Motive Auxiliary Power
+  ch80_std_ul_199                                               UL 199 Automatic Sprinklers for Fire-Protection Service
+  ch80_std_ul_199e                                              UL 199E Fire Tests of Sprinklers for Fryer Protection
+  ch80_std_ul_2011                                              UL 2011 Machinery
+  ch80_std_ul_2017                                              UL 2017 General-Purpose Signaling Devices and Systems
+  ch80_std_ul_2079                                              UL 2079 Tests for Fire Resistance of Building Joint Systems
+  ch80_std_ul_2085                                              UL 2085 Protected Aboveground Tanks
+  ch80_std_ul_2152                                              UL 2152 Outline of Investigation
+  ch80_std_ul_228                                               UL 228 Door Closers-Holders for Fire Protective Signaling Sy
+  ch80_std_ul_2335                                              UL 2335 Standard for Fire Tests of Storage Pallets
+  ch80_std_ul_260                                               UL 260 Dry Pipe and Deluge Valves
+  ch80_std_ul_262                                               UL 262 Gate Valves for Fire-Protection Service
+  ch80_std_ul_268a                                              UL 268A Smoke Detectors for Duct Application
+  ch80_std_ul_300                                               UL 300 Fire Testing of Fire Extinguishing Systems for Commer
+  ch80_std_ul_300a                                              UL 300A Extinguishing System Units for Residential Range Top
+  ch80_std_ul_305                                               UL 305
+  ch80_std_ul_312                                               UL 312 Check Valves for Fire-Protection Service
+  ch80_std_ul_346                                               UL 346 Waterflow Indicators for Fire Protective Signaling Sy
+  ch80_std_ul_38                                                UL 38 Manual Signaling Boxes for Fire Alarm Systems
+  ch80_std_ul_464                                               UL 464 Audible Signaling Appliances
+  ch80_std_ul_497b                                              UL 497B Protectors for Data Communication and Fire Alarm Cir
+  ch80_std_ul_498a                                              UL 498A Current Taps and Adapters
+  ch80_std_ul_499                                               UL 499 Electric Heating Appliances
+  ch80_std_ul_521                                               UL 521 Heat Detectors for Fire Protective Signaling Systems
+  ch80_std_ul_539                                               UL 539 Single and Multiple Station Heat Alarms
+  ch80_std_ul_58                                                UL 58 Steel Underground Tanks
+  ch80_std_ul_60601_1                                           UL 60601-1 Medical Electrical Equipment
+  ch80_std_ul_60950_1                                           UL 60950-1 Information Technology Equipment Safety
+  ch80_std_ul_62368_1                                           UL 62368-1 Audio/Video, Information and Communication Techno
+  ch80_std_ul_632                                               UL 632 Electrically Actuated Transmitters
+  ch80_std_ul_710                                               UL 710 Exhaust Hoods for Commercial Cooking Equipment
+  ch80_std_ul_710b                                              UL 710B Recirculating Systems
+  ch80_std_ul_753                                               UL 753 Alarm Accessories for Automatic Water-Supply Control 
+  ch80_std_ul_80                                                UL 80 Steel Tanks for Oil-Burner Fuel
+  ch80_std_ul_813                                               UL 813 Commercial Audio Equipment
+  ch80_std_ul_971a                                              UL 971A Metallic Underground Fuel Pipe
+  ch80_std_usc_18_ch40                                          18 USC Part 1 Chapter 40 Importation, Manufacture, Distribut
+  ch80_std_usc_21_ch9                                           21 USC Chapter 9 Federal Food, Drug, and Cosmetic Act
+
+For each rule-bearing section produce a JSON rule object matching this schema:
+
+{
+  "id": "rule_<section_normalized>",
+  "cite": "903.2.8",
+  "section_node": "<the graph node id from the list above, e.g. ch10_section_1010_2_9_3>",
+  "title": "<short imperative title>",
+  "intent": "<one sentence WHY>",
+  "applies_when": [ {...predicate clauses, can nest with any_of/all_of/not...} ],
+  "requires": { "type": "<category>", ...structured constraints..., "tested_per": ["<std node id>"] },
+  "exceptions": [ { "id": "ex1", "applies_when": [...], "effect": "rule_does_not_apply" } ],
+  "evidence_required": [ "<concrete plan-check deliverable 1>", ... ],
+  "depends_on": [ "<graph node ID>", ... ],
+  "amends": null,
+  "jurisdiction": "California" | "model_IFC",
+  "severity": "required" | "advisory",
+  "verbatim": "<the most load-bearing sentence quoted from source>"
+}
+
+Predicate naming conventions (fire and life-safety domain):
+- snake_case
+- Specific over generic: `is_high_piled_combustible_storage` not `is_big_warehouse`; `is_group_h3_occupancy` not `is_hazardous`
+- Numeric thresholds inline: `storage_height_>_12_ft`, `fire_area_>_12000_sqft`, `aggregate_quantity_>_maq`
+- Boolean facts: `is_sprinklered_nfpa13`, `has_fire_alarm_system`, `is_existing_building`, `has_fire_apparatus_access_road`
+- Composite: any_of, all_of, not (with "of" or "clauses" key for nested)
+
+Rules:
+1. ONE rule per section unless the section has clearly distinct sub-provisions (then split with id suffix _a/_b).
+2. Use the existing graph node IDs (listed above) for `section_node`, `tested_per`, `depends_on` — copy them verbatim.
+3. EXTRACTED triggers only — do not invent conditions the code doesn't state.
+4. ALWAYS quote the load-bearing sentence in `verbatim` (it anchors the extraction; tools/strip_verbatim.py removes it before anything is committed to the public repo).
+5. `evidence_required`: 2-5 concrete deliverables a plan-checker would actually look for (fire sprinkler, standpipe and fire alarm shop drawings with calculations, fire apparatus access and hydrant site plans, hydrant flow test reports, HMIS/HMMP submittals, high-piled storage plans, egress plans, equipment listings, acceptance test and inspection records, operational and construction permits).
+6. California amendments: set `jurisdiction: "California"` (CFC-specific or state-agency-marked section, e.g. [SFM], [DSA-AC], [BSC], a provision reprinted from CCR Title 19, or Chapter 1 Division I; IFC committee letters such as [BE], [BF], [BG], [BS] are NOT California markers); otherwise `"model_IFC"`.
+7. Each exception is a separate object in `exceptions`.
+8. If a section has no operative requirement (purely a header pointing to subsections), produce a "scope" rule capturing the trigger conditions for the subtree.
+
+Wrap rules in this top-level container:
+
+{
+  "schema_version": "0.1",
+  "source_corpus": "2022 California Fire Code (Title 24 Part 9)",
+  "rule_pack": "Referenced Standards and Piping",
+  "community_id": 3,
+  "extracted_from_sections": ["appl_appendix_l_requirements_for_fire_fighter_air_replenishment_s.md", "ch10_chapter_10_means_of_egress.md", "ch1_chapter_1_scope_and_administration.md", "ch22_chapter_22_combustible_dust_producing_operations.md", "ch23_chapter_23_motor_fuel_dispensing_facilities_and_repair_garag.md", "ch27_chapter_27_semiconductor_fabrication_facilities.md", "ch28_chapter_28_lumber_yards_and_agro_industrial_solid_biomass_an.md", "ch2_chapter_2_definitions.md", "ch31_chapter_31_tents_temporary_special_event_structures_and_othe.md", "ch32_chapter_32_high_piled_combustible_storage.md", "ch35_chapter_35_welding_and_other_hot_work.md", "ch3_chapter_3_general_requirements.md", "ch50_chapter_50_hazardous_materials_general_provisions.md", "ch57_chapter_57_flammable_and_combustible_liquids.md", "ch59_chapter_59_flammable_solids.md", "ch6_chapter_6_building_services_and_systems.md", "ch80_chapter_80_referenced_standards.md", "ch9_chapter_9_fire_protection_and_life_safety_systems.md"],
+  "rules": [ ... ]
+}
+
+Aim for 75-301 rules. After writing the file, just confirm "wrote c03_referenced_standards_and_piping_rules.json with N rules" and stop.

@@ -1,0 +1,91 @@
+You are a plan-check rule extraction subagent. The graph community "Commodity Classification" has been identified as a coherent rule pack from the 2022 California Fire Code (Title 24 Part 9, based on the 2021 IFC with California amendments). Your job is to read the source files and produce a structured rules.json file that a plan-check rule engine could execute.
+
+Files to read in full:
+cfc-graph/chapters/ch2_chapter_2_definitions.md
+cfc-graph/chapters/ch32_chapter_32_high_piled_combustible_storage.md
+
+If any file above is missing, STOP and report which ones — never write rules from memory. (Code-book text is not distributed; it is regenerated locally with tools/split_chapters.py.)
+
+Output path (relative to the repo root): cfc-graph/plan-check/c38_commodity_classification_rules.json
+
+Rule-bearing sections to extract (one rule per section that contains a 'shall' requirement; some sections may yield multiple rules if they have distinct provisions):
+
+  ch32_section_3201_3                                           Section 3201.3 Construction Documents
+  ch32_section_3201_3_1                                         Section 3201.3.1 Approved Construction Documents
+  ch32_section_3201_3_2                                         Section 3201.3.2 Approved Storage Layout
+  ch32_section_3203                                             Section 3203 Commodity Classification
+  ch32_section_3203_1                                           Section 3203.1 Classification of Commodities
+  ch32_section_3203_10                                          Section 3203.10 Plastic Pallets
+  ch32_section_3203_10_1                                        Section 3203.10.1 Unreinforced Plastic Pallets
+  ch32_section_3203_10_2                                        Section 3203.10.2 Reinforced Plastic Pallets
+  ch32_section_3203_10_3                                        Section 3203.10.3 Other Pallets
+  ch32_section_3203_2                                           Section 3203.2 Class I Commodities
+  ch32_section_3203_3                                           Section 3203.3 Class II Commodities
+  ch32_section_3203_4                                           Section 3203.4 Class III Commodities
+  ch32_section_3203_5                                           Section 3203.5 Class IV Commodities
+  ch32_section_3203_6                                           Section 3203.6 High-Hazard Commodities
+  ch32_section_3203_7                                           Section 3203.7 Classification of Plastics
+  ch32_section_3203_7_1                                         Section 3203.7.1 Group A Plastics
+  ch32_section_3203_7_2                                         Section 3203.7.2 Group B Plastics
+  ch32_section_3203_7_3                                         Section 3203.7.3 Group C Plastics
+  ch32_section_3203_8                                           Section 3203.8 Examples of Commodity Classification
+  ch32_section_3203_9                                           Section 3203.9 Limited Quantities of Group A Plastics in Mix
+  ch32_section_3203_9_1                                         Section 3203.9.1 Classifying Mixed Commodities with Limited 
+  ch32_section_3203_9_2                                         Section 3203.9.2 Percentage of Group A Plastics
+  ch32_section_3205_1                                           Section 3205.1 Storage Layout Plan Maintenance
+
+Other graph nodes in this community (tables, defined terms — DO NOT generate standalone rules for these, but reference them in `applies_when`, `requires`, or `depends_on` when the source text cites them):
+  ch32_table_3203_8                                             Table 3203.8 Examples of Commodity Classification
+  ch2_def_commodity                                             Definition: Commodity
+
+Standards / referenced codes available for `tested_per` and `depends_on` (use these existing graph IDs):
+  (none — no referenced standards in this community)
+
+For each rule-bearing section produce a JSON rule object matching this schema:
+
+{
+  "id": "rule_<section_normalized>",
+  "cite": "903.2.8",
+  "section_node": "<the graph node id from the list above, e.g. ch32_section_3201_3>",
+  "title": "<short imperative title>",
+  "intent": "<one sentence WHY>",
+  "applies_when": [ {...predicate clauses, can nest with any_of/all_of/not...} ],
+  "requires": { "type": "<category>", ...structured constraints..., "tested_per": ["<std node id>"] },
+  "exceptions": [ { "id": "ex1", "applies_when": [...], "effect": "rule_does_not_apply" } ],
+  "evidence_required": [ "<concrete plan-check deliverable 1>", ... ],
+  "depends_on": [ "<graph node ID>", ... ],
+  "amends": null,
+  "jurisdiction": "California" | "model_IFC",
+  "severity": "required" | "advisory",
+  "verbatim": "<the most load-bearing sentence quoted from source>"
+}
+
+Predicate naming conventions (fire and life-safety domain):
+- snake_case
+- Specific over generic: `is_high_piled_combustible_storage` not `is_big_warehouse`; `is_group_h3_occupancy` not `is_hazardous`
+- Numeric thresholds inline: `storage_height_>_12_ft`, `fire_area_>_12000_sqft`, `aggregate_quantity_>_maq`
+- Boolean facts: `is_sprinklered_nfpa13`, `has_fire_alarm_system`, `is_existing_building`, `has_fire_apparatus_access_road`
+- Composite: any_of, all_of, not (with "of" or "clauses" key for nested)
+
+Rules:
+1. ONE rule per section unless the section has clearly distinct sub-provisions (then split with id suffix _a/_b).
+2. Use the existing graph node IDs (listed above) for `section_node`, `tested_per`, `depends_on` — copy them verbatim.
+3. EXTRACTED triggers only — do not invent conditions the code doesn't state.
+4. ALWAYS quote the load-bearing sentence in `verbatim` (it anchors the extraction; tools/strip_verbatim.py removes it before anything is committed to the public repo).
+5. `evidence_required`: 2-5 concrete deliverables a plan-checker would actually look for (fire sprinkler, standpipe and fire alarm shop drawings with calculations, fire apparatus access and hydrant site plans, hydrant flow test reports, HMIS/HMMP submittals, high-piled storage plans, egress plans, equipment listings, acceptance test and inspection records, operational and construction permits).
+6. California amendments: set `jurisdiction: "California"` (CFC-specific or state-agency-marked section, e.g. [SFM], [DSA-AC], [BSC], a provision reprinted from CCR Title 19, or Chapter 1 Division I; IFC committee letters such as [BE], [BF], [BG], [BS] are NOT California markers); otherwise `"model_IFC"`.
+7. Each exception is a separate object in `exceptions`.
+8. If a section has no operative requirement (purely a header pointing to subsections), produce a "scope" rule capturing the trigger conditions for the subtree.
+
+Wrap rules in this top-level container:
+
+{
+  "schema_version": "0.1",
+  "source_corpus": "2022 California Fire Code (Title 24 Part 9)",
+  "rule_pack": "Commodity Classification",
+  "community_id": 38,
+  "extracted_from_sections": ["ch2_chapter_2_definitions.md", "ch32_chapter_32_high_piled_combustible_storage.md"],
+  "rules": [ ... ]
+}
+
+Aim for 8-23 rules. After writing the file, just confirm "wrote c38_commodity_classification_rules.json with N rules" and stop.

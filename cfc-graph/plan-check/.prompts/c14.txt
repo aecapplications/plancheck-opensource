@@ -1,0 +1,265 @@
+You are a plan-check rule extraction subagent. The graph community "General Requirements and Storage" has been identified as a coherent rule pack from the 2022 California Fire Code (Title 24 Part 9, based on the 2021 IFC with California amendments). Your job is to read the source files and produce a structured rules.json file that a plan-check rule engine could execute.
+
+Files to read in full:
+cfc-graph/chapters/appn_appendix_n_indoor_trade_shows_and_exhibitions.md
+cfc-graph/chapters/appo_appendix_o_temporary_haunted_houses_ghost_walks_and_similar_.md
+cfc-graph/chapters/ch12_chapter_12_energy_systems.md
+cfc-graph/chapters/ch1_chapter_1_scope_and_administration.md
+cfc-graph/chapters/ch25_chapter_25_fruit_and_crop_ripening.md
+cfc-graph/chapters/ch2_chapter_2_definitions.md
+cfc-graph/chapters/ch32_chapter_32_high_piled_combustible_storage.md
+cfc-graph/chapters/ch33_chapter_33_fire_safety_during_construction_and_demolition.md
+cfc-graph/chapters/ch3_chapter_3_general_requirements.md
+cfc-graph/chapters/ch5_chapter_5_fire_service_features.md
+cfc-graph/chapters/ch80_chapter_80_referenced_standards.md
+
+If any file above is missing, STOP and report which ones — never write rules from memory. (Code-book text is not distributed; it is regenerated locally with tools/split_chapters.py.)
+
+Output path (relative to the repo root): cfc-graph/plan-check/c14_general_requirements_and_storage_rules.json
+
+Rule-bearing sections to extract (one rule per section that contains a 'shall' requirement; some sections may yield multiple rules if they have distinct provisions):
+
+  ch1_section_105_5_15                                          Section 105.5.15 Exhibits and trade shows
+  ch1_section_105_5_53                                          Section 105.5.53 Lithium-Ion Battery Permit
+  ch12_section_1204_9                                           Section 1204.9 Storage and Repair
+  ch25_section_2501                                             Section 2501 General
+  ch25_section_2501_1                                           Section 2501.1 Scope
+  ch25_section_2501_2                                           Section 2501.2 Permits
+  ch25_section_2501_3                                           Section 2501.3 Ethylene Generators
+  ch25_section_2502                                             Section 2502 Definitions
+  ch25_section_2502_1                                           Section 2502.1 Terms Defined in Chapter 2
+  ch25_section_2503                                             Section 2503 Ethylene Gas
+  ch25_section_2503_1                                           Section 2503.1 Location
+  ch25_section_2503_2                                           Section 2503.2 Dispensing
+  ch25_section_2504                                             Section 2504 Sources of Ignition
+  ch25_section_2504_1                                           Section 2504.1 Ignition Prevention
+  ch25_section_2504_2                                           Section 2504.2 Electrical Wiring and Equipment
+  ch25_section_2504_3                                           Section 2504.3 Static Electricity
+  ch25_section_2504_4                                           Section 2504.4 Lighting
+  ch25_section_2504_5                                           Section 2504.5 Heating
+  ch25_section_2505                                             Section 2505 Combustible Waste
+  ch25_section_2505_1                                           Section 2505.1 Housekeeping
+  ch25_section_2506                                             Section 2506 Ethylene Generators
+  ch25_section_2506_1                                           Section 2506.1 Ethylene Generators
+  ch25_section_2506_2                                           Section 2506.2 Ethylene Generator Rooms
+  ch3_section_301                                               Section 301 General
+  ch3_section_301_1                                             Section 301.1 Scope
+  ch3_section_301_2                                             Section 301.2 Permits
+  ch3_section_302                                               Section 302 Definitions
+  ch3_section_302_1                                             Section 302.1 Definitions
+  ch3_section_303                                               Section 303 Asphalt Kettles
+  ch3_section_303_1                                             Section 303.1 Transporting
+  ch3_section_303_2                                             Section 303.2 Location
+  ch3_section_303_3                                             Section 303.3 Location of Fuel Containers
+  ch3_section_303_4                                             Section 303.4 Attendant
+  ch3_section_303_5                                             Section 303.5 Fire Extinguishers
+  ch3_section_303_6                                             Section 303.6 Lids
+  ch3_section_303_7                                             Section 303.7 Hi-Boys
+  ch3_section_303_8                                             Section 303.8 Roofing Kettles
+  ch3_section_303_9                                             Section 303.9 Fuel Containers Under Air Pressure
+  ch3_section_305                                               Section 305 Ignition Sources
+  ch3_section_305_1                                             Section 305.1 Clearance from Ignition Sources
+  ch3_section_305_2                                             Section 305.2 Hot Ashes and Spontaneous Ignition Sources
+  ch3_section_305_3                                             Section 305.3 Open-Flame Warning Devices
+  ch3_section_305_4                                             Section 305.4 Deliberate or Negligent Burning
+  ch3_section_305_5                                             Section 305.5 Unwanted Fire Ignitions
+  ch3_section_307                                               Section 307 Open Burning, Recreational Fires and Portable Ou
+  ch3_section_307_1                                             Section 307.1 General
+  ch3_section_307_1_1                                           Section 307.1.1 Prohibited Open Burning
+  ch3_section_307_2                                             Section 307.2 Permit Required
+  ch3_section_307_2_1                                           Section 307.2.1 Authorization
+  ch3_section_307_3                                             Section 307.3 Extinguishment Authority
+  ch3_section_307_5                                             Section 307.5 Attendance
+  ch3_section_308                                               Section 308 Open Flames
+  ch3_section_308_1                                             Section 308.1 General
+  ch3_section_308_1_1                                           Section 308.1.1 Where Prohibited
+  ch3_section_308_1_2                                           Section 308.1.2 Throwing or Placing Sources of Ignition
+  ch3_section_308_1_3                                           Section 308.1.3 Torches for Removing Paint
+  ch3_section_308_1_4                                           Section 308.1.4 Open-Flame Cooking Devices
+  ch3_section_308_1_5                                           Section 308.1.5 Location Near Combustibles
+  ch3_section_308_1_6                                           Section 308.1.6 Open-Flame Devices
+  ch3_section_308_1_6_1                                         Section 308.1.6.1 Signals and Markers
+  ch3_section_308_1_6_2                                         Section 308.1.6.2 Portable Fueled Open-Flame Devices
+  ch3_section_308_1_6_3                                         Section 308.1.6.3 Sky Lanterns
+  ch3_section_308_1_7                                           Section 308.1.7 Religious Ceremonies
+  ch3_section_308_1_7_1                                         Section 308.1.7.1 Aisles and Exits
+  ch3_section_308_1_8                                           Section 308.1.8 Flaming Food and Beverage Preparation
+  ch3_section_308_1_8_1                                         Section 308.1.8.1 Dispensing
+  ch3_section_308_1_8_2                                         Section 308.1.8.2 Containers Not in Use
+  ch3_section_308_1_8_3                                         Section 308.1.8.3 Serving of Flaming Food
+  ch3_section_308_1_8_4                                         Section 308.1.8.4 Location
+  ch3_section_308_1_8_5                                         Section 308.1.8.5 Fire Protection
+  ch3_section_308_2                                             Section 308.2 Permits Required
+  ch3_section_308_3                                             Section 308.3 Group A Occupancies
+  ch3_section_308_3_1                                           Section 308.3.1 Open-Flame Decorative Devices
+  ch3_section_308_3_2                                           Section 308.3.2 Theatrical Performances
+  ch3_section_308_4                                             Section 308.4 Group R Occupancies
+  ch3_section_308_4_1                                           Section 308.4.1 Group R-2 Dormitories
+  ch3_section_308_5                                             Section 308.5 Group I, R-2.1, R-3.1, R-4 Occupancies
+  ch3_section_313                                               Section 313 Fueled Equipment
+  ch3_section_313_1                                             Section 313.1 General
+  ch3_section_313_1_1                                           Section 313.1.1 Removal
+  ch3_section_313_2                                             Section 313.2 Group R Occupancies
+  ch3_section_314                                               Section 314 Indoor Displays
+  ch3_section_314_1                                             Section 314.1 General
+  ch3_section_314_2                                             Section 314.2 Fixtures and Displays
+  ch3_section_314_3                                             Section 314.3 Highly Combustible Goods
+  ch3_section_314_4                                             Section 314.4 Vehicles
+  ch3_section_315                                               Section 315 General Storage
+  ch3_section_315_1                                             Section 315.1 General
+  ch3_section_315_2                                             Section 315.2 Permit Required
+  ch3_section_315_3                                             Section 315.3 Storage in Buildings
+  ch3_section_315_3_1                                           Section 315.3.1 Ceiling Clearance
+  ch3_section_315_3_3                                           Section 315.3.3 Equipment Rooms
+  ch3_section_315_3_4                                           Section 315.3.4 Attic, Under-Floor and Concealed Spaces
+  ch3_section_315_4                                             Section 315.4 Outside Storage
+  ch3_section_315_4_1                                           Section 315.4.1 Storage Beneath Overhead Projections from Bu
+  ch3_section_315_4_2                                           Section 315.4.2 Height
+  ch3_section_315_5                                             Section 315.5 Storage Underneath High-Voltage Transmission L
+  ch3_section_315_6                                             Section 315.6 Storage in Plenums
+  ch3_section_315_7                                             Section 315.7 Outdoor Pallet Storage
+  ch3_section_315_7_1                                           Section 315.7.1 Storage Beneath Overhead Projections from Bu
+  ch3_section_315_7_2                                           Section 315.7.2 Distance to Lot Line
+  ch3_section_315_7_3                                           Section 315.7.3 Storage Height
+  ch3_section_315_7_4                                           Section 315.7.4 Pallet Pile Stability and Size
+  ch3_section_315_7_6                                           Section 315.7.6 Pile Separation Distances
+  ch3_section_315_7_6_1                                         Section 315.7.6.1 Building Separation
+  ch3_section_315_7_6_2                                         Section 315.7.6.2 Separation from Other Pallets and On-Site 
+  ch3_section_315_7_7                                           Section 315.7.7 Prohibited Locations
+  ch3_section_316                                               Section 316 Hazards to Fire Fighters
+  ch3_section_316_1                                             Section 316.1 Trapdoors to Be Closed
+  ch3_section_316_2                                             Section 316.2 Shaftway Markings
+  ch3_section_316_2_1                                           Section 316.2.1 Exterior Access to Shaftways
+  ch3_section_316_2_2                                           Section 316.2.2 Interior Access to Shaftways
+  ch3_section_316_3                                             Section 316.3 Pitfalls
+  ch3_section_316_4                                             Section 316.4 Obstructions on Roofs
+  ch3_section_316_5                                             Section 316.5 Security Device
+  ch3_section_316_6                                             Section 316.6 Structures and Outdoor Storage Underneath High
+  ch3_section_316_6_1                                           Section 316.6.1 Structures
+  ch3_section_316_6_2                                           Section 316.6.2 Outdoor Storage
+  ch3_section_317_5                                             Section 317.5 Maintenance Equipment
+  ch3_section_319                                               Section 319 Reserved
+  ch32_section_3205_3                                           Section 3205.3 Ignition Sources
+  ch3_section_322                                               Section 322 Lithium-Ion and Lithium Metal Batteries
+  ch3_section_322_1                                             Section 322.1 General
+  ch3_section_322_2                                             Section 322.2 Permits
+  ch3_section_322_4                                             Section 322.4 Storage Requirements
+  ch3_section_322_4_1                                           Section 322.4.1 Limited Indoor Storage in Containers
+  ch3_section_322_4_2                                           Section 322.4.2 Indoor Storage Areas
+  ch3_section_322_4_2_1                                         Section 322.4.2.1 Technical Opinion and Report
+  ch3_section_322_4_2_2                                         Section 322.4.2.2 Construction Requirements
+  ch3_section_322_4_2_3                                         Section 322.4.2.3 Fire Protection Systems
+  ch3_section_322_4_2_4                                         Section 322.4.2.4 Fire Alarm Systems
+  ch3_section_322_4_2_5                                         Section 322.4.2.5 Explosion Control
+  ch3_section_322_4_2_6                                         Section 322.4.2.6 Reduced Requirements for Storage
+  ch3_section_322_4_3                                           Section 322.4.3 Outdoor Storage
+  ch3_section_322_4_3_1                                         Section 322.4.3.1 Distance from Storage to Exposures
+  ch3_section_322_4_3_2                                         Section 322.4.3.2 Storage Area Size Limits and Separation
+  ch3_section_322_4_3_3                                         Section 322.4.3.3 Fire Detection
+  ch3_section_323                                               Section 323 Road Tunnels, Bridges and Other Limited Access H
+  ch3_section_323_1                                             Section 323.1 General
+  ch33_section_3305_4                                           Section 3305.4 Open Burning
+  ch5_section_508_1_5                                           Section 508.1.5 Equipment Room Access
+  appn_section_n101                                             Section N101 General
+  appn_section_n101_2                                           Section N101.2 Permit Required
+  appn_section_n101_3                                           Section N101.3 Application
+  appn_section_n102                                             Section N102 Definitions
+  appn_section_n102_1                                           Section N102.1 Definitions
+  appn_section_n105                                             Section N105 Multiple-Level Booths
+  appn_section_n105_1                                           Section N105.1 Construction Documents
+  appn_section_n105_2                                           Section N105.2 Structural Design
+  appn_section_n105_3                                           Section N105.3 Means of Egress
+  appn_section_n105_4                                           Section N105.4 Automatic Sprinkler Systems
+  appn_section_n105_5                                           Section N105.5 Inspection
+  appn_section_n105_6                                           Section N105.6 Fire Alarm and Detection
+  appn_section_n106                                             Section N106 Covered Booths
+  appn_section_n106_1                                           Section N106.1 Automatic Sprinkler Systems
+  appn_section_n106_2                                           Section N106.2 Fire Alarm and Detection
+  appn_section_n107                                             Section N107 Display and Storage of Hazardous and Combustibl
+  appn_section_n107_1                                           Section N107.1 Hazardous Materials
+  appn_section_n107_1_1                                         Section N107.1.1 Display Near Exit
+  appn_section_n107_2                                           Section N107.2 Storage of Combustible Materials
+  appn_section_n107_3                                           Section N107.3 Vehicles
+  appn_section_n107_3_1                                         Section N107.3.1 Batteries in Vehicles
+  appn_section_n107_3_2                                         Section N107.3.2 Vehicle Fuel
+  appn_section_n107_3_2_1                                       Section N107.3.2.1 Fueling Within the Structure
+  appn_section_n107_3_2_2                                       Section N107.3.2.2 Vehicle Fuel Tanks
+  appn_section_n107_3_2_3                                       Section N107.3.2.3 Vehicle Fuel Systems
+  appn_section_n107_3_2_4                                       Section N107.3.2.4 Vehicle Fuel Tank Openings
+  appn_section_n107_3_3                                         Section N107.3.3 Obstruction by Vehicles
+  appn_section_n107_4                                           Section N107.4 Fueled Equipment Other Than Vehicles
+  appn_section_n107_6                                           Section N107.6 Cooking and Open-Flame Devices
+  appn_section_n108                                             Section N108 Means of Egress
+  appn_section_n108_1                                           Section N108.1 Means of Egress from the Indoor Trade Show or
+  appn_section_n108_2                                           Section N108.2 Design of Means of Egress
+  appn_section_n108_3                                           Section N108.3 Aisles and Corridors
+  appn_section_n109                                             Section N109 Referenced Standards
+  appn_section_n109_1                                           Section N109.1 General
+  appo_section_o103_11                                          Section O103.11 Display of Motor Vehicles
+
+Other graph nodes in this community (tables, defined terms — DO NOT generate standalone rules for these, but reference them in `applies_when`, `requires`, or `depends_on` when the source text cites them):
+  appn_table_n109_1                                             Table N109.1 Referenced Standards
+  ch3_table_315_7_6_1                                           Table 315.7.6(1) Pallet Separation Wood Pallets (Building)
+  ch3_table_315_7_6_2                                           Table 315.7.6(2) Pallet Separation Plastic Pallets (Building
+  ch3_table_315_7_6_3                                           Table 315.7.6(3) Pallet Separation Wood Pallets (Other Palle
+  ch3_table_315_7_6_4                                           Table 315.7.6(4) Pallet Separation Plastic Pallets (Other Pa
+  ch2_def_covered_booth                                         Definition Covered Booth
+  ch2_def_lithium_ion_battery                                   Definition: Lithium-Ion Battery
+  ch2_def_multiple_level_booth                                  Definition Multiple-Level Booth
+  ch2_def_open_burning                                          Definition: Open Burning
+
+Standards / referenced codes available for `tested_per` and `depends_on` (use these existing graph IDs):
+  appn_agency_adoption_matrix                                   Appendix N Matrix Adoption Table
+  ch25_agency_adoption_matrix                                   Chapter 25 Agency Adoption Matrix
+  ch3_agency_adoption_matrix                                    Chapter 3 Matrix Adoption Table
+  ch80_std_nfpa_160                                             NFPA 160 Flame Effects Before an Audience
+  ch80_std_nfpa_502                                             NFPA 502 Road Tunnels, Bridges, and Other Limited Access Hig
+
+For each rule-bearing section produce a JSON rule object matching this schema:
+
+{
+  "id": "rule_<section_normalized>",
+  "cite": "903.2.8",
+  "section_node": "<the graph node id from the list above, e.g. ch1_section_105_5_15>",
+  "title": "<short imperative title>",
+  "intent": "<one sentence WHY>",
+  "applies_when": [ {...predicate clauses, can nest with any_of/all_of/not...} ],
+  "requires": { "type": "<category>", ...structured constraints..., "tested_per": ["<std node id>"] },
+  "exceptions": [ { "id": "ex1", "applies_when": [...], "effect": "rule_does_not_apply" } ],
+  "evidence_required": [ "<concrete plan-check deliverable 1>", ... ],
+  "depends_on": [ "<graph node ID>", ... ],
+  "amends": null,
+  "jurisdiction": "California" | "model_IFC",
+  "severity": "required" | "advisory",
+  "verbatim": "<the most load-bearing sentence quoted from source>"
+}
+
+Predicate naming conventions (fire and life-safety domain):
+- snake_case
+- Specific over generic: `is_high_piled_combustible_storage` not `is_big_warehouse`; `is_group_h3_occupancy` not `is_hazardous`
+- Numeric thresholds inline: `storage_height_>_12_ft`, `fire_area_>_12000_sqft`, `aggregate_quantity_>_maq`
+- Boolean facts: `is_sprinklered_nfpa13`, `has_fire_alarm_system`, `is_existing_building`, `has_fire_apparatus_access_road`
+- Composite: any_of, all_of, not (with "of" or "clauses" key for nested)
+
+Rules:
+1. ONE rule per section unless the section has clearly distinct sub-provisions (then split with id suffix _a/_b).
+2. Use the existing graph node IDs (listed above) for `section_node`, `tested_per`, `depends_on` — copy them verbatim.
+3. EXTRACTED triggers only — do not invent conditions the code doesn't state.
+4. ALWAYS quote the load-bearing sentence in `verbatim` (it anchors the extraction; tools/strip_verbatim.py removes it before anything is committed to the public repo).
+5. `evidence_required`: 2-5 concrete deliverables a plan-checker would actually look for (fire sprinkler, standpipe and fire alarm shop drawings with calculations, fire apparatus access and hydrant site plans, hydrant flow test reports, HMIS/HMMP submittals, high-piled storage plans, egress plans, equipment listings, acceptance test and inspection records, operational and construction permits).
+6. California amendments: set `jurisdiction: "California"` (CFC-specific or state-agency-marked section, e.g. [SFM], [DSA-AC], [BSC], a provision reprinted from CCR Title 19, or Chapter 1 Division I; IFC committee letters such as [BE], [BF], [BG], [BS] are NOT California markers); otherwise `"model_IFC"`.
+7. Each exception is a separate object in `exceptions`.
+8. If a section has no operative requirement (purely a header pointing to subsections), produce a "scope" rule capturing the trigger conditions for the subtree.
+
+Wrap rules in this top-level container:
+
+{
+  "schema_version": "0.1",
+  "source_corpus": "2022 California Fire Code (Title 24 Part 9)",
+  "rule_pack": "General Requirements and Storage",
+  "community_id": 14,
+  "extracted_from_sections": ["appn_appendix_n_indoor_trade_shows_and_exhibitions.md", "appo_appendix_o_temporary_haunted_houses_ghost_walks_and_similar_.md", "ch12_chapter_12_energy_systems.md", "ch1_chapter_1_scope_and_administration.md", "ch25_chapter_25_fruit_and_crop_ripening.md", "ch2_chapter_2_definitions.md", "ch32_chapter_32_high_piled_combustible_storage.md", "ch33_chapter_33_fire_safety_during_construction_and_demolition.md", "ch3_chapter_3_general_requirements.md", "ch5_chapter_5_fire_service_features.md", "ch80_chapter_80_referenced_standards.md"],
+  "rules": [ ... ]
+}
+
+Aim for 44-177 rules. After writing the file, just confirm "wrote c14_general_requirements_and_storage_rules.json with N rules" and stop.

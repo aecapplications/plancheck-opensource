@@ -31,7 +31,8 @@ Node classification (off id + label, since many nodes have null source_location)
   table     — id has _table_  or label starts "Table"
   figure    — id has _figure_ or label starts "Figure"
   standard  — id has _agency_ or a standards token (book-specific set)
-  term      — id has _term_   or label "(defined term)"
+  term      — id has _term_   or label "(defined term)", or the id matches the
+              book's term_id_re
   header    — label/source_location starts with a header prefix (reference)
   section   — label or source_location leads with a cite      (RULE-BEARING)
   other     — everything else                                 (reference)
@@ -72,6 +73,8 @@ class BookMeta:
     # word and accept a bare section number as a cite. Off for CEC (parity).
     strip_section_word: bool = False
     bare_cite_re: str | None = None
+    # Id pattern for definition nodes in books that don't use `_term_` ids.
+    term_id_re: str | None = None
 
 
 # `_`-delimited token match — `\b` does NOT work because `_` is a regex word
@@ -116,6 +119,43 @@ _CBC_META = BookMeta(
     bare_cite_re=r'^([A-Z]{0,2}\d{3,4}[A-Z]{0,2})\b',
 )
 
+_CFC_META = BookMeta(
+    corpus_long=("2022 California Fire Code (Title 24 Part 9, based on the "
+                 "2021 IFC with California amendments)"),
+    corpus_short="2022 California Fire Code (Title 24 Part 9)",
+    cite_example="903.2.8",
+    model_jurisdiction="model_IFC",
+    # The State Fire Marshal is the only agency with its own adoption columns
+    # filled in; [DSA-AC] and [BSC] mark a handful of individual provisions.
+    # Bracketed IFC committee letters look similar but are model-code text.
+    amendment_note=("CFC-specific or state-agency-marked section, e.g. [SFM], "
+                    "[DSA-AC], [BSC], a provision reprinted from CCR Title 19, "
+                    "or Chapter 1 Division I; IFC committee letters such as "
+                    "[BE], [BF], [BG], [BS] are NOT California markers"),
+    domain_name="fire and life-safety domain",
+    conventions="""- Specific over generic: `is_high_piled_combustible_storage` not `is_big_warehouse`; `is_group_h3_occupancy` not `is_hazardous`
+- Numeric thresholds inline: `storage_height_>_12_ft`, `fire_area_>_12000_sqft`, `aggregate_quantity_>_maq`
+- Boolean facts: `is_sprinklered_nfpa13`, `has_fire_alarm_system`, `is_existing_building`, `has_fire_apparatus_access_road`""",
+    evidence_examples=("fire sprinkler, standpipe and fire alarm shop drawings "
+                       "with calculations, fire apparatus access and hydrant "
+                       "site plans, hydrant flow test reports, HMIS/HMMP "
+                       "submittals, high-piled storage plans, egress plans, "
+                       "equipment listings, acceptance test and inspection "
+                       "records, operational and construction permits"),
+    # As CBC, plus Title 19 provisions located as "T-19 1.03".
+    cite_re=(r'^((?:T-19\s+)?[A-Z]{0,2}\d+[A-Z]{0,2}(?:[-.][0-9A-Za-z]+)+'
+             r'(?:\([A-Za-z0-9]+\))*)'),
+    # Chapter 80 ids share one prefix whatever the publisher, so anchor on it:
+    # bare tokens would miss many publishers and catch definitions such as
+    # gypsum board. The Chapter 49 ids are statutes/regulations it only cites.
+    std_tokens=r'^(?:ch80_std|ch49_(?:ccr|gc|prc))_',
+    header_prefixes=_CBC_META.header_prefixes,
+    strip_section_word=True,
+    # As CBC, plus the one-digit appendix sections H1-H4.
+    bare_cite_re=r'^([A-Z]{0,2}\d{3,4}[A-Z]{0,2}|[A-Z]\d)\b',
+    term_id_re=r'^ch2_def_',
+)
+
 DEFAULT_META = BookMeta(
     corpus_long="the code corpus this graph was built from",
     corpus_short="(see graph source)",
@@ -136,6 +176,7 @@ DEFAULT_META = BookMeta(
 BOOK_META = {
     "cec-graph": _CEC_META,
     "cbc-graph": _CBC_META,
+    "cfc-graph": _CFC_META,
     "crc-graph": BookMeta(
         corpus_long=("2022 California Residential Code (Title 24 Part 2.5, "
                      "based on the 2021 IRC with California amendments)"),
@@ -177,6 +218,8 @@ class Dispatcher:
         self.std_re = re.compile(meta.std_tokens)
         self.bare_cite_re = (re.compile(meta.bare_cite_re)
                              if meta.bare_cite_re else None)
+        self.term_id_re = (re.compile(meta.term_id_re)
+                           if meta.term_id_re else None)
 
     # ---- node classification ------------------------------------------- #
     def cite_of(self, node: dict) -> str | None:
@@ -205,6 +248,8 @@ class Dispatcher:
         if '_agency_' in i or self.std_re.search(i):
             return 'standard'
         if '_term_' in i or '(defined term)' in lab.lower():
+            return 'term'
+        if self.term_id_re and self.term_id_re.search(i):
             return 'term'
         if lab.startswith(self.meta.header_prefixes) or sl.startswith(self.meta.header_prefixes):
             return 'header'

@@ -1,0 +1,214 @@
+You are a plan-check rule extraction subagent. The graph community "Interior Finish and Haunted Houses" has been identified as a coherent rule pack from the 2022 California Fire Code (Title 24 Part 9, based on the 2021 IFC with California amendments). Your job is to read the source files and produce a structured rules.json file that a plan-check rule engine could execute.
+
+Files to read in full:
+cfc-graph/chapters/appn_appendix_n_indoor_trade_shows_and_exhibitions.md
+cfc-graph/chapters/appo_appendix_o_temporary_haunted_houses_ghost_walks_and_similar_.md
+cfc-graph/chapters/ch2_chapter_2_definitions.md
+cfc-graph/chapters/ch31_chapter_31_tents_temporary_special_event_structures_and_othe.md
+cfc-graph/chapters/ch33_chapter_33_fire_safety_during_construction_and_demolition.md
+cfc-graph/chapters/ch3_chapter_3_general_requirements.md
+cfc-graph/chapters/ch4_chapter_4_emergency_planning_and_preparedness.md
+cfc-graph/chapters/ch7_chapter_7_fire_and_smoke_protection_features.md
+cfc-graph/chapters/ch80_chapter_80_referenced_standards.md
+cfc-graph/chapters/ch8_chapter_8_interior_finish_decorative_materials_and_furnishin.md
+
+If any file above is missing, STOP and report which ones — never write rules from memory. (Code-book text is not distributed; it is regenerated locally with tools/split_chapters.py.)
+
+Output path (relative to the repo root): cfc-graph/plan-check/c22_interior_finish_and_haunted_houses_rules.json
+
+Rule-bearing sections to extract (one rule per section that contains a 'shall' requirement; some sections may yield multiple rules if they have distinct provisions):
+
+  ch31_section_3104_18                                          Section 3104.18 Special Amusement Buildings Temporary Struct
+  ch3_section_321                                               Section 321 Artificial Combustible Vegetation
+  ch3_section_321_1                                             Section 321.1 Artificial Combustible Vegetation on Roofs and
+  ch33_section_3305_9                                           Section 3305.9 Separations Between Construction Areas
+  ch7_section_709_1                                             Section 709.1 Exterior Graphics on Exterior Walls of High-Ri
+  ch8_section_801                                               Section 801 General
+  ch8_section_801_1                                             Section 801.1 Scope
+  ch8_section_802                                               Section 802 Definitions
+  ch8_section_802_1                                             Section 802.1 Definitions
+  ch8_section_803                                               Section 803 Interior Wall and Ceiling Finish in Existing Bui
+  ch8_section_803_1                                             Section 803.1 General
+  ch8_section_803_1_1                                           Section 803.1.1 Finish Materials Tested per NFPA 286
+  ch8_section_803_1_1_1                                         Section 803.1.1.1 Acceptance Criteria for NFPA 286
+  ch8_section_803_1_2                                           Section 803.1.2 Finish Materials Tested per ASTM E84 or UL 7
+  ch8_section_803_1_3                                           Section 803.1.3 Finish Materials with Specific Requirements
+  ch8_section_803_10                                            Section 803.10 Site-Fabricated Stretch Systems
+  ch8_section_803_12                                            Section 803.12 Facings or Wood Veneers Applied on Site
+  ch8_section_803_13                                            Section 803.13 Laminated Products with Attached Wood Substra
+  ch8_section_803_14                                            Section 803.14 Thickness Exemption
+  ch8_section_803_15                                            Section 803.15 Heavy Timber Exemption
+  ch8_section_803_2                                             Section 803.2 Stability
+  ch8_section_803_3                                             Section 803.3 Interior Finish Requirements Based on Occupanc
+  ch8_section_803_4                                             Section 803.4 Fire-Retardant Coatings
+  ch8_section_803_5                                             Section 803.5 Textile Wall Coverings
+  ch8_section_803_5_1                                           Section 803.5.1 Room Corner Test for Textile and Expanded Vi
+  ch8_section_803_5_1_1                                         Section 803.5.1.1 Acceptance Criteria for NFPA 265 Method B
+  ch8_section_803_5_1_2                                         Section 803.5.1.2 Unframed Rigid Combustible Decorative Mate
+  ch8_section_803_5_1_3                                         Section 803.5.1.3 Framed Rigid Combustible Decorative Materi
+  ch8_section_803_5_2                                           Section 803.5.2 Acceptance Criteria for Wall and Ceiling Cov
+  ch8_section_803_6                                             Section 803.6 Textile Ceiling Coverings
+  ch8_section_803_7                                             Section 803.7 Expanded Vinyl Wall Coverings
+  ch8_section_803_8                                             Section 803.8 Expanded Vinyl Ceiling Coverings
+  ch8_section_803_9                                             Section 803.9 High-Density Polyethylene and Polypropylene
+  ch8_section_804                                               Section 804 Interior Trim and Interior Floor Finish in New a
+  ch8_section_804_1                                             Section 804.1 Interior Trim
+  ch8_section_804_1_1                                           Section 804.1.1 Testing per NFPA 286
+  ch8_section_804_1_2                                           Section 804.1.2 Testing per ASTM E84 or UL 723
+  ch8_section_804_2                                             Section 804.2 Foam Plastic Interior Trim
+  ch8_section_804_2_1                                           Section 804.2.1 Density
+  ch8_section_804_2_2                                           Section 804.2.2 Thickness
+  ch8_section_804_2_3                                           Section 804.2.3 Area Limitation
+  ch8_section_804_2_4                                           Section 804.2.4 Flame Spread
+  ch8_section_804_3                                             Section 804.3 New Interior Floor Finish
+  ch8_section_804_3_1                                           Section 804.3.1 Classification
+  ch8_section_804_3_2                                           Section 804.3.2 Testing and Identification
+  ch8_section_804_3_3                                           Section 804.3.3 Interior Floor Finish Requirements
+  ch8_section_804_3_3_1                                         Section 804.3.3.1 Test Requirement
+  ch8_section_804_3_3_2                                         Section 804.3.3.2 Minimum Critical Radiant Flux
+  ch8_section_804_3_3_3                                         Section 804.3.3.3 Group I-2 and I-3 Floor Surfaces
+  ch8_section_804_4                                             Section 804.4 Interior Floor-Wall Base
+  ch8_section_806                                               Section 806 Natural Decorative Vegetation in New and Existin
+  ch8_section_806_1                                             Section 806.1 Natural Cut Trees
+  ch8_section_806_1_2                                           Section 806.1.2 Support Devices
+  ch8_section_806_1_3                                           Section 806.1.3 Dryness
+  ch8_section_806_1_4                                           Section 806.1.4 Fire-Retardant Treatments for Natural Cut Tr
+  ch8_section_806_2                                             Section 806.2 Obstruction of Means of Egress
+  ch8_section_806_3                                             Section 806.3 Open Flame
+  ch8_section_806_4                                             Section 806.4 Electrical Fixtures and Wiring
+  ch8_section_807                                               Section 807 Decorative Materials and Artificial Decorative V
+  ch8_section_807_1                                             Section 807.1 General
+  ch8_section_807_2                                             Section 807.2 Combustible Decorative Materials
+  ch8_section_807_3                                             Section 807.3 Acceptance Criteria and Reports
+  ch8_section_807_4                                             Section 807.4 Artificial Decorative Vegetation
+  ch8_section_807_4_1                                           Section 807.4.1 Flammability
+  ch8_section_807_4_2                                           Section 807.4.2 Electrical Fixtures and Wiring on Artificial
+  ch8_section_807_5                                             Section 807.5 Occupancy-Based Requirements
+  ch8_section_807_5_1                                           Section 807.5.1 Group A
+  ch8_section_807_5_1_1                                         Section 807.5.1.1 Foam Plastics
+  ch8_section_807_5_1_2                                         Section 807.5.1.2 Motion Picture Screens
+  ch8_section_807_5_1_2_1                                       Section 807.5.1.2.1 Motion Picture and Television Production
+  ch8_section_807_5_1_2_2                                       Section 807.5.1.2.2 Foam Plastics, Decorations, Textile and 
+  ch8_section_807_5_1_3                                         Section 807.5.1.3 Wood Use in Places of Religious Worship
+  ch8_section_807_5_1_4                                         Section 807.5.1.4 Pyroxylin Plastic
+  ch8_section_807_5_2                                           Section 807.5.2 Group E
+  ch8_section_807_5_2_1                                         Section 807.5.2.1 Storage in Corridors and Lobbies
+  ch8_section_807_5_2_2                                         Section 807.5.2.2 Artwork in Corridors
+  ch8_section_807_5_2_3                                         Section 807.5.2.3 Artwork in Classrooms
+  ch8_section_807_5_4                                           Section 807.5.4 Group I-3
+  ch8_section_807_5_5                                           Section 807.5.5 Group I-4
+  ch8_section_807_5_5_1                                         Section 807.5.5.1 Storage in Corridors and Lobbies
+  ch8_section_807_5_5_2                                         Section 807.5.5.2 Artwork in Corridors
+  ch8_section_807_5_5_3                                         Section 807.5.5.3 Artwork in Classrooms
+  ch8_section_807_5_6                                           Section 807.5.6 Dormitories in Group R-2
+  ch8_section_808                                               Section 808 Furnishings Other Than Upholstered Furniture, Ma
+  ch8_section_808_3                                             Section 808.3 Signs
+  ch8_section_808_4                                             Section 808.4 Combustible Lockers
+  ch8_section_808_5                                             Section 808.5 Play Structures Added to Existing Buildings
+  appn_section_n104                                             Section N104 Interior Finish and Decorative Materials
+  appn_section_n104_1                                           Section N104.1 General
+  appn_section_n104_2                                           Section N104.2 Interior Wall and Ceiling Finish
+  appo_section_o101                                             Section O101 General
+  appo_section_o101_1                                           Section O101.1 Scope
+  appo_section_o101_2                                           Section O101.2 Permits
+  appo_section_o101_2_1                                         Section O101.2.1 Permit Documents
+  appo_section_o102                                             Section O102 Definitions
+  appo_section_o102_1                                           Section O102.1 Decorative Materials
+  appo_section_o102_2                                           Section O102.2 Haunted House
+  appo_section_o102_3                                           Section O102.3 Ghost Walks
+  appo_section_o103                                             Section O103 Requirements
+  appo_section_o103_1                                           Section O103.1 Allowable Structures
+  appo_section_o103_10                                          Section O103.10 Smoke Generators
+  appo_section_o103_12                                          Section O103.12 Inspections
+  appo_section_o103_13                                          Section O103.13 Signs
+  appo_section_o103_14                                          Section O103.14 Prohibited Areas
+  appo_section_o103_15                                          Section O103.15 Maintenance
+  appo_section_o103_2                                           Section O103.2 Tents or Membrane Structures
+  appo_section_o103_4                                           Section O103.4 Staffing
+  appo_section_o103_5                                           Section O103.5 Occupant Load
+  appo_section_o103_6                                           Section O103.6 Exits
+  appo_section_o103_8                                           Section O103.8 Electrical
+  appo_section_o103_8_1                                         Section O103.8.1 Extension Cords
+  appo_section_o103_8_2                                         Section O103.8.2 Power Strips
+  appo_section_o103_8_3                                         Section O103.8.3 String Lighting
+  appo_section_o103_8_4                                         Section O103.8.4 Protection
+  appo_section_o103_8_5                                         Section O103.8.5 Portable Generators
+  appo_section_o103_9                                           Section O103.9 Decorative Materials
+  appo_section_o103_9_1                                         Section O103.9.1 Flame Retardant
+  appo_section_o103_9_2                                         Section O103.9.2 Flame Test
+  appo_section_o103_9_3                                         Section O103.9.3 Placement of Decorative Materials
+
+Other graph nodes in this community (tables, defined terms — DO NOT generate standalone rules for these, but reference them in `applies_when`, `requires`, or `depends_on` when the source text cites them):
+  ch4_table_1004_1_1                                            Table 1004.1.1 Maximum Floor Area Allowances Per Occupant
+  ch2_def_flame_spread                                          Definition: Flame Spread
+  ch2_def_flame_spread_index                                    Definition: Flame Spread Index
+  ch2_def_interior_floor_wall_base                              Definition: Interior Floor-Wall Base
+  ch2_def_site_fabricated_stretch_system                        Definition: Site-Fabricated Stretch System
+  ch2_def_smoke_developed_index                                 Definition: Smoke-Developed Index
+
+Standards / referenced codes available for `tested_per` and `depends_on` (use these existing graph IDs):
+  appo_agency_adoption_matrix                                   Appendix O Matrix Adoption Table
+  ch80_std_astm_e2404                                           ASTM E2404 Specimen Preparation for Wall or Ceiling Covering
+  ch80_std_astm_e2573                                           ASTM E2573 Specimen Preparation for Site-Fabricated Stretch 
+  ch80_std_astm_e2579                                           ASTM E2579 Specimen Preparation for Wood Products Surface Bu
+  ch80_std_astm_e648                                            ASTM E648 Critical Radiant Flux of Floor-Covering Systems
+  ch80_std_astm_e662                                            ASTM E662
+  ch80_std_astm_e84                                             ASTM E84 Surface Burning Characteristics of Building Materia
+  ch80_std_nfpa_253                                             NFPA 253 Critical Radiant Flux of Floor Covering Systems
+  ch80_std_nfpa_265                                             NFPA 265 Room Fire Growth Contribution of Textile or Expande
+  ch80_std_nfpa_286                                             NFPA 286 Contribution of Wall and Ceiling Interior Finish to
+  ch80_std_nfpa_289                                             NFPA 289 Fire Test for Individual Fuel Packages
+  ch80_std_nfpa_703                                             NFPA 703
+  ch80_std_sfm_12_7_5                                           SFM Standard 12-7-5
+  ch80_std_ul_1975                                              UL 1975 Fire Tests for Foamed Plastics Used for Decorative P
+  ch80_std_ul_723                                               UL 723 Surface Burning Characteristics of Building Materials
+  ch8_agency_adoption_matrix                                    Chapter 8 Matrix Adoption Table
+
+For each rule-bearing section produce a JSON rule object matching this schema:
+
+{
+  "id": "rule_<section_normalized>",
+  "cite": "903.2.8",
+  "section_node": "<the graph node id from the list above, e.g. ch31_section_3104_18>",
+  "title": "<short imperative title>",
+  "intent": "<one sentence WHY>",
+  "applies_when": [ {...predicate clauses, can nest with any_of/all_of/not...} ],
+  "requires": { "type": "<category>", ...structured constraints..., "tested_per": ["<std node id>"] },
+  "exceptions": [ { "id": "ex1", "applies_when": [...], "effect": "rule_does_not_apply" } ],
+  "evidence_required": [ "<concrete plan-check deliverable 1>", ... ],
+  "depends_on": [ "<graph node ID>", ... ],
+  "amends": null,
+  "jurisdiction": "California" | "model_IFC",
+  "severity": "required" | "advisory",
+  "verbatim": "<the most load-bearing sentence quoted from source>"
+}
+
+Predicate naming conventions (fire and life-safety domain):
+- snake_case
+- Specific over generic: `is_high_piled_combustible_storage` not `is_big_warehouse`; `is_group_h3_occupancy` not `is_hazardous`
+- Numeric thresholds inline: `storage_height_>_12_ft`, `fire_area_>_12000_sqft`, `aggregate_quantity_>_maq`
+- Boolean facts: `is_sprinklered_nfpa13`, `has_fire_alarm_system`, `is_existing_building`, `has_fire_apparatus_access_road`
+- Composite: any_of, all_of, not (with "of" or "clauses" key for nested)
+
+Rules:
+1. ONE rule per section unless the section has clearly distinct sub-provisions (then split with id suffix _a/_b).
+2. Use the existing graph node IDs (listed above) for `section_node`, `tested_per`, `depends_on` — copy them verbatim.
+3. EXTRACTED triggers only — do not invent conditions the code doesn't state.
+4. ALWAYS quote the load-bearing sentence in `verbatim` (it anchors the extraction; tools/strip_verbatim.py removes it before anything is committed to the public repo).
+5. `evidence_required`: 2-5 concrete deliverables a plan-checker would actually look for (fire sprinkler, standpipe and fire alarm shop drawings with calculations, fire apparatus access and hydrant site plans, hydrant flow test reports, HMIS/HMMP submittals, high-piled storage plans, egress plans, equipment listings, acceptance test and inspection records, operational and construction permits).
+6. California amendments: set `jurisdiction: "California"` (CFC-specific or state-agency-marked section, e.g. [SFM], [DSA-AC], [BSC], a provision reprinted from CCR Title 19, or Chapter 1 Division I; IFC committee letters such as [BE], [BF], [BG], [BS] are NOT California markers); otherwise `"model_IFC"`.
+7. Each exception is a separate object in `exceptions`.
+8. If a section has no operative requirement (purely a header pointing to subsections), produce a "scope" rule capturing the trigger conditions for the subtree.
+
+Wrap rules in this top-level container:
+
+{
+  "schema_version": "0.1",
+  "source_corpus": "2022 California Fire Code (Title 24 Part 9)",
+  "rule_pack": "Interior Finish and Haunted Houses",
+  "community_id": 22,
+  "extracted_from_sections": ["appn_appendix_n_indoor_trade_shows_and_exhibitions.md", "appo_appendix_o_temporary_haunted_houses_ghost_walks_and_similar_.md", "ch2_chapter_2_definitions.md", "ch31_chapter_31_tents_temporary_special_event_structures_and_othe.md", "ch33_chapter_33_fire_safety_during_construction_and_demolition.md", "ch3_chapter_3_general_requirements.md", "ch4_chapter_4_emergency_planning_and_preparedness.md", "ch7_chapter_7_fire_and_smoke_protection_features.md", "ch80_chapter_80_referenced_standards.md", "ch8_chapter_8_interior_finish_decorative_materials_and_furnishin.md"],
+  "rules": [ ... ]
+}
+
+Aim for 29-119 rules. After writing the file, just confirm "wrote c22_interior_finish_and_haunted_houses_rules.json with N rules" and stop.

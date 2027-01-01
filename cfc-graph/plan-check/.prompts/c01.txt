@@ -1,0 +1,661 @@
+You are a plan-check rule extraction subagent. The graph community "Chapter 2 Definitions" has been identified as a coherent rule pack from the 2022 California Fire Code (Title 24 Part 9, based on the 2021 IFC with California amendments). Your job is to read the source files and produce a structured rules.json file that a plan-check rule engine could execute.
+
+Files to read in full:
+cfc-graph/chapters/ch10_chapter_10_means_of_egress.md
+cfc-graph/chapters/ch11_chapter_11_construction_requirements_for_existing_buildings.md
+cfc-graph/chapters/ch12_chapter_12_energy_systems.md
+cfc-graph/chapters/ch20_chapter_20_aviation_facilities.md
+cfc-graph/chapters/ch21_chapter_21_dry_cleaning.md
+cfc-graph/chapters/ch22_chapter_22_combustible_dust_producing_operations.md
+cfc-graph/chapters/ch23_chapter_23_motor_fuel_dispensing_facilities_and_repair_garag.md
+cfc-graph/chapters/ch24_chapter_24_flammable_finishes.md
+cfc-graph/chapters/ch26_chapter_26_fumigation_and_insecticidal_fogging.md
+cfc-graph/chapters/ch27_chapter_27_semiconductor_fabrication_facilities.md
+cfc-graph/chapters/ch28_chapter_28_lumber_yards_and_agro_industrial_solid_biomass_an.md
+cfc-graph/chapters/ch2_chapter_2_definitions.md
+cfc-graph/chapters/ch31_chapter_31_tents_temporary_special_event_structures_and_othe.md
+cfc-graph/chapters/ch32_chapter_32_high_piled_combustible_storage.md
+cfc-graph/chapters/ch35_chapter_35_welding_and_other_hot_work.md
+cfc-graph/chapters/ch36_chapter_36_marinas.md
+cfc-graph/chapters/ch3_chapter_3_general_requirements.md
+cfc-graph/chapters/ch51_chapter_51_aerosols.md
+cfc-graph/chapters/ch53_chapter_53_compressed_gases.md
+cfc-graph/chapters/ch55_chapter_55_cryogenic_fluids.md
+cfc-graph/chapters/ch58_chapter_58_flammable_gases_and_flammable_cryogenic_fluids.md
+cfc-graph/chapters/ch5_chapter_5_fire_service_features.md
+cfc-graph/chapters/ch7_chapter_7_fire_and_smoke_protection_features.md
+cfc-graph/chapters/ch80_chapter_80_referenced_standards.md
+
+If any file above is missing, STOP and report which ones — never write rules from memory. (Code-book text is not distributed; it is regenerated locally with tools/split_chapters.py.)
+
+Output path (relative to the repo root): cfc-graph/plan-check/c01_chapter_2_definitions_rules.json
+
+Rule-bearing sections to extract (one rule per section that contains a 'shall' requirement; some sections may yield multiple rules if they have distinct provisions):
+
+  ch10_section_1002                                             Section 1002 Definitions
+  ch10_section_1002_1                                           Section 1002.1 Definitions
+  ch10_section_1004_1                                           Section 1004.1 Design Occupant Load
+  ch10_section_1006_3_4_1                                       Section 1006.3.4.1 Mixed Occupancies
+  ch11_section_1101_1                                           Section 1101.1 Scope
+  ch11_section_1102                                             Section 1102 Definitions
+  ch11_section_1102_1                                           Section 1102.1 Definitions
+  ch12_section_1202_1                                           Section 1202.1 Definitions
+  ch12_section_1203_3                                           Section 1203.3 Critical Circuits
+  ch12_section_1207_2_1                                         Section 1207.2.1 Commissioning
+  ch12_section_1207_2_1_1                                       Section 1207.2.1.1 Initial Acceptance Testing
+  ch12_section_1207_2_1_2                                       Section 1207.2.1.2 Commissioning Report
+  ch20_section_2002                                             Section 2002 Definitions
+  ch20_section_2002_1                                           Section 2002.1 Definitions
+  ch2_section_202                                               Section 202 General Definitions
+  ch21_section_2102_1                                           Section 2102.1 Definitions
+  ch22_section_2202                                             Section 2202 Definitions
+  ch22_section_2202_1                                           Section 2202.1 Definition
+  ch23_section_2302                                             Section 2302 Definitions
+  ch23_section_2302_1                                           Section 2302.1 Definitions
+  ch24_section_2405_7                                           Section 2405.7 Ventilation of Flammable Vapor Areas
+  ch24_section_2407_6                                           Section 2407.6 Sources of Ignition
+  ch26_section_2602_1                                           Section 2602.1 Definitions
+  ch27_section_2702_1                                           Section 2702.1 Definitions
+  ch27_section_2703_10_1_2                                      Section 2703.10.1.2 Combustible Tools
+  ch27_section_2705_3_3                                         Section 2705.3.3 Service Corridors
+  ch28_section_2802_1                                           Section 2802.1 Definitions
+  ch28_section_2806_2                                           Section 2806.2 Cold Decks
+  ch28_section_2807_2                                           Section 2807.2 Size of Piles
+  ch28_section_2808_6                                           Section 2808.6 Static Pile Protection
+  ch3_section_307_4                                             Section 307.4 Location
+  ch3_section_307_4_1                                           Section 307.4.1 Bonfires
+  ch3_section_307_4_2                                           Section 307.4.2 Recreational Fires
+  ch3_section_307_4_3                                           Section 307.4.3 Portable Outdoor Fireplaces
+  ch31_section_3102                                             Section 3102 Definitions
+  ch31_section_3102_1                                           Section 3102.1 Definitions
+  ch31_section_3103_2                                           Section 3103.2 Approval Required
+  ch32_section_3206_7_8                                         Section 3206.7.8 Key Box
+  ch35_section_3502_1                                           Section 3502.1 Definitions
+  ch36_section_3602_1                                           Section 3602.1 Definitions
+  ch5_section_502                                               Section 502 Definitions
+  ch5_section_502_1                                             Section 502.1 Definitions
+  ch5_section_503_3                                             Section 503.3 Marking
+  ch5_section_506                                               Section 506 Key Boxes
+  ch5_section_506_1                                             Section 506.1 Where Required (Key Boxes)
+  ch5_section_506_1_1                                           Section 506.1.1 Locks
+  ch5_section_506_2                                             Section 506.2 Key Box Maintenance
+  ch5_section_508_1                                             Section 508.1 General
+  ch5_section_508_1_1                                           Section 508.1.1 Location and Access
+  ch5_section_508_1_2                                           Section 508.1.2 Separation
+  ch5_section_508_1_3                                           Section 508.1.3 Size
+  ch5_section_508_1_4                                           Section 508.1.4 Layout Approval
+  ch5_section_508_1_7                                           Section 508.1.7 Fire Command Center Identification
+  ch5_section_508_1_8                                           Section 508.1.8 Ventilation
+  ch51_section_5101_1                                           Section 5101.1 Scope
+  ch51_section_5102_1                                           Section 5102.1 Definitions
+  ch51_section_5104_4                                           Section 5104.4 Storage in Aerosol Product Warehouses
+  ch51_section_5104_4_1                                         Section 5104.4.1 Automatic Sprinkler System
+  ch51_section_5104_4_2                                         Section 5104.4.2 Pile and Palletized Storage Aisles
+  ch51_section_5104_4_3                                         Section 5104.4.3 Rack Storage Aisles
+  ch51_section_5104_4_4                                         Section 5104.4.4 Combustible Commodities
+  ch53_section_5302                                             Section 5302 Definitions
+  ch53_section_5302_1                                           Section 5302.1 Definitions
+  ch53_section_5303_5_3                                         Section 5303.5.3 Securing Compressed Gas Containers, Cylinde
+  ch53_section_5303_7_11                                        Section 5303.7.11 Tube Trailers
+  ch53_section_5303_7_11_2                                      Section 5303.7.11.2 Connections
+  ch55_section_5502                                             Section 5502 Definitions
+  ch55_section_5502_1                                           Section 5502.1 Definitions
+  ch58_section_5802                                             Section 5802 Definitions
+  ch58_section_5802_1                                           Section 5802.1 Definitions
+  ch58_section_5807                                             Section 5807 Metal Hydride Storage Systems
+  ch58_section_5807_2                                           Section 5807.2 Portable Containers or Systems
+  ch58_section_5807_2_1                                         Section 5807.2.1 Securing Containers
+  ch58_section_5807_2_1_1                                       Section 5807.2.1.1 Use on Mobile Equipment
+  ch58_section_5807_2_1_2                                       Section 5807.2.1.2 Motorized Equipment
+  ch58_section_5807_2_1_2_1                                     Section 5807.2.1.2.1 Protection from Damage
+  ch58_section_5807_2_2                                         Section 5807.2.2 Valves
+  ch7_section_701_3                                             Section 701.3 Smoke Barriers
+  ch7_section_701_4                                             Section 701.4 Smoke Partitions
+  ch7_section_702                                               Section 702 Definitions
+  ch7_section_702_1                                             Section 702.1 Definitions
+  ch7_section_703_1                                             Section 703.1 Maintaining Protection
+  ch7_section_704_3                                             Section 704.3 Opening Protectives
+  ch7_section_707_1                                             Section 707.1 Fireblocking and Draftstopping
+
+Other graph nodes in this community (tables, defined terms — DO NOT generate standalone rules for these, but reference them in `applies_when`, `requires`, or `depends_on` when the source text cites them):
+  ch2_def_24_hour_basis                                         Definition: 24-Hour Basis
+  ch2_def_3d_printer                                            Definition: 3D Printer
+  ch2_def_access                                                Definition: Access (To)
+  ch2_def_accessible_means_of_egress                            Definition: Accessible Means of Egress
+  ch2_def_active_rf_emitting_device                             Definition: Active RF Emitting Device
+  ch2_def_aerosol_container                                     Definition: Aerosol Container
+  ch2_def_aerosol_cooking_spray_products                        Definition: Aerosol Cooking Spray Products
+  ch2_def_aerosol_product                                       Definition: Aerosol Product
+  ch2_def_aerosol_product_warehouse                             Definition: Aerosol Product Warehouse
+  ch2_def_aged_home_or_institution                              Definition: Aged Home or Institution
+  ch2_def_agency                                                Definition: Agency
+  ch2_def_agent                                                 Definition: Agent
+  ch2_def_agricultural_building                                 Definition: Agricultural Building
+  ch2_def_agro_industrial                                       Definition: Agro-Industrial
+  ch2_def_air_inflated_structure                                Definition: Air-Inflated Structure
+  ch2_def_air_supported_structure                               Definition: Air-Supported Structure
+  ch2_def_aircraft_motor_vehicle_fuel_dispensing_facility       Definition: Aircraft Motor-Vehicle Fuel-Dispensing Facility
+  ch2_def_aircraft_operation_area                               Definition: Aircraft Operation Area (AOA)
+  ch2_def_airport                                               Definition: Airport
+  ch2_def_aisle                                                 Definition: Aisle
+  ch2_def_aisle_accessway                                       Definition: Aisle Accessway
+  ch2_def_alarm_notification_appliance                          Definition: Alarm Notification Appliance
+  ch2_def_alarm_signal                                          Definition: Alarm Signal
+  ch2_def_alarm_verification_feature                            Definition: Alarm Verification Feature
+  ch2_def_alteration                                            Definition: Alteration
+  ch2_def_alternating_tread_device                              Definition: Alternating Tread Device
+  ch2_def_ambulatory_care_facility                              Definition: Ambulatory Care Facility
+  ch2_def_annunciator                                           Definition: Annunciator
+  ch2_def_approved                                              Definition: Approved
+  ch2_def_area_building                                         Definition: Area, Building
+  ch2_def_assembly                                              Definition: Assembly
+  ch2_def_atrium                                                Definition: Atrium
+  ch2_def_attic                                                 Definition: Attic
+  ch2_def_audible_alarm_notification_appliance                  Definition: Audible Alarm Notification Appliance
+  ch2_def_automatic                                             Definition: Automatic
+  ch2_def_automatic_fire_extinguishing_system                   Definition: Automatic Fire-Extinguishing System
+  ch2_def_automatic_smoke_detection_system                      Definition: Automatic Smoke Detection System
+  ch2_def_automatic_sprinkler_system                            Definition: Automatic Sprinkler System
+  ch2_def_automotive_motor_fuel_dispensing_facility             Definition: Automotive Motor Fuel-Dispensing Facility
+  ch2_def_average_ambient_sound_level                           Definition: Average Ambient Sound Level
+  ch2_def_awning                                                Definition: Awning
+  ch2_def_balanced_door                                         Definition: Balanced Door
+  ch2_def_barricade                                             Definition: Barricade
+  ch2_def_barricaded                                            Definition: Barricaded
+  ch2_def_basement                                              Definition: Basement
+  ch2_def_battery_system_stationary_storage                     Definition: Battery System, Stationary Storage
+  ch2_def_battery_types                                         Definition: Battery Types
+  ch2_def_bedridden_person                                      Definition: Bedridden Person
+  ch2_def_biomass                                               Definition: Biomass
+  ch2_def_blast_area                                            Definition: Blast Area
+  ch2_def_blast_site                                            Definition: Blast Site
+  ch2_def_bleachers                                             Definition: Bleachers
+  ch2_def_boarding_house                                        Definition: Boarding House
+  ch2_def_bonfire                                               Definition: Bonfire
+  ch2_def_breakout                                              Definition: Breakout
+  ch2_def_british_thermal_unit                                  Definition: British Thermal Unit (BTU)
+  ch2_def_building                                              Definition: Building
+  ch2_def_building_official                                     Definition: Building Official
+  ch2_def_bulk_plant_or_terminal                                Definition: Bulk Plant or Terminal
+  ch2_def_bulk_transfer                                         Definition: Bulk Transfer
+  ch2_def_bullet_resistant                                      Definition: Bullet Resistant
+  ch2_def_canopy                                                Definition: Canopy
+  ch2_def_capacitor_energy_storage_system                       Definition: Capacitor Energy Storage System
+  ch2_def_carbon_dioxide_enrichment_system                      Definition: Carbon Dioxide Enrichment System
+  ch2_def_carbon_dioxide_extinguishing_system                   Definition: Carbon Dioxide Extinguishing System
+  ch2_def_carbon_monoxide_alarm                                 Definition: Carbon Monoxide Alarm
+  ch2_def_carbon_monoxide_detector                              Definition: Carbon Monoxide Detector
+  ch2_def_care_and_supervision                                  Definition: Care and Supervision
+  ch2_def_carton                                                Definition: Carton
+  ch2_def_catastrophically_injured                              Definition: Catastrophically Injured
+  ch2_def_ceiling_limit                                         Definition: Ceiling Limit
+  ch2_def_cell                                                  Definition: Cell (Detention or Correctional Facility)
+  ch2_def_cell_complex                                          Definition: Cell Complex
+  ch2_def_cell_tiers                                            Definition: Cell Tiers
+  ch2_def_change_of_occupancy                                   Definition: Change of Occupancy
+  ch2_def_charter_school                                        Definition: Charter School
+  ch2_def_chemical                                              Definition: Chemical
+  ch2_def_chemical_fume_hood                                    Definition: Chemical Fume Hood
+  ch2_def_chemical_name                                         Definition: Chemical Name
+  ch2_def_child_care                                            Definition: Child Care
+  ch2_def_child_care_center                                     Definition: Child-Care Center
+  ch2_def_child_or_children                                     Definition: Child or Children
+  ch2_def_chimney                                               Definition: Chimney
+  ch2_def_chronically_ill                                       Definition: Chronically Ill
+  ch2_def_clean_agent                                           Definition: Clean Agent
+  ch2_def_clinic_outpatient                                     Definition: Clinic, Outpatient
+  ch2_def_closed_container                                      Definition: Closed Container
+  ch2_def_closed_system                                         Definition: Closed System
+  ch2_def_cold_deck                                             Definition: Cold Deck
+  ch2_def_combustible_dust                                      Definition: Combustible Dust
+  ch2_def_combustible_gas_detector                              Definition: Combustible Gas Detector
+  ch2_def_commercial_motor_vehicle                              Definition: Commercial Motor Vehicle
+  ch2_def_common_use                                            Definition: Common Use
+  ch2_def_community_care_facility                               Definition: Community Care Facility
+  ch2_def_community_correctional_reentry_centers                Definition: Community Correctional Reentry Centers
+  ch2_def_compressed_gas                                        Definition: Compressed Gas
+  ch2_def_compressed_gas_container                              Definition: Compressed Gas Container
+  ch2_def_compressed_gas_system                                 Definition: Compressed Gas System
+  ch2_def_congregate_living_health_facility                     Definition: Congregate Living Health Facility (CLHF)
+  ch2_def_congregate_residence                                  Definition: Congregate Residence
+  ch2_def_constantly_attended_location                          Definition: Constantly Attended Location
+  ch2_def_construction_documents                                Definition: Construction Documents
+  ch2_def_container                                             Definition: Container
+  ch2_def_corridor                                              Definition: Corridor
+  ch2_def_court                                                 Definition: Court
+  ch2_def_courthouse_holding_facility                           Definition: Courthouse Holding Facility
+  ch2_def_courtroom_dock                                        Definition: Courtroom Dock
+  ch2_def_covered_mall_building                                 Definition: Covered Mall Building
+  ch2_def_critical_areas                                        Definition: Critical Areas
+  ch2_def_critical_circuit                                      Definition: Critical Circuit
+  ch2_def_cryogenic_container                                   Definition: Cryogenic Container
+  ch2_def_cryogenic_fluid                                       Definition: Cryogenic Fluid
+  ch2_def_cryogenic_vessel                                      Definition: Cryogenic Vessel
+  ch2_def_current_tap                                           Definition: Current Tap
+  ch2_def_custodial_care                                        Definition: Custodial Care
+  ch2_def_cylinder                                              Definition: Cylinder
+  ch2_def_day_care                                              Definition: Day-Care
+  ch2_def_day_care_home_family                                  Definition: Day-Care Home, Family
+  ch2_def_day_care_home_large_family                            Definition: Day-Care Home, Large Family
+  ch2_def_day_care_home_small_family                            Definition: Day-Care Home, Small Family
+  ch2_def_day_room                                              Definition: Day Room
+  ch2_def_decorative_materials                                  Definition: Decorative Materials
+  ch2_def_deflagration                                          Definition: Deflagration
+  ch2_def_delivered_audio_quality                               Definition: Delivered Audio Quality (DAQ)
+  ch2_def_deluge_system                                         Definition: Deluge System
+  ch2_def_design_pressure                                       Definition: Design Pressure
+  ch2_def_detached_building                                     Definition: Detached Building
+  ch2_def_detector_heat                                         Definition: Detector, Heat
+  ch2_def_detention_elevator                                    Definition: Detention Elevator
+  ch2_def_detention_treatment_room                              Definition: Detention Treatment Room
+  ch2_def_detonating_cord                                       Definition: Detonating Cord
+  ch2_def_detonation                                            Definition: Detonation
+  ch2_def_detoxification_facilities                             Definition: Detoxification Facilities
+  ch2_def_dispensing                                            Definition: Dispensing
+  ch2_def_dispensing_device_overhead_type                       Definition: Dispensing Device, Overhead Type
+  ch2_def_dormitory                                             Definition: Dormitory
+  ch2_def_draft_curtain                                         Definition: Draft Curtain
+  ch2_def_draftstop                                             Definition: Draftstop
+  ch2_def_dry_chemical_extinguishing_agent                      Definition: Dry-Chemical Extinguishing Agent
+  ch2_def_dry_cleaning                                          Definition: Dry Cleaning
+  ch2_def_dry_cleaning_plant                                    Definition: Dry Cleaning Plant
+  ch2_def_dry_cleaning_room                                     Definition: Dry Cleaning Room
+  ch2_def_dry_cleaning_system                                   Definition: Dry Cleaning System
+  ch2_def_dust_collection_system                                Definition: Dust Collection System
+  ch2_def_dutch_door                                            Definition: Dutch Door
+  ch2_def_dwelling                                              Definition: Dwelling
+  ch2_def_dwelling_unit                                         Definition: Dwelling Unit
+  ch2_def_early_suppression_fast_response_sprinkler             Definition: Early Suppression Fast-Response (ESFR) Sprinkler
+  ch2_def_egress_court                                          Definition: Egress Court
+  ch2_def_elevator_group                                        Definition: Elevator Group
+  ch2_def_emergency_alarm_system                                Definition: Emergency Alarm System
+  ch2_def_emergency_escape_and_rescue_opening                   Definition: Emergency Escape and Rescue Opening
+  ch2_def_emergency_power_system                                Definition: Emergency Power System
+  ch2_def_emergency_shutoff_valve                               Definition: Emergency Shutoff Valve
+  ch2_def_emergency_shutoff_valve_automatic                     Definition: Emergency Shutoff Valve, Automatic
+  ch2_def_emergency_shutoff_valve_manual                        Definition: Emergency Shutoff Valve, Manual
+  ch2_def_emergency_voice_alarm_communications                  Definition: Emergency Voice/Alarm Communications
+  ch2_def_employee_work_area                                    Definition: Employee Work Area
+  ch2_def_energy_storage_management_system                      Definition: Energy Storage Management System
+  ch2_def_energy_storage_system                                 Definition: Energy Storage System (ESS)
+  ch2_def_energy_storage_system_commissioning                   Definition: Energy Storage System Commissioning
+  ch2_def_energy_storage_system_electrochemical                 Definition: Energy Storage System, Electrochemical
+  ch2_def_energy_storage_system_ess                             Definition Energy Storage System (ESS)
+  ch2_def_energy_storage_system_stationary                      Definition: Energy Storage System, Stationary
+  ch2_def_energy_storage_system_walk_in_unit                    Definition: Energy Storage System, Walk-in Unit
+  ch2_def_excess_flow_control                                   Definition: Excess Flow Control
+  ch2_def_exhausted_enclosure                                   Definition: Exhausted Enclosure
+  ch2_def_existing                                              Definition: Existing
+  ch2_def_exit                                                  Definition: Exit
+  ch2_def_exit_access                                           Definition: Exit Access
+  ch2_def_exit_access_doorway                                   Definition: Exit Access Doorway
+  ch2_def_exit_access_ramp                                      Definition: Exit Access Ramp
+  ch2_def_exit_access_stairway                                  Definition: Exit Access Stairway
+  ch2_def_exit_discharge                                        Definition: Exit Discharge
+  ch2_def_exit_discharge_level_of                               Definition: Exit Discharge, Level of
+  ch2_def_exit_passageway                                       Definition: Exit Passageway
+  ch2_def_explosion                                             Definition: Explosion
+  ch2_def_exterior_exit_ramp                                    Definition: Exterior Exit Ramp
+  ch2_def_exterior_exit_stairway                                Definition: Exterior Exit Stairway
+  ch2_def_exterior_wall                                         Definition: Exterior Wall
+  ch2_def_fabrication_area                                      Definition: Fabrication Area
+  ch2_def_facility                                              Definition: Facility
+  ch2_def_fail_safe                                             Definition: Fail-Safe
+  ch2_def_false_alarm                                           Definition: False Alarm
+  ch2_def_fines                                                 Definition: Fines
+  ch2_def_fire_alarm                                            Definition: Fire Alarm
+  ch2_def_fire_alarm_control_unit                               Definition: Fire Alarm Control Unit
+  ch2_def_fire_alarm_signal                                     Definition: Fire Alarm Signal
+  ch2_def_fire_alarm_system                                     Definition: Fire Alarm System
+  ch2_def_fire_apparatus_access_road                            Definition: Fire Apparatus Access Road
+  ch2_def_fire_barrier                                          Definition: Fire Barrier
+  ch2_def_fire_chief                                            Definition: Fire Chief
+  ch2_def_fire_code_official                                    Definition: Fire Code Official
+  ch2_def_fire_command_center                                   Definition: Fire Command Center
+  ch2_def_fire_damper                                           Definition: Fire Damper
+  ch2_def_fire_department_master_key                            Definition: Fire Department Master Key
+  ch2_def_fire_detector_automatic                               Definition: Fire Detector, Automatic
+  ch2_def_fire_door                                             Definition: Fire Door
+  ch2_def_fire_door_assembly                                    Definition: Fire Door Assembly
+  ch2_def_fire_exit_hardware                                    Definition: Fire Exit Hardware
+  ch2_def_fire_lane                                             Definition: Fire Lane
+  ch2_def_fire_partition                                        Definition: Fire Partition
+  ch2_def_fire_protection_system                                Definition: Fire Protection System
+  ch2_def_fire_resistance                                       Definition: Fire Resistance
+  ch2_def_fire_safety_functions                                 Definition: Fire Safety Functions
+  ch2_def_fire_separation_distance                              Definition: Fire Separation Distance
+  ch2_def_fire_wall                                             Definition: Fire Wall
+  ch2_def_fire_watch                                            Definition: Fire Watch
+  ch2_def_fireblocking                                          Definition: Fireblocking
+  ch2_def_fixed_base_operator                                   Definition: Fixed Base Operator (FBO)
+  ch2_def_fixed_seating                                         Definition: Fixed Seating
+  ch2_def_flammable_cryogenic_fluid                             Definition: Flammable Cryogenic Fluid
+  ch2_def_flammable_gas                                         Definition: Flammable Gas
+  ch2_def_flammable_liquefied_gas                               Definition: Flammable Liquefied Gas
+  ch2_def_flammable_material                                    Definition: Flammable Material
+  ch2_def_flammable_vapor_area                                  Definition: Flammable Vapor Area
+  ch2_def_flammable_vapors_or_fumes                             Definition: Flammable Vapors or Fumes
+  ch2_def_fleet_vehicle_motor_fuel_dispensing_facility          Definition: Fleet Vehicle Motor Fuel-Dispensing Facility
+  ch2_def_flight                                                Definition: Flight
+  ch2_def_float                                                 Definition: Float
+  ch2_def_floor_area_gross                                      Definition: Floor Area, Gross
+  ch2_def_floor_area_net                                        Definition: Floor Area, Net
+  ch2_def_flue_spaces                                           Definition: Flue Spaces
+  ch2_def_foam_extinguishing_system                             Definition: Foam-Extinguishing System
+  ch2_def_folding_and_telescopic_seating                        Definition: Folding and Telescopic Seating
+  ch2_def_fuel_cell_power_system_stationary                     Definition: Fuel Cell Power System, Stationary
+  ch2_def_fuel_limit_switch                                     Definition: Fuel Limit Switch
+  ch2_def_full_time_care                                        Definition: Full-Time Care
+  ch2_def_fumigant                                              Definition: Fumigant
+  ch2_def_fumigation                                            Definition: Fumigation
+  ch2_def_gas_cabinet                                           Definition: Gas Cabinet
+  ch2_def_gas_room                                              Definition: Gas Room
+  ch2_def_gaseous_hydrogen_system                               Definition: Gaseous Hydrogen System
+  ch2_def_glove_box                                             Definition: Glove Box
+  ch2_def_grade_floor_emergency_escape_and_rescue_opening       Definition: Grade Floor Emergency Escape and Rescue Opening
+  ch2_def_grade_plane                                           Definition: Grade Plane
+  ch2_def_grandstand                                            Definition: Grandstand
+  ch2_def_group_home                                            Definition: Group Home
+  ch2_def_guard                                                 Definition: Guard
+  ch2_def_guestroom                                             Definition: Guestroom
+  ch2_def_habitable_space                                       Definition: Habitable Space
+  ch2_def_halogenated_extinguishing_system                      Definition: Halogenated Extinguishing System
+  ch2_def_handling                                              Definition: Handling
+  ch2_def_handrail                                              Definition: Handrail
+  ch2_def_hazardous_production_material                         Definition: Hazardous Production Material (HPM)
+  ch2_def_hazardous_production_material_hpm                     Definition Hazardous Production Material (HPM)
+  ch2_def_height_building                                       Definition: Height, Building
+  ch2_def_heliport                                              Definition: Heliport
+  ch2_def_helistop                                              Definition: Helistop
+  ch2_def_hi_boy                                                Definition: Hi-Boy
+  ch2_def_high_rise_building                                    Definition: High-Rise Building
+  ch2_def_high_voltage_transmission_line                        Definition: High-Voltage Transmission Line
+  ch2_def_highly_volatile_liquid                                Definition: Highly Volatile Liquid
+  ch2_def_highway                                               Definition: Highway
+  ch2_def_historic_buildings                                    Definition: Historic Buildings
+  ch2_def_hogged_materials                                      Definition: Hogged Materials
+  ch2_def_holding_facility                                      Definition: Holding Facility
+  ch2_def_horizontal_assembly                                   Definition: Horizontal Assembly
+  ch2_def_horizontal_exit                                       Definition: Horizontal Exit
+  ch2_def_hospitals_and_psychiatric_hospitals                   Definition: Hospitals and Psychiatric Hospitals
+  ch2_def_hot_work                                              Definition: Hot Work
+  ch2_def_hot_work_area                                         Definition: Hot Work Area
+  ch2_def_hot_work_equipment                                    Definition: Hot Work Equipment
+  ch2_def_hot_work_permits                                      Definition: Hot Work Permits
+  ch2_def_hot_work_program                                      Definition: Hot Work Program
+  ch2_def_housing_unit                                          Definition: Housing Unit
+  ch2_def_hpm_room                                              Definition: HPM Room
+  ch2_def_hydrogen_fuel_gas_room                                Definition: Hydrogen Fuel Gas Room
+  ch2_def_hydrogen_fueled_vehicles                              Definition: Hydrogen-Fueled Vehicles
+  ch2_def_immediately_dangerous_to_life_and_health              Definition: Immediately Dangerous to Life and Health (IDLH)
+  ch2_def_impairment_coordinator                                Definition: Impairment Coordinator
+  ch2_def_incapable_of_self_preservation                        Definition: Incapable of Self-Preservation
+  ch2_def_incompatible_materials                                Definition: Incompatible Materials
+  ch2_def_inert_gas                                             Definition: Inert Gas
+  ch2_def_infant                                                Definition: Infant
+  ch2_def_inflatable_amusement_device                           Definition: Inflatable Amusement Device
+  ch2_def_inhabited_building                                    Definition: Inhabited Building
+  ch2_def_initiating_device                                     Definition: Initiating Device
+  ch2_def_insecticidal_fogging                                  Definition: Insecticidal Fogging
+  ch2_def_integrated_testing                                    Definition: Integrated Testing (Fire Protection and Life Saf
+  ch2_def_interior_exit_ramp                                    Definition: Interior Exit Ramp
+  ch2_def_interior_exit_stairway                                Definition: Interior Exit Stairway
+  ch2_def_interior_finish                                       Definition: Interior Finish
+  ch2_def_interior_wall_and_ceiling_finish                      Definition: Interior Wall and Ceiling Finish
+  ch2_def_irritant                                              Definition: Irritant
+  ch2_def_jurisdiction                                          Definition: Jurisdiction
+  ch2_def_key_box                                               Definition: Key Box
+  ch2_def_labeled                                               Definition: Labeled
+  ch2_def_laboratory                                            Definition: Laboratory
+  ch2_def_level_1_aerosol_products                              Definition Level 1 Aerosol Products
+  ch2_def_level_2_aerosol_products                              Definition Level 2 Aerosol Products
+  ch2_def_level_3_aerosol_products                              Definition Level 3 Aerosol Products
+  ch2_def_life_safety_systems                                   Definition: Life Safety Systems
+  ch2_def_liquefied_natural_gas                                 Definition: Liquefied Natural Gas (LNG)
+  ch2_def_liquid                                                Definition: Liquid
+  ch2_def_listed                                                Definition: Listed
+  ch2_def_lodging_house                                         Definition: Lodging House
+  ch2_def_lot                                                   Definition: Lot
+  ch2_def_lot_line                                              Definition: Lot Line
+  ch2_def_low_energy_power_operated_door                        Definition: Low Energy Power-Operated Door
+  ch2_def_low_pressure_tank                                     Definition: Low-Pressure Tank
+  ch2_def_lower_flammable_limit                                 Definition: Lower Flammable Limit (LFL)
+  ch2_def_manual_fire_alarm_box                                 Definition: Manual Fire Alarm Box
+  ch2_def_marina                                                Definition: Marina
+  ch2_def_marine_motor_fuel_dispensing_facility                 Definition: Marine Motor Fuel-Dispensing Facility
+  ch2_def_mass_timber                                           Definition: Mass Timber
+  ch2_def_means_of_egress                                       Definition: Means of Egress
+  ch2_def_mechanical_access_enclosed_parking_garage             Definition: Mechanical-Access Enclosed Parking Garage
+  ch2_def_medical_care                                          Definition: Medical Care
+  ch2_def_membrane_penetration_firestop_system                  Definition: Membrane-Penetration Firestop System
+  ch2_def_membrane_structure                                    Definition: Membrane Structure
+  ch2_def_metal_hydride                                         Definition: Metal Hydride
+  ch2_def_metal_hydride_storage_system                          Definition: Metal Hydride Storage System
+  ch2_def_mezzanine                                             Definition: Mezzanine
+  ch2_def_multiple_station_alarm_device                         Definition: Multiple-Station Alarm Device
+  ch2_def_multiple_station_smoke_alarm                          Definition: Multiple-Station Smoke Alarm
+  ch2_def_nesting                                               Definition: Nesting
+  ch2_def_non_accessible_area                                   Definition: Non-Accessible Area
+  ch2_def_non_patient_care_suite                                Definition: Non-Patient Care Suite
+  ch2_def_nonambulatory_persons                                 Definition: Nonambulatory Persons
+  ch2_def_noncombustible                                        Definition: Noncombustible
+  ch2_def_normal_temperature_and_pressure                       Definition: Normal Temperature and Pressure (NTP)
+  ch2_def_nosing                                                Definition: Nosing
+  ch2_def_nuisance_alarm                                        Definition: Nuisance Alarm
+  ch2_def_nursing_homes                                         Definition: Nursing Homes
+  ch2_def_occupant_load                                         Definition: Occupant Load
+  ch2_def_open_air_assembly_seating                             Definition: Open-Air Assembly Seating
+  ch2_def_open_ended_corridor                                   Definition: Open-Ended Corridor
+  ch2_def_open_parking_garage                                   Definition: Open Parking Garage
+  ch2_def_open_system                                           Definition: Open System
+  ch2_def_opening_protective                                    Definition: Opening Protective
+  ch2_def_operating_building                                    Definition: Operating Building
+  ch2_def_operating_line                                        Definition: Operating Line
+  ch2_def_operating_pressure                                    Definition: Operating Pressure
+  ch2_def_outdoor_assembly_event                                Definition: Outdoor Assembly Event
+  ch2_def_overcrowding                                          Definition: Overcrowding
+  ch2_def_owner                                                 Definition: Owner
+  ch2_def_panic_hardware                                        Definition: Panic Hardware
+  ch2_def_pass_through                                          Definition: Pass-Through
+  ch2_def_passive_rf_emitting_device                            Definition: Passive RF Emitting Device
+  ch2_def_penthouse                                             Definition: Penthouse
+  ch2_def_permanent_portable_building                           Definition: Permanent Portable Building
+  ch2_def_permit                                                Definition: Permit
+  ch2_def_person                                                Definition: Person
+  ch2_def_persons_with_intellectual_disabilities_profoundly_or_severely  Definition: Persons With Intellectual Disabilities, Profound
+  ch2_def_pesticide                                             Definition: Pesticide
+  ch2_def_photoluminescent                                      Definition: Photoluminescent
+  ch2_def_photovoltaic_panel_system_ground_mounted              Definition: Photovoltaic (PV) Panel System, Ground-Mounted
+  ch2_def_photovoltaic_support_structure_elevated               Definition: Photovoltaic (PV) Support Structure, Elevated
+  ch2_def_pier                                                  Definition: Pier
+  ch2_def_plenum                                                Definition: Plenum
+  ch2_def_plosophoric_material                                  Definition: Plosophoric Material
+  ch2_def_plywood_and_veneer_mills                              Definition: Plywood and Veneer Mills
+  ch2_def_portable_outdoor_fireplace                            Definition: Portable Outdoor Fireplace
+  ch2_def_power_assisted_door                                   Definition: Power-Assisted Door
+  ch2_def_power_operated_door                                   Definition: Power-Operated Door
+  ch2_def_pressure_vessel                                       Definition: Pressure Vessel
+  ch2_def_primary_containment                                   Definition: Primary Containment
+  ch2_def_private_garage                                        Definition: Private Garage
+  ch2_def_process_transfer                                      Definition: Process Transfer
+  ch2_def_propellant                                            Definition: Propellant
+  ch2_def_protective_social_care_facility                       Definition: Protective Social Care Facility
+  ch2_def_proximate_audience                                    Definition: Proximate Audience
+  ch2_def_public_traffic_route                                  Definition: Public Traffic Route (PTR)
+  ch2_def_public_use_areas                                      Definition: Public-Use Areas
+  ch2_def_public_way                                            Definition: Public Way
+  ch2_def_puzzle_room                                           Definition: Puzzle Room
+  ch2_def_pyrotechnic_composition                               Definition: Pyrotechnic Composition
+  ch2_def_pyrotechnic_special_effect                            Definition: Pyrotechnic Special Effect
+  ch2_def_pyrotechnic_special_effect_material                   Definition: Pyrotechnic Special-Effect Material
+  ch2_def_pyrotechnics                                          Definition: Pyrotechnics
+  ch2_def_radio_frequency                                       Definition: Radio Frequency (RF)
+  ch2_def_railway                                               Definition: Railway
+  ch2_def_ramp                                                  Definition: Ramp
+  ch2_def_raw_product                                           Definition: Raw Product
+  ch2_def_ready_access                                          Definition: Ready Access (To)
+  ch2_def_ready_box                                             Definition: Ready Box
+  ch2_def_record_drawings                                       Definition: Record Drawings
+  ch2_def_recreational_fire                                     Definition: Recreational Fire
+  ch2_def_refinery                                              Definition: Refinery
+  ch2_def_registered_design_professional                        Definition: Registered Design Professional
+  ch2_def_religious_worship_place_of                            Definition: Religious Worship, Place of
+  ch2_def_relocatable_building_public_school                    Definition: Relocatable Building (Public School)
+  ch2_def_relocatable_power_tap                                 Definition: Relocatable Power Tap
+  ch2_def_remote_emergency_shutoff_device                       Definition: Remote Emergency Shutoff Device
+  ch2_def_remote_solvent_reservoir                              Definition: Remote Solvent Reservoir
+  ch2_def_remotely_located_manually_activated_shutdown_control  Definition: Remotely Located, Manually Activated Shutdown Co
+  ch2_def_repair_garage                                         Definition: Repair Garage
+  ch2_def_residential_care_facility_for_the_chronically_ill     Definition: Residential Care Facility for the Chronically Il
+  ch2_def_residential_care_facility_for_the_elderly             Definition: Residential Care Facility for the Elderly (RCFE)
+  ch2_def_residential_facility                                  Definition: Residential Facility (RF)
+  ch2_def_responsible_person                                    Definition: Responsible Person
+  ch2_def_restraint                                             Definition: Restraint
+  ch2_def_retail_display_area                                   Definition: Retail Display Area
+  ch2_def_roadside_hydrogen_service_vehicles                    Definition: Roadside Hydrogen Service Vehicles
+  ch2_def_rubbish                                               Definition: Rubbish (Trash)
+  ch2_def_safety_can                                            Definition: Safety Can
+  ch2_def_scissor_stairway                                      Definition: Scissor Stairway
+  ch2_def_secondary_containment                                 Definition: Secondary Containment
+  ch2_def_secure_interview_room                                 Definition: Secure Interview Room
+  ch2_def_segregated                                            Definition: Segregated
+  ch2_def_self_closing                                          Definition: Self-Closing
+  ch2_def_self_luminous                                         Definition: Self-Luminous
+  ch2_def_self_service_motor_fuel_dispensing_facility           Definition: Self-Service Motor Fuel-Dispensing Facility
+  ch2_def_semiconductor_fabrication_facility                    Definition: Semiconductor Fabrication Facility
+  ch2_def_service_corridor                                      Definition: Service Corridor
+  ch2_def_single_station_smoke_alarm                            Definition: Single-Station Smoke Alarm
+  ch2_def_site                                                  Definition: Site
+  ch2_def_site_safety_plan                                      Definition: Site Safety Plan
+  ch2_def_sky_lantern                                           Definition: Sky Lantern
+  ch2_def_sleeping_unit                                         Definition: Sleeping Unit
+  ch2_def_small_arms_ammunition                                 Definition: Small Arms Ammunition
+  ch2_def_small_arms_primers                                    Definition: Small Arms Primers
+  ch2_def_smoke_alarm                                           Definition: Smoke Alarm
+  ch2_def_smoke_barrier                                         Definition: Smoke Barrier
+  ch2_def_smoke_compartment                                     Definition: Smoke Compartment
+  ch2_def_smoke_damper                                          Definition: Smoke Damper
+  ch2_def_smoke_detector                                        Definition: Smoke Detector
+  ch2_def_smoke_partition                                       Definition: Smoke Partition
+  ch2_def_smoke_protected_assembly_seating                      Definition: Smoke-Protected Assembly Seating
+  ch2_def_smokeless_propellants                                 Definition: Smokeless Propellants
+  ch2_def_smokeproof_enclosure                                  Definition: Smokeproof Enclosure
+  ch2_def_solid                                                 Definition: Solid
+  ch2_def_solid_biofuel                                         Definition: Solid Biofuel
+  ch2_def_solid_biomass_feedstock                               Definition: Solid Biomass Feedstock
+  ch2_def_solvent_distillation_unit                             Definition: Solvent Distillation Unit
+  ch2_def_solvent_or_liquid_classifications                     Definition: Solvent or Liquid Classifications
+  ch2_def_special_amusement_area                                Definition: Special Amusement Area
+  ch2_def_special_expert                                        Definition: Special Expert
+  ch2_def_special_industrial_explosive_device                   Definition: Special Industrial Explosive Device
+  ch2_def_stair                                                 Definition: Stair
+  ch2_def_stairway                                              Definition: Stairway
+  ch2_def_stairway_spiral                                       Definition: Stairway, Spiral
+  ch2_def_standby_power_system                                  Definition: Standby Power System
+  ch2_def_standpipe_types_of                                    Definition: Standpipe, Types Of
+  ch2_def_state_owned_leased_building                           Definition: State-Owned/Leased Building
+  ch2_def_static_piles                                          Definition: Static Piles
+  ch2_def_storage_hazardous_materials                           Definition: Storage, Hazardous Materials
+  ch2_def_story                                                 Definition: Story
+  ch2_def_story_above_grade_plane                               Definition: Story Above Grade Plane
+  ch2_def_subordinate                                           Definition: Subordinate (Fire Protection and Life Safety Sys
+  ch2_def_supervising_station                                   Definition: Supervising Station
+  ch2_def_supervisory_service                                   Definition: Supervisory Service
+  ch2_def_supervisory_signal                                    Definition: Supervisory Signal
+  ch2_def_supervisory_signal_initiating_device                  Definition: Supervisory Signal-Initiating Device
+  ch2_def_system                                                Definition: System
+  ch2_def_tank                                                  Definition: Tank
+  ch2_def_tank_atmospheric                                      Definition: Tank, Atmospheric
+  ch2_def_tank_in_an_underground_area                           Definition: Tank in an Underground Area
+  ch2_def_tank_motor_vehicle_fuel                               Definition: Tank, Motor Vehicle Fuel
+  ch2_def_tank_portable                                         Definition: Tank, Portable
+  ch2_def_tank_primary                                          Definition: Tank, Primary
+  ch2_def_tank_stationary                                       Definition: Tank, Stationary
+  ch2_def_tank_vehicle                                          Definition: Tank Vehicle
+  ch2_def_temporary_holding_cell_room_or_area                   Definition: Temporary Holding Cell, Room or Area
+  ch2_def_temporary_holding_facility                            Definition: Temporary Holding Facility
+  ch2_def_tenable_environment                                   Definition: Tenable Environment
+  ch2_def_tent                                                  Definition: Tent
+  ch2_def_terminally_ill                                        Definition: Terminally Ill
+  ch2_def_theft_resistant                                       Definition: Theft Resistant
+  ch2_def_through_penetration_firestop_system                   Definition: Through-Penetration Firestop System
+  ch2_def_timber_and_lumber_production_facilities               Definition: Timber and Lumber Production Facilities
+  ch2_def_tires_bulk_storage_of                                 Definition: Tires, Bulk Storage Of
+  ch2_def_toddler                                               Definition: Toddler
+  ch2_def_tool                                                  Definition: Tool
+  ch2_def_torch_applied_roof_system                             Definition: Torch-Applied Roof System
+  ch2_def_townhouse                                             Definition: Townhouse
+  ch2_def_transient                                             Definition: Transient
+  ch2_def_transient_aircraft                                    Definition: Transient Aircraft
+  ch2_def_trouble_signal                                        Definition: Trouble Signal
+  ch2_def_tube_trailer                                          Definition: Tube Trailer
+  ch2_def_umbrella_structure                                    Definition: Umbrella Structure
+  ch2_def_unwanted_fire                                         Definition: Unwanted Fire
+  ch2_def_use_material                                          Definition: Use (Material)
+  ch2_def_ventilation                                           Definition: Ventilation
+  ch2_def_vessel                                                Definition: Vessel
+  ch2_def_visible_alarm_notification_appliance                  Definition: Visible Alarm Notification Appliance
+  ch2_def_waiting_room                                          Definition: Waiting Room
+  ch2_def_wet_chemical_extinguishing_agent                      Definition: Wet-Chemical Extinguishing Agent
+  ch2_def_wharf                                                 Definition: Wharf
+  ch2_def_wildfire_risk_area                                    Definition: Wildfire Risk Area
+  ch2_def_winder                                                Definition: Winder
+  ch2_def_wireless_protection_system                            Definition: Wireless Protection System
+  ch2_def_zone                                                  Definition: Zone
+  ch2_def_zone_notification                                     Definition: Zone, Notification
+
+Standards / referenced codes available for `tested_per` and `depends_on` (use these existing graph IDs):
+  ch80_std_astm_e136                                            ASTM E136
+  ch80_std_astm_e681                                            ASTM E681 Concentration Limits of Flammability of Vapors and
+  ch80_std_nfpa_1123                                            NFPA 1123
+  ch80_std_ul_1037                                              UL 1037 Antitheft Alarms and Devices
+  ch80_std_ul_2360                                              UL 2360 Test Method for Fire Performance of Commercial Cooki
+
+For each rule-bearing section produce a JSON rule object matching this schema:
+
+{
+  "id": "rule_<section_normalized>",
+  "cite": "903.2.8",
+  "section_node": "<the graph node id from the list above, e.g. ch10_section_1002>",
+  "title": "<short imperative title>",
+  "intent": "<one sentence WHY>",
+  "applies_when": [ {...predicate clauses, can nest with any_of/all_of/not...} ],
+  "requires": { "type": "<category>", ...structured constraints..., "tested_per": ["<std node id>"] },
+  "exceptions": [ { "id": "ex1", "applies_when": [...], "effect": "rule_does_not_apply" } ],
+  "evidence_required": [ "<concrete plan-check deliverable 1>", ... ],
+  "depends_on": [ "<graph node ID>", ... ],
+  "amends": null,
+  "jurisdiction": "California" | "model_IFC",
+  "severity": "required" | "advisory",
+  "verbatim": "<the most load-bearing sentence quoted from source>"
+}
+
+Predicate naming conventions (fire and life-safety domain):
+- snake_case
+- Specific over generic: `is_high_piled_combustible_storage` not `is_big_warehouse`; `is_group_h3_occupancy` not `is_hazardous`
+- Numeric thresholds inline: `storage_height_>_12_ft`, `fire_area_>_12000_sqft`, `aggregate_quantity_>_maq`
+- Boolean facts: `is_sprinklered_nfpa13`, `has_fire_alarm_system`, `is_existing_building`, `has_fire_apparatus_access_road`
+- Composite: any_of, all_of, not (with "of" or "clauses" key for nested)
+
+Rules:
+1. ONE rule per section unless the section has clearly distinct sub-provisions (then split with id suffix _a/_b).
+2. Use the existing graph node IDs (listed above) for `section_node`, `tested_per`, `depends_on` — copy them verbatim.
+3. EXTRACTED triggers only — do not invent conditions the code doesn't state.
+4. ALWAYS quote the load-bearing sentence in `verbatim` (it anchors the extraction; tools/strip_verbatim.py removes it before anything is committed to the public repo).
+5. `evidence_required`: 2-5 concrete deliverables a plan-checker would actually look for (fire sprinkler, standpipe and fire alarm shop drawings with calculations, fire apparatus access and hydrant site plans, hydrant flow test reports, HMIS/HMMP submittals, high-piled storage plans, egress plans, equipment listings, acceptance test and inspection records, operational and construction permits).
+6. California amendments: set `jurisdiction: "California"` (CFC-specific or state-agency-marked section, e.g. [SFM], [DSA-AC], [BSC], a provision reprinted from CCR Title 19, or Chapter 1 Division I; IFC committee letters such as [BE], [BF], [BG], [BS] are NOT California markers); otherwise `"model_IFC"`.
+7. Each exception is a separate object in `exceptions`.
+8. If a section has no operative requirement (purely a header pointing to subsections), produce a "scope" rule capturing the trigger conditions for the subtree.
+
+Wrap rules in this top-level container:
+
+{
+  "schema_version": "0.1",
+  "source_corpus": "2022 California Fire Code (Title 24 Part 9)",
+  "rule_pack": "Chapter 2 Definitions",
+  "community_id": 1,
+  "extracted_from_sections": ["ch10_chapter_10_means_of_egress.md", "ch11_chapter_11_construction_requirements_for_existing_buildings.md", "ch12_chapter_12_energy_systems.md", "ch20_chapter_20_aviation_facilities.md", "ch21_chapter_21_dry_cleaning.md", "ch22_chapter_22_combustible_dust_producing_operations.md", "ch23_chapter_23_motor_fuel_dispensing_facilities_and_repair_garag.md", "ch24_chapter_24_flammable_finishes.md", "ch26_chapter_26_fumigation_and_insecticidal_fogging.md", "ch27_chapter_27_semiconductor_fabrication_facilities.md", "ch28_chapter_28_lumber_yards_and_agro_industrial_solid_biomass_an.md", "ch2_chapter_2_definitions.md", "ch31_chapter_31_tents_temporary_special_event_structures_and_othe.md", "ch32_chapter_32_high_piled_combustible_storage.md", "ch35_chapter_35_welding_and_other_hot_work.md", "ch36_chapter_36_marinas.md", "ch3_chapter_3_general_requirements.md", "ch51_chapter_51_aerosols.md", "ch53_chapter_53_compressed_gases.md", "ch55_chapter_55_cryogenic_fluids.md", "ch58_chapter_58_flammable_gases_and_flammable_cryogenic_fluids.md", "ch5_chapter_5_fire_service_features.md", "ch7_chapter_7_fire_and_smoke_protection_features.md", "ch80_chapter_80_referenced_standards.md"],
+  "rules": [ ... ]
+}
+
+Aim for 21-84 rules. After writing the file, just confirm "wrote c01_chapter_2_definitions_rules.json with N rules" and stop.

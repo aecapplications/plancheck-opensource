@@ -1,0 +1,299 @@
+You are a plan-check rule extraction subagent. The graph community "Flammable Gases and Cryogenic Fluids" has been identified as a coherent rule pack from the 2022 California Fire Code (Title 24 Part 9, based on the 2021 IFC with California amendments). Your job is to read the source files and produce a structured rules.json file that a plan-check rule engine could execute.
+
+Files to read in full:
+cfc-graph/chapters/appe_appendix_e_hazard_categories.md
+cfc-graph/chapters/appg_appendix_g_cryogenic_fluids_weight_and_volume_equivalents.md
+cfc-graph/chapters/appl_appendix_l_requirements_for_fire_fighter_air_replenishment_s.md
+cfc-graph/chapters/ch23_chapter_23_motor_fuel_dispensing_facilities_and_repair_garag.md
+cfc-graph/chapters/ch27_chapter_27_semiconductor_fabrication_facilities.md
+cfc-graph/chapters/ch2_chapter_2_definitions.md
+cfc-graph/chapters/ch53_chapter_53_compressed_gases.md
+cfc-graph/chapters/ch55_chapter_55_cryogenic_fluids.md
+cfc-graph/chapters/ch58_chapter_58_flammable_gases_and_flammable_cryogenic_fluids.md
+cfc-graph/chapters/ch80_chapter_80_referenced_standards.md
+
+If any file above is missing, STOP and report which ones — never write rules from memory. (Code-book text is not distributed; it is regenerated locally with tools/split_chapters.py.)
+
+Output path (relative to the repo root): cfc-graph/plan-check/c11_flammable_gases_and_cryogenic_fluids_rules.json
+
+Rule-bearing sections to extract (one rule per section that contains a 'shall' requirement; some sections may yield multiple rules if they have distinct provisions):
+
+  ch23_section_2309                                             Section 2309 Hydrogen Motor Fuel-Dispensing and Generation F
+  ch23_section_2309_1                                           Section 2309.1 General
+  ch23_section_2309_2                                           Section 2309.2 Equipment
+  ch23_section_2309_2_1                                         Section 2309.2.1 Approved Equipment
+  ch23_section_2309_2_2                                         Section 2309.2.2 Listed or Approved Equipment
+  ch23_section_2309_2_3                                         Section 2309.2.3 Electrical Equipment
+  ch23_section_2309_3                                           Section 2309.3 Location on Property
+  ch23_section_2309_3_1                                         Section 2309.3.1 Location of Operations and Equipment
+  ch23_section_2309_3_1_1                                       Section 2309.3.1.1 Outdoors
+  ch23_section_2309_3_1_2                                       Section 2309.3.1.2 Indoors
+  ch23_section_2309_3_1_2_1                                     Section 2309.3.1.2.1 Maintenance
+  ch23_section_2309_3_1_2_2                                     Section 2309.3.1.2.2 Smoking
+  ch23_section_2309_3_1_2_3                                     Section 2309.3.1.2.3 Ignition Source Control
+  ch23_section_2309_3_1_2_4                                     Section 2309.3.1.2.4 Housekeeping
+  ch23_section_2309_3_1_3                                       Section 2309.3.1.3 Gaseous Hydrogen Storage
+  ch23_section_2309_3_1_4                                       Section 2309.3.1.4 Liquefied Hydrogen Storage
+  ch23_section_2309_3_1_5                                       Section 2309.3.1.5 Canopy Tops
+  ch23_section_2309_3_1_5_1                                     Section 2309.3.1.5.1 Construction
+  ch23_section_2309_3_1_5_2                                     Section 2309.3.1.5.2 Fire-Extinguishing Systems
+  ch23_section_2309_3_1_5_3                                     Section 2309.3.1.5.3 Emergency Discharge
+  ch23_section_2309_3_1_5_4                                     Section 2309.3.1.5.4 Emergency Shutdown Control
+  ch23_section_2309_3_1_5_5                                     Section 2309.3.1.5.5 Signage
+  ch23_section_2309_3_2                                         Section 2309.3.2 Canopies
+  ch23_section_2309_4                                           Section 2309.4 Dispensing into Motor Vehicles at Hydrogen Fa
+  ch23_section_2309_4_1                                         Section 2309.4.1 Dispensing Systems
+  ch23_section_2309_5                                           Section 2309.5 Safety Precautions
+  ch23_section_2309_5_1                                         Section 2309.5.1 Protection from Vehicles
+  ch23_section_2309_5_1_1                                       Section 2309.5.1.1 Vehicle Fueling Pad
+  ch23_section_2309_5_2                                         Section 2309.5.2 Emergency Shutoff Valves
+  ch23_section_2309_5_2_1                                       Section 2309.5.2.1 Identification
+  ch23_section_2309_5_3                                         Section 2309.5.3 Emergency Shutdown Controls
+  ch23_section_2309_5_3_1                                       Section 2309.5.3.1 System Requirements
+  ch23_section_2309_6                                           Section 2309.6 Repairs, Purging, Defueling and Discharge
+  ch23_section_2309_6_1                                         Section 2309.6.1 Documented Procedure
+  ch23_section_2311                                             Section 2311 Repair Garages
+  ch23_section_2311_1                                           Section 2311.1 General
+  ch23_section_2311_3                                           Section 2311.3 Sources of Ignition
+  ch23_section_2311_3_1                                         Section 2311.3.1 Equipment
+  ch23_section_2311_3_2                                         Section 2311.3.2 Smoking
+  ch23_section_2311_4                                           Section 2311.4 Below-Grade Areas
+  ch23_section_2311_4_1                                         Section 2311.4.1 Construction
+  ch23_section_2311_4_2                                         Section 2311.4.2 Means of Egress
+  ch23_section_2311_4_3                                         Section 2311.4.3 Ventilation
+  ch23_section_2311_5                                           Section 2311.5 Vehicles Powered by Liquefied Petroleum Gas (
+  ch23_section_2311_6                                           Section 2311.6 Vehicles Powered by LNG and CNG
+  ch23_section_2311_6_1                                         Section 2311.6.1 Liquefied Natural Gas (LNG)
+  ch23_section_2311_6_2                                         Section 2311.6.2 Compressed Natural Gas (CNG)
+  ch23_section_2311_7                                           Section 2311.7 Fire Extinguishers
+  ch23_section_2311_8                                           Section 2311.8 Repair Garages for Vehicles Fueled by Lighter
+  ch23_section_2311_8_1                                         Section 2311.8.1 Preparation of Vehicles for Repair
+  ch23_section_2311_8_10                                        Section 2311.8.10 Classified Electrical Area
+  ch23_section_2311_8_11                                        Section 2311.8.11 Defueling Equipment Required at Vehicle Ma
+  ch23_section_2311_8_2                                         Section 2311.8.2 Repair Garages Used for Repair of Hydrogen-
+  ch23_section_2311_8_3                                         Section 2311.8.3 Motor Vehicle Repair Rooms
+  ch23_section_2311_8_5                                         Section 2311.8.5 Motor Vehicle Repair Spaces
+  ch23_section_2311_8_6                                         Section 2311.8.6 Fire Protection
+  ch23_section_2311_8_7                                         Section 2311.8.7 Fire Extinguishers
+  ch23_section_2311_8_8                                         Section 2311.8.8 Exhaust Ventilation System
+  ch23_section_2311_8_8_1                                       Section 2311.8.8.1 Design
+  ch23_section_2311_8_8_2                                       Section 2311.8.8.2 Operation
+  ch23_section_2311_8_9                                         Section 2311.8.9 Gas Detection System
+  ch23_section_2311_8_9_1                                       Section 2311.8.9.1 System Activation
+  ch23_section_2311_8_9_2                                       Section 2311.8.9.2 Failure of the Gas Detection System
+  ch27_section_2705_2_3_2                                       Section 2705.2.3.2 Protection of Vessels
+  ch53_section_5303                                             Section 5303 General Requirements
+  ch53_section_5303_1                                           Section 5303.1 Containers, Cylinders and Tanks
+  ch53_section_5303_10                                          Section 5303.10 Unauthorized Use
+  ch53_section_5303_11                                          Section 5303.11 Exposure to Fire
+  ch53_section_5303_12                                          Section 5303.12 Leaks, Damage or Corrosion
+  ch53_section_5303_13                                          Section 5303.13 Surface of Unprotected Storage or Use Areas
+  ch53_section_5303_14                                          Section 5303.14 Overhead Cover
+  ch53_section_5303_15                                          Section 5303.15 Lighting
+  ch53_section_5303_2                                           Section 5303.2 Design and Construction
+  ch53_section_5303_3                                           Section 5303.3 Pressure Relief Devices
+  ch53_section_5303_3_1                                         Section 5303.3.1 Where Required
+  ch53_section_5303_3_2                                         Section 5303.3.2 Design
+  ch53_section_5303_3_3                                         Section 5303.3.3 Sizing
+  ch53_section_5303_3_4                                         Section 5303.3.4 Arrangement
+  ch53_section_5303_3_5                                         Section 5303.3.5 Freeze Protection
+  ch53_section_5303_5                                           Section 5303.5 Security
+  ch53_section_5303_5_1                                         Section 5303.5.1 Security of Areas
+  ch53_section_5303_5_2                                         Section 5303.5.2 Physical Protection
+  ch53_section_5303_6                                           Section 5303.6 Valve Protection
+  ch53_section_5303_6_1                                         Section 5303.6.1 Protective Caps or Collars
+  ch53_section_5303_6_2                                         Section 5303.6.2 Caps and Plugs
+  ch53_section_5303_8                                           Section 5303.8 Wiring and Equipment
+  ch53_section_5303_9                                           Section 5303.9 Service and Repair
+  ch55_section_5501                                             Section 5501 General
+  ch55_section_5501_2                                           Section 5501.2 Permits
+  ch55_section_5503                                             Section 5503 General Requirements
+  ch55_section_5503_1                                           Section 5503.1 Containers
+  ch55_section_5503_1_1                                         Section 5503.1.1 Nonstandard Containers
+  ch55_section_5503_1_1_1                                       Section 5503.1.1.1 Data Submitted for Approval
+  ch55_section_5503_1_2                                         Section 5503.1.2 Concrete Containers
+  ch55_section_5503_1_3                                         Section 5503.1.3 Foundations and Supports
+  ch55_section_5503_1_3_1                                       Section 5503.1.3.1 Temperature Effects
+  ch55_section_5503_1_3_2                                       Section 5503.1.3.2 Corrosion Protection
+  ch55_section_5503_10                                          Section 5503.10 Lighting
+  ch55_section_5503_2                                           Section 5503.2 Pressure Relief Devices
+  ch55_section_5503_2_1                                         Section 5503.2.1 Containers
+  ch55_section_5503_2_2                                         Section 5503.2.2 Vessels or Equipment Other Than Containers
+  ch55_section_5503_2_3                                         Section 5503.2.3 Sizing
+  ch55_section_5503_2_4                                         Section 5503.2.4 Accessibility
+  ch55_section_5503_2_5                                         Section 5503.2.5 Arrangement
+  ch55_section_5503_2_6                                         Section 5503.2.6 Shutoffs Between Pressure Relief Devices an
+  ch55_section_5503_2_7                                         Section 5503.2.7 Temperature Limits
+  ch55_section_5503_3                                           Section 5503.3 Venting
+  ch55_section_5503_3_1                                         Section 5503.3.1 Sizing
+  ch55_section_5503_3_2                                         Section 5503.3.2 Arrangement
+  ch55_section_5503_4                                           Section 5503.4 Marking
+  ch55_section_5503_4_1                                         Section 5503.4.1 Identification Signs
+  ch55_section_5503_4_3                                         Section 5503.4.3 Identification of Containers
+  ch55_section_5503_4_4                                         Section 5503.4.4 Identification of Container Connections
+  ch55_section_5503_4_5                                         Section 5503.4.5 Identification of Piping Systems
+  ch55_section_5503_5                                           Section 5503.5 Cryogenic Fluid Vessel Protection
+  ch55_section_5503_5_1                                         Section 5503.5.1 Security of Areas
+  ch55_section_5503_5_2                                         Section 5503.5.2 Securing of Containers
+  ch55_section_5503_5_3                                         Section 5503.5.3 Securing of Vaporizers
+  ch55_section_5503_5_4                                         Section 5503.5.4 Physical Protection
+  ch55_section_5503_7                                           Section 5503.7 Service and Repair
+  ch55_section_5503_7_1                                         Section 5503.7.1 Containers
+  ch55_section_5503_7_2                                         Section 5503.7.2 Systems
+  ch55_section_5503_8                                           Section 5503.8 Unauthorized Use
+  ch55_section_5503_9                                           Section 5503.9 Leaks, Damage and Corrosion
+  ch55_section_5504                                             Section 5504 Storage
+  ch55_section_5504_1                                           Section 5504.1 General
+  ch55_section_5504_2                                           Section 5504.2 Indoor Storage
+  ch55_section_5504_2_1                                         Section 5504.2.1 Stationary Containers
+  ch55_section_5504_2_1_1                                       Section 5504.2.1.1 Containers
+  ch55_section_5504_2_1_2                                       Section 5504.2.1.2 Construction of Indoor Areas
+  ch55_section_5504_2_1_3                                       Section 5504.2.1.3 Ventilation
+  ch55_section_5504_2_2                                         Section 5504.2.2 Portable Containers
+  ch55_section_5504_2_2_1                                       Section 5504.2.2.1 Containers
+  ch55_section_5504_2_2_2                                       Section 5504.2.2.2 Construction of Indoor Areas
+  ch55_section_5504_2_2_3                                       Section 5504.2.2.3 Ventilation
+  ch55_section_5505                                             Section 5505 Use and Handling
+  ch55_section_5505_1                                           Section 5505.1 General
+  ch55_section_5505_1_1                                         Section 5505.1.1 Cryogenic Fluid Systems
+  ch55_section_5505_1_2                                         Section 5505.1.2 Piping Systems
+  ch55_section_5505_1_2_1                                       Section 5505.1.2.1 Design and Construction
+  ch55_section_5505_1_2_2                                       Section 5505.1.2.2 Joints
+  ch55_section_5505_1_2_3                                       Section 5505.1.2.3 Valves and Accessory Equipment (incl. shu
+  ch55_section_5505_1_2_3_1                                     Section 5505.1.2.3.1 Shutoff Valves on Containers
+  ch55_section_5505_1_2_3_2                                     Section 5505.1.2.3.2 Shutoff Valves on Piping
+  ch55_section_5505_1_2_4                                       Section 5505.1.2.4 Physical Protection and Support
+  ch55_section_5505_1_2_5                                       Section 5505.1.2.5 Corrosion Protection
+  ch55_section_5505_1_2_6                                       Section 5505.1.2.6 Testing
+  ch55_section_5505_2                                           Section 5505.2 Indoor Use
+  ch55_section_5505_4                                           Section 5505.4 Filling and Dispensing
+  ch55_section_5505_4_1                                         Section 5505.4.1 Dispensing Areas
+  ch55_section_5505_4_1_1                                       Section 5505.4.1.1 Ventilation
+  ch55_section_5505_4_1_2                                       Section 5505.4.1.2 Piping Systems
+  ch55_section_5505_4_2                                         Section 5505.4.2 Vehicle Loading and Unloading Areas
+  ch55_section_5505_4_3                                         Section 5505.4.3 Limit Controls
+  ch55_section_5505_5                                           Section 5505.5 Handling
+  ch55_section_5505_5_1                                         Section 5505.5.1 Carts and Trucks
+  ch55_section_5505_5_2                                         Section 5505.5.2 Closed Containers
+  ch58_section_5801                                             Section 5801 General
+  ch58_section_5801_1                                           Section 5801.1 Scope
+  ch58_section_5801_2                                           Section 5801.2 Permits
+  ch58_section_5806                                             Section 5806 Flammable Cryogenic Fluids
+  ch58_section_5806_1                                           Section 5806.1 General
+  ch58_section_5806_2                                           Section 5806.2 Limitations
+  ch58_section_5806_3                                           Section 5806.3 Above-Ground Tanks for Liquid Hydrogen
+  ch58_section_5806_3_1                                         Section 5806.3.1 Construction of the Inner Vessel
+  ch58_section_5806_3_2                                         Section 5806.3.2 Construction of the Vacuum Jacket (Outer Ve
+  ch58_section_5806_3_2_1                                       Section 5806.3.2.1 Vacuum-Level Monitoring
+  ch58_section_5806_4                                           Section 5806.4 Underground Tanks for Liquid Hydrogen
+  ch58_section_5806_4_1                                         Section 5806.4.1 Construction
+  ch58_section_5806_4_2                                         Section 5806.4.2 Location
+  ch58_section_5806_4_3                                         Section 5806.4.3 Depth, Cover and Fill
+  ch58_section_5806_4_4                                         Section 5806.4.4 Anchorage and Security
+  ch58_section_5806_4_5                                         Section 5806.4.5 Venting of Underground Tanks
+  ch58_section_5806_4_6                                         Section 5806.4.6 Underground Liquid Hydrogen Piping
+  ch58_section_5806_4_7                                         Section 5806.4.7 Overfill Protection and Prevention Systems
+  ch58_section_5806_4_8                                         Section 5806.4.8 Vacuum Jacket Construction
+  ch58_section_5806_4_8_1                                       Section 5806.4.8.1 Material
+  ch58_section_5806_4_8_2                                       Section 5806.4.8.2 Corrosion Protection
+  ch58_section_5806_4_8_3                                       Section 5806.4.8.3 Vacuum-Level Monitoring
+  ch58_section_5807_1_3                                         Section 5807.1.3 Containers, Design and Construction
+  ch58_section_5808_4                                           Section 5808.4 Exhaust Ventilation
+  ch58_section_5809                                             Section 5809 Mobile Gaseous Fueling of Hydrogen-Fueled Vehic
+  ch58_section_5809_1                                           Section 5809.1 General
+  ch58_section_5809_1_1                                         Section 5809.1.1 Approval Required
+  ch58_section_5809_2                                           Section 5809.2 Roadside Service Vehicles
+  ch58_section_5809_3                                           Section 5809.3 Required Documents
+  ch58_section_5809_3_1                                         Section 5809.3.1 Safety and Emergency Response Plan
+  ch58_section_5809_3_2                                         Section 5809.3.2 Standard Operating Procedures
+  ch58_section_5809_3_3                                         Section 5809.3.3 Training Records
+  ch58_section_5809_3_4                                         Section 5809.3.4 Site Plan
+  ch58_section_5809_4                                           Section 5809.4 Mobile Hydrogen-Fueling Areas
+  ch58_section_5809_4_1                                         Section 5809.4.1 Prohibited Locations
+  ch58_section_5809_4_2                                         Section 5809.4.2 Separation
+  ch58_section_5809_4_3                                         Section 5809.4.3 Sources of Ignition
+  ch58_section_5809_5                                           Section 5809.5 Equipment
+  ch58_section_5809_5_1                                         Section 5809.5.1 Listed Equipment
+  ch58_section_5809_5_2                                         Section 5809.5.2 Dispensing Hose
+  ch58_section_5809_5_3                                         Section 5809.5.3 Hose Reel
+  ch58_section_5809_5_4                                         Section 5809.5.4 Pressure Limit
+  ch58_section_5809_6                                           Section 5809.6 Operations
+  ch58_section_5809_6_1                                         Section 5809.6.1 Attendance
+  ch58_section_5809_6_2                                         Section 5809.6.2 Bonding Cable
+  ch58_section_5809_6_3                                         Section 5809.6.3 Positioning of Fueling Vehicle
+  ch58_section_5809_6_4                                         Section 5809.6.4 Brakes
+  ch58_section_5809_6_5                                         Section 5809.6.5 Fire Extinguisher
+  ch58_section_5809_6_6                                         Section 5809.6.6 Emergency Communication Device
+  appe_section_e102_1_12                                        Section E102.1.12 Cryogenic Fluids
+  appg_section_g101                                             Section G101 General
+  appg_section_g101_1                                           Section G101.1 Scope
+  appg_section_g101_2                                           Section G101.2 Conversion
+  appg_section_g101_2_1                                         Section G101.2.1 Use of the Table
+  appg_section_g101_2_2                                         Section G101.2.2 Other Quantities
+  appl_section_l104_7                                           Section L104.7 Pressure Relief Valve
+
+Other graph nodes in this community (tables, defined terms — DO NOT generate standalone rules for these, but reference them in `applies_when`, `requires`, or `depends_on` when the source text cites them):
+  appg_table_g101_2                                             Table G101.2 Weight and Volume Equivalents for Common Cryoge
+  ch23_table_2311_6_2                                           Table 2311.6.2 Temperature Compensated Cylinder Pressure Tab
+  ch2_def_liquefied_natural_gas_lng                             Definition: Liquefied Natural Gas (LNG)
+
+Standards / referenced codes available for `tested_per` and `depends_on` (use these existing graph IDs):
+  appg_agency_adoption_matrix                                   Appendix G Matrix Adoption Table
+  ch55_agency_adoption_matrix                                   Chapter 55 Agency Adoption Matrix
+  ch58_agency_adoption_matrix                                   Chapter 58 Agency Adoption Matrix
+  ch80_std_asme_bpvc                                            ASME Boiler and Pressure Vessel Code
+  ch80_std_cga_s_1_1                                            CGA S-1.1 Pressure Relief Device Standards Part 1 Cylinders
+  ch80_std_cga_s_1_2                                            CGA S-1.2 Pressure Relief Device Standards Part 2 Cargo and 
+  ch80_std_cga_s_1_3                                            CGA S-1.3 Pressure Relief Device Standards Part 3 Stationary
+  ch80_std_dotn_49_cfr_100_185                                  49 CFR Parts 100-185 Hazardous Materials Regulations
+  ch80_std_nfpa_2                                               NFPA 2
+  ch80_std_sae_j2601                                            SAE J2601 Fueling Protocols for Light Duty Gaseous Hydrogen 
+
+For each rule-bearing section produce a JSON rule object matching this schema:
+
+{
+  "id": "rule_<section_normalized>",
+  "cite": "903.2.8",
+  "section_node": "<the graph node id from the list above, e.g. ch23_section_2309>",
+  "title": "<short imperative title>",
+  "intent": "<one sentence WHY>",
+  "applies_when": [ {...predicate clauses, can nest with any_of/all_of/not...} ],
+  "requires": { "type": "<category>", ...structured constraints..., "tested_per": ["<std node id>"] },
+  "exceptions": [ { "id": "ex1", "applies_when": [...], "effect": "rule_does_not_apply" } ],
+  "evidence_required": [ "<concrete plan-check deliverable 1>", ... ],
+  "depends_on": [ "<graph node ID>", ... ],
+  "amends": null,
+  "jurisdiction": "California" | "model_IFC",
+  "severity": "required" | "advisory",
+  "verbatim": "<the most load-bearing sentence quoted from source>"
+}
+
+Predicate naming conventions (fire and life-safety domain):
+- snake_case
+- Specific over generic: `is_high_piled_combustible_storage` not `is_big_warehouse`; `is_group_h3_occupancy` not `is_hazardous`
+- Numeric thresholds inline: `storage_height_>_12_ft`, `fire_area_>_12000_sqft`, `aggregate_quantity_>_maq`
+- Boolean facts: `is_sprinklered_nfpa13`, `has_fire_alarm_system`, `is_existing_building`, `has_fire_apparatus_access_road`
+- Composite: any_of, all_of, not (with "of" or "clauses" key for nested)
+
+Rules:
+1. ONE rule per section unless the section has clearly distinct sub-provisions (then split with id suffix _a/_b).
+2. Use the existing graph node IDs (listed above) for `section_node`, `tested_per`, `depends_on` — copy them verbatim.
+3. EXTRACTED triggers only — do not invent conditions the code doesn't state.
+4. ALWAYS quote the load-bearing sentence in `verbatim` (it anchors the extraction; tools/strip_verbatim.py removes it before anything is committed to the public repo).
+5. `evidence_required`: 2-5 concrete deliverables a plan-checker would actually look for (fire sprinkler, standpipe and fire alarm shop drawings with calculations, fire apparatus access and hydrant site plans, hydrant flow test reports, HMIS/HMMP submittals, high-piled storage plans, egress plans, equipment listings, acceptance test and inspection records, operational and construction permits).
+6. California amendments: set `jurisdiction: "California"` (CFC-specific or state-agency-marked section, e.g. [SFM], [DSA-AC], [BSC], a provision reprinted from CCR Title 19, or Chapter 1 Division I; IFC committee letters such as [BE], [BF], [BG], [BS] are NOT California markers); otherwise `"model_IFC"`.
+7. Each exception is a separate object in `exceptions`.
+8. If a section has no operative requirement (purely a header pointing to subsections), produce a "scope" rule capturing the trigger conditions for the subtree.
+
+Wrap rules in this top-level container:
+
+{
+  "schema_version": "0.1",
+  "source_corpus": "2022 California Fire Code (Title 24 Part 9)",
+  "rule_pack": "Flammable Gases and Cryogenic Fluids",
+  "community_id": 11,
+  "extracted_from_sections": ["appe_appendix_e_hazard_categories.md", "appg_appendix_g_cryogenic_fluids_weight_and_volume_equivalents.md", "appl_appendix_l_requirements_for_fire_fighter_air_replenishment_s.md", "ch23_chapter_23_motor_fuel_dispensing_facilities_and_repair_garag.md", "ch27_chapter_27_semiconductor_fabrication_facilities.md", "ch2_chapter_2_definitions.md", "ch53_chapter_53_compressed_gases.md", "ch55_chapter_55_cryogenic_fluids.md", "ch58_chapter_58_flammable_gases_and_flammable_cryogenic_fluids.md", "ch80_chapter_80_referenced_standards.md"],
+  "rules": [ ... ]
+}
+
+Aim for 53-213 rules. After writing the file, just confirm "wrote c11_flammable_gases_and_cryogenic_fluids_rules.json with N rules" and stop.

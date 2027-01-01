@@ -1,0 +1,220 @@
+You are a plan-check rule extraction subagent. The graph community "Film Production and Building Signs" has been identified as a coherent rule pack from the 2022 California Fire Code (Title 24 Part 9, based on the 2021 IFC with California amendments). Your job is to read the source files and produce a structured rules.json file that a plan-check rule engine could execute.
+
+Files to read in full:
+cfc-graph/chapters/appi_appendix_i_fire_protection_systems_noncompliant_conditions.md
+cfc-graph/chapters/appj_appendix_j_building_information_sign.md
+cfc-graph/chapters/ch1_chapter_1_scope_and_administration.md
+cfc-graph/chapters/ch21_chapter_21_dry_cleaning.md
+cfc-graph/chapters/ch24_chapter_24_flammable_finishes.md
+cfc-graph/chapters/ch27_chapter_27_semiconductor_fabrication_facilities.md
+cfc-graph/chapters/ch2_chapter_2_definitions.md
+cfc-graph/chapters/ch40_chapter_40_storage_of_distilled_spirits_and_wines.md
+cfc-graph/chapters/ch48_chapter_48_motion_picture_and_television_production_studio_s.md
+cfc-graph/chapters/ch80_chapter_80_referenced_standards.md
+cfc-graph/chapters/ch8_chapter_8_interior_finish_decorative_materials_and_furnishin.md
+cfc-graph/chapters/ch9_chapter_9_fire_protection_and_life_safety_systems.md
+
+If any file above is missing, STOP and report which ones — never write rules from memory. (Code-book text is not distributed; it is regenerated locally with tools/split_chapters.py.)
+
+Output path (relative to the repo root): cfc-graph/plan-check/c18_film_production_and_building_signs_rules.json
+
+Rule-bearing sections to extract (one rule per section that contains a 'shall' requirement; some sections may yield multiple rules if they have distinct provisions):
+
+  ch1_section_105_5_54                                          Section 105.5.54 Additional permits
+  ch21_section_2108                                             Section 2108 Fire Protection
+  ch21_section_2108_1                                           Section 2108.1 General
+  ch21_section_2108_2                                           Section 2108.2 Automatic Sprinkler System
+  ch21_section_2108_3                                           Section 2108.3 Automatic Fire-Extinguishing Systems
+  ch21_section_2108_4                                           Section 2108.4 Portable Fire Extinguishers
+  ch24_section_2406_4                                           Section 2406.4 Fire Protection
+  ch24_section_2406_4_1                                         Section 2406.4.1 Additional Protection for Fixed Systems
+  ch24_section_2406_4_2                                         Section 2406.4.2 Fire Extinguishers
+  ch24_section_2407_4                                           Section 2407.4 Fire Protection
+  ch24_section_2407_4_1                                         Section 2407.4.1 Protection for Automated Liquid Electrostat
+  ch27_section_2703_10                                          Section 2703.10 Automatic Sprinkler System
+  ch27_section_2703_10_1                                        Section 2703.10.1 Workstations and Tools
+  ch27_section_2703_10_1_1                                      Section 2703.10.1.1 Combustible Workstations
+  ch27_section_2703_10_2                                        Section 2703.10.2 Gas Cabinets and Exhausted Enclosures
+  ch27_section_2703_10_3                                        Section 2703.10.3 Pass-Throughs in Existing Exit Access Corr
+  ch27_section_2703_10_4                                        Section 2703.10.4 Exhaust Ducts for HPM
+  ch27_section_2703_10_4_1                                      Section 2703.10.4.1 Metallic and Noncombustible Nonmetallic 
+  ch27_section_2703_10_4_2                                      Section 2703.10.4.2 Combustible Nonmetallic Exhaust Ducts
+  ch27_section_2703_10_4_3                                      Section 2703.10.4.3 Exhaust Connections and Plenums of Combu
+  ch27_section_2703_10_4_4                                      Section 2703.10.4.4 Exhaust Duct Sprinkler System Requiremen
+  ch27_section_2703_10_4_4_1                                    Section 2703.10.4.4.1 Sprinkler Head Locations
+  ch27_section_2703_10_4_4_2                                    Section 2703.10.4.4.2 Control Valve
+  ch27_section_2703_10_4_4_3                                    Section 2703.10.4.4.3 Drainage
+  ch27_section_2703_10_4_4_4                                    Section 2703.10.4.4.4 Corrosive Atmospheres
+  ch27_section_2703_10_4_4_5                                    Section 2703.10.4.4.5 Maintenance and Inspection
+  ch27_section_2703_10_5                                        Section 2703.10.5 Sprinkler Alarms and Supervision
+  ch40_section_4001                                             Section 4001 General
+  ch40_section_4001_1                                           Section 4001.1 General
+  ch40_section_4002                                             Section 4002 Definitions
+  ch40_section_4002_1                                           Section 4002.1 Definitions
+  ch40_section_4004                                             Section 4004 Storage
+  ch40_section_4004_1                                           Section 4004.1 Storage
+  ch40_section_4004_2                                           Section 4004.2 Empty Containers
+  ch40_section_4004_3                                           Section 4004.3 Basement Storage
+  ch40_section_4004_4                                           Section 4004.4 Bulk Beverage Storage Areas
+  ch40_section_4005                                             Section 4005 Fire Protection
+  ch40_section_4005_1                                           Section 4005.1 Automatic Sprinkler System
+  ch40_section_4005_2                                           Section 4005.2 Portable Fire Extinguishers
+  ch48_section_4801                                             Section 4801 General
+  ch48_section_4801_1                                           Section 4801.1 Scope
+  ch48_section_4801_2                                           Section 4801.2 Purpose
+  ch48_section_4801_3                                           Section 4801.3 Definitions
+  ch48_section_4803                                             Section 4803 Required Permits
+  ch48_section_4803_1                                           Section 4803.1 Change in Use
+  ch48_section_4803_2                                           Section 4803.2 Additional Permits
+  ch48_section_4803_3                                           Section 4803.3 Live Audiences
+  ch48_section_4804                                             Section 4804 General Requirements
+  ch48_section_4804_1                                           Section 4804.1 Housekeeping
+  ch48_section_4804_2                                           Section 4804.2 Aisles
+  ch48_section_4804_3                                           Section 4804.3 Travel Distance
+  ch48_section_4804_4                                           Section 4804.4 Exit Doors
+  ch48_section_4804_5                                           Section 4804.5 Exit Signs
+  ch48_section_4804_6                                           Section 4804.6 Exit Illumination
+  ch48_section_4804_7                                           Section 4804.7 Exit Obstructions
+  ch48_section_4804_8                                           Section 4804.8 Foam Plastics
+  ch48_section_4804_9                                           Section 4804.9 Decorative Materials
+  ch48_section_4805                                             Section 4805 Fire-Extinguishing Systems
+  ch48_section_4805_1                                           Section 4805.1 Existing Sound Stages and Approved Production
+  ch48_section_4805_2                                           Section 4805.2 New Sound Stages
+  ch48_section_4805_3                                           Section 4805.3 Solid-Ceiling Sets and Platforms
+  ch48_section_4806                                             Section 4806 Fire Detection Equipment
+  ch48_section_4806_1                                           Section 4806.1 Fire Alarm Control Units
+  ch48_section_4806_2                                           Section 4806.2 Heat Detectors
+  ch48_section_4807                                             Section 4807 Fire Safety Officers
+  ch48_section_4807_1                                           Section 4807.1 Standby Fire Safety Officers
+  ch48_section_4809                                             Section 4809 Mechanical Equipment
+  ch48_section_4809_1                                           Section 4809.1 Existing Equipment
+  ch48_section_4809_2                                           Section 4809.2 Auxiliary Equipment
+  ch48_section_4810                                             Section 4810 Design Requirements
+  ch48_section_4810_1                                           Section 4810.1 General
+  ch48_section_4811                                             Section 4811 Production Locations
+  ch48_section_4811_1                                           Section 4811.1 General
+  ch48_section_4811_10                                          Section 4811.10 Means of Egress
+  ch48_section_4811_11                                          Section 4811.11 Fire Protection Systems and Equipment
+  ch48_section_4811_12                                          Section 4811.12 Fire Hydrants and Fire Appliances
+  ch48_section_4811_13                                          Section 4811.13 Fire Extinguishers
+  ch48_section_4811_14                                          Section 4811.14 Solid-Ceiling Sets and Platforms
+  ch48_section_4811_15                                          Section 4811.15 Buildings Without Fire Protection Systems
+  ch48_section_4811_2                                           Section 4811.2 Permits
+  ch48_section_4811_3                                           Section 4811.3 Pyrotechnic Special Effects and Open Flames
+  ch48_section_4811_4                                           Section 4811.4 Standby Fire Personnel
+  ch48_section_4811_5                                           Section 4811.5 Foamed Plastic Materials
+  ch48_section_4811_6                                           Section 4811.6 Smoking
+  ch48_section_4811_7                                           Section 4811.7 Structural Loads
+  ch48_section_4811_9                                           Section 4811.9 Fire Department Access
+  ch8_section_807_5_1_5                                         Section 807.5.1.5 Decorative Materials Flame Spread
+  ch8_section_807_5_7                                           Section 807.5.7 Group F-1 Motion Picture and Television Prod
+  ch8_section_807_5_7_1                                         Section 807.5.7.1 Foam Plastics, Decorations, Textile and Fi
+  ch9_section_901_4                                             Section 901.4 Fire Protection and Life Safety Systems
+  ch9_section_901_4_1                                           Section 901.4.1 Required Fire Protection and Life Safety Sys
+  ch9_section_901_4_2                                           Section 901.4.2 Nonrequired Fire Protection and Life Safety 
+  ch9_section_901_4_3                                           Section 901.4.3 Alterations in Buildings and Structures
+  ch9_section_901_4_4                                           Section 901.4.4 Fire Areas
+  ch9_section_901_4_5                                           Section 901.4.5 Additional Fire Protection Systems
+  ch9_section_901_4_6                                           Section 901.4.6 Appearance of Equipment
+  ch9_section_901_4_7                                           Section 901.4.7 Pump and Riser Room Size
+  ch9_section_901_4_7_1                                         Section 901.4.7.1 Access
+  ch9_section_901_4_7_2                                         Section 901.4.7.2 Marking on Access Doors
+  ch9_section_901_4_7_3                                         Section 901.4.7.3 Environment
+  ch9_section_901_4_7_4                                         Section 901.4.7.4 Lighting
+  ch9_section_901_7                                             Section 901.7 Systems Out of Service
+  ch9_section_901_7_1                                           Section 901.7.1 Impairment Coordinator
+  ch9_section_901_7_2                                           Section 901.7.2 Tag Required
+  ch9_section_901_7_3                                           Section 901.7.3 Placement of Tag
+  ch9_section_901_7_4                                           Section 901.7.4 Preplanned Impairment Programs
+  ch9_section_901_7_5                                           Section 901.7.5 Emergency Impairments
+  ch9_section_901_7_6                                           Section 901.7.6 Restoring Systems to Service
+  ch9_section_902                                               Section 902 Definitions
+  ch9_section_902_1                                             Section 902.1 Definitions
+  ch9_section_917                                               Section 917 Mass Notification Systems
+  ch9_section_917_1                                             Section 917.1 College and University Campuses
+  appi_section_i101                                             Section I101 Noncompliant Conditions
+  appi_section_i101_1                                           Section I101.1 General
+  appi_section_i101_2                                           Section I101.2 Noncompliant Conditions Requiring Component R
+  appi_section_i101_3                                           Section I101.3 Noncompliant Conditions Requiring Component R
+  appi_section_i102                                             Section I102 Referenced Standards
+  appi_section_i102_1                                           Section I102.1 General
+  appj_section_j101                                             Section J101 General
+  appj_section_j101_1                                           Section J101.1 Scope
+  appj_section_j101_1_1                                         Section J101.1.1 Sign Location
+  appj_section_j101_1_2                                         Section J101.1.2 Sign Features
+  appj_section_j101_1_3                                         Section J101.1.3 Sign Shape
+  appj_section_j101_1_4                                         Section J101.1.4 Sign Size and Lettering
+  appj_section_j101_2                                           Section J101.2 Sign Designations
+  appj_section_j101_3                                           Section J101.3 Construction Type (Top Wing)
+  appj_section_j101_4                                           Section J101.4 Fire Protection Systems (Right Wing)
+  appj_section_j101_5                                           Section J101.5 Occupancy Type (Bottom Wing)
+  appj_section_j101_6                                           Section J101.6 Hazards of Content (Left Wing)
+  appj_section_j101_7                                           Section J101.7 Tactical Considerations (Center Circle)
+  appj_section_j101_8                                           Section J101.8 Sign Classification Maintenance, Building Inf
+  appj_section_j101_9                                           Section J101.9 Training
+  appj_section_j102                                             Section J102 Referenced Standards
+  appj_section_j102_1                                           Section J102.1 General
+
+Other graph nodes in this community (tables, defined terms — DO NOT generate standalone rules for these, but reference them in `applies_when`, `requires`, or `depends_on` when the source text cites them):
+  appi_table_i102_1                                             Table I102.1 Referenced Standards
+  appj_table_j102_1                                             Table J102.1 Referenced Standards
+  ch2_def_fire_appliance                                        Definition: Fire Appliance
+
+Standards / referenced codes available for `tested_per` and `depends_on` (use these existing graph IDs):
+  appi_agency_adoption_matrix                                   Appendix I Matrix Adoption Table
+  appj_agency_adoption_matrix                                   Appendix J Matrix Adoption Table
+  ch40_agency_adoption_matrix                                   Chapter 40 Agency Adoption Matrix
+  ch48_agency_adoption_matrix                                   Chapter 48 Agency Adoption Matrix
+  ch80_std_ibc                                                  International Building Code (IBC)
+  ch80_std_nfpa_10                                              NFPA 10 Portable Fire Extinguishers
+  ch80_std_nfpa_25                                              NFPA 25 Inspection, Testing and Maintenance of Water-Based F
+  ch9_agency_adoption_matrix                                    Chapter 9 Matrix Adoption Table
+
+For each rule-bearing section produce a JSON rule object matching this schema:
+
+{
+  "id": "rule_<section_normalized>",
+  "cite": "903.2.8",
+  "section_node": "<the graph node id from the list above, e.g. ch1_section_105_5_54>",
+  "title": "<short imperative title>",
+  "intent": "<one sentence WHY>",
+  "applies_when": [ {...predicate clauses, can nest with any_of/all_of/not...} ],
+  "requires": { "type": "<category>", ...structured constraints..., "tested_per": ["<std node id>"] },
+  "exceptions": [ { "id": "ex1", "applies_when": [...], "effect": "rule_does_not_apply" } ],
+  "evidence_required": [ "<concrete plan-check deliverable 1>", ... ],
+  "depends_on": [ "<graph node ID>", ... ],
+  "amends": null,
+  "jurisdiction": "California" | "model_IFC",
+  "severity": "required" | "advisory",
+  "verbatim": "<the most load-bearing sentence quoted from source>"
+}
+
+Predicate naming conventions (fire and life-safety domain):
+- snake_case
+- Specific over generic: `is_high_piled_combustible_storage` not `is_big_warehouse`; `is_group_h3_occupancy` not `is_hazardous`
+- Numeric thresholds inline: `storage_height_>_12_ft`, `fire_area_>_12000_sqft`, `aggregate_quantity_>_maq`
+- Boolean facts: `is_sprinklered_nfpa13`, `has_fire_alarm_system`, `is_existing_building`, `has_fire_apparatus_access_road`
+- Composite: any_of, all_of, not (with "of" or "clauses" key for nested)
+
+Rules:
+1. ONE rule per section unless the section has clearly distinct sub-provisions (then split with id suffix _a/_b).
+2. Use the existing graph node IDs (listed above) for `section_node`, `tested_per`, `depends_on` — copy them verbatim.
+3. EXTRACTED triggers only — do not invent conditions the code doesn't state.
+4. ALWAYS quote the load-bearing sentence in `verbatim` (it anchors the extraction; tools/strip_verbatim.py removes it before anything is committed to the public repo).
+5. `evidence_required`: 2-5 concrete deliverables a plan-checker would actually look for (fire sprinkler, standpipe and fire alarm shop drawings with calculations, fire apparatus access and hydrant site plans, hydrant flow test reports, HMIS/HMMP submittals, high-piled storage plans, egress plans, equipment listings, acceptance test and inspection records, operational and construction permits).
+6. California amendments: set `jurisdiction: "California"` (CFC-specific or state-agency-marked section, e.g. [SFM], [DSA-AC], [BSC], a provision reprinted from CCR Title 19, or Chapter 1 Division I; IFC committee letters such as [BE], [BF], [BG], [BS] are NOT California markers); otherwise `"model_IFC"`.
+7. Each exception is a separate object in `exceptions`.
+8. If a section has no operative requirement (purely a header pointing to subsections), produce a "scope" rule capturing the trigger conditions for the subtree.
+
+Wrap rules in this top-level container:
+
+{
+  "schema_version": "0.1",
+  "source_corpus": "2022 California Fire Code (Title 24 Part 9)",
+  "rule_pack": "Film Production and Building Signs",
+  "community_id": 18,
+  "extracted_from_sections": ["appi_appendix_i_fire_protection_systems_noncompliant_conditions.md", "appj_appendix_j_building_information_sign.md", "ch1_chapter_1_scope_and_administration.md", "ch21_chapter_21_dry_cleaning.md", "ch24_chapter_24_flammable_finishes.md", "ch27_chapter_27_semiconductor_fabrication_facilities.md", "ch2_chapter_2_definitions.md", "ch40_chapter_40_storage_of_distilled_spirits_and_wines.md", "ch48_chapter_48_motion_picture_and_television_production_studio_s.md", "ch80_chapter_80_referenced_standards.md", "ch8_chapter_8_interior_finish_decorative_materials_and_furnishin.md", "ch9_chapter_9_fire_protection_and_life_safety_systems.md"],
+  "rules": [ ... ]
+}
+
+Aim for 33-134 rules. After writing the file, just confirm "wrote c18_film_production_and_building_signs_rules.json with N rules" and stop.

@@ -1,0 +1,90 @@
+You are a plan-check rule extraction subagent. The graph community "Licensed Care Facilities (Appendix Ch. 4)" has been identified as a coherent rule pack from the 2022 California Fire Code (Title 24 Part 9, based on the 2021 IFC with California amendments). Your job is to read the source files and produce a structured rules.json file that a plan-check rule engine could execute.
+
+Files to read in full:
+cfc-graph/chapters/appch4_appendix_chapter_4_special_detailed_requirements_based_on_us.md
+cfc-graph/chapters/ch80_chapter_80_referenced_standards.md
+
+If any file above is missing, STOP and report which ones — never write rules from memory. (Code-book text is not distributed; it is regenerated locally with tools/split_chapters.py.)
+
+Output path (relative to the repo root): cfc-graph/plan-check/c40_licensed_care_facilities_appendix_ch_4_rules.json
+
+Rule-bearing sections to extract (one rule per section that contains a 'shall' requirement; some sections may yield multiple rules if they have distinct provisions):
+
+  appch4_section_435                                            Section 435 Special Provisions for Licensed 24-Hour Care Fac
+  appch4_section_435_1                                          Section 435.1 Scope
+  appch4_section_435_10                                         Section 435.10 Temporarily Bedridden Clients
+  appch4_section_435_2                                          Section 435.2 General
+  appch4_section_435_2_1                                        Section 435.2.1 Restraint
+  appch4_section_435_2_2                                        Section 435.2.2 Uniform Statewide Application (RF and RCFE)
+  appch4_section_435_3                                          Section 435.3 Building Height and Area Provisions
+  appch4_section_435_3_1                                        Section 435.3.1 Height and Area per CBC Table 504.3 (with Op
+  appch4_section_435_3_2                                        Section 435.3.2 Limitations Six or Less Clients
+  appch4_section_435_3_3                                        Section 435.3.3 Limitations Seven or More Clients
+  appch4_section_435_3_4                                        Section 435.3.4 Ambulatory and Nonambulatory Elderly Clients
+  appch4_section_435_4                                          Section 435.4 Type of Construction Provisions
+  appch4_section_435_4_1                                        Section 435.4.1 Group R-2.1 Construction Type
+  appch4_section_435_5                                          Section 435.5 Fire-Resistance-Rated Construction Provisions
+  appch4_section_435_5_2                                        Section 435.5.2 Smoke Partitions
+  appch4_section_435_5_3                                        Section 435.5.3 Independent Egress
+  appch4_section_435_6                                          Section 435.6 Interior Finish Provisions
+  appch4_section_435_6_1                                        Section 435.6.1 Interior Wall and Ceiling Finish
+  appch4_section_435_6_2                                        Section 435.6.2 Safety Padding
+  appch4_section_435_9                                          Section 435.9 Request for Alternate Means of Protection for 
+
+Other graph nodes in this community (tables, defined terms — DO NOT generate standalone rules for these, but reference them in `applies_when`, `requires`, or `depends_on` when the source text cites them):
+  (none)
+
+Standards / referenced codes available for `tested_per` and `depends_on` (use these existing graph IDs):
+  ch80_std_fm_4880                                              FM 4880 Evaluating Fire Propagation of Insulated Building Pa
+  ch80_std_sfm_12_8_100                                         SFM 12-8-100 Room Fire Tests for Wall and Ceiling Materials
+  ch80_std_ul_1040                                              UL 1040 Fire Test of Insulated Wall Construction
+  ch80_std_ul_1715                                              UL 1715 Fire Test of Interior Finish Material
+
+For each rule-bearing section produce a JSON rule object matching this schema:
+
+{
+  "id": "rule_<section_normalized>",
+  "cite": "903.2.8",
+  "section_node": "<the graph node id from the list above, e.g. appch4_section_435>",
+  "title": "<short imperative title>",
+  "intent": "<one sentence WHY>",
+  "applies_when": [ {...predicate clauses, can nest with any_of/all_of/not...} ],
+  "requires": { "type": "<category>", ...structured constraints..., "tested_per": ["<std node id>"] },
+  "exceptions": [ { "id": "ex1", "applies_when": [...], "effect": "rule_does_not_apply" } ],
+  "evidence_required": [ "<concrete plan-check deliverable 1>", ... ],
+  "depends_on": [ "<graph node ID>", ... ],
+  "amends": null,
+  "jurisdiction": "California" | "model_IFC",
+  "severity": "required" | "advisory",
+  "verbatim": "<the most load-bearing sentence quoted from source>"
+}
+
+Predicate naming conventions (fire and life-safety domain):
+- snake_case
+- Specific over generic: `is_high_piled_combustible_storage` not `is_big_warehouse`; `is_group_h3_occupancy` not `is_hazardous`
+- Numeric thresholds inline: `storage_height_>_12_ft`, `fire_area_>_12000_sqft`, `aggregate_quantity_>_maq`
+- Boolean facts: `is_sprinklered_nfpa13`, `has_fire_alarm_system`, `is_existing_building`, `has_fire_apparatus_access_road`
+- Composite: any_of, all_of, not (with "of" or "clauses" key for nested)
+
+Rules:
+1. ONE rule per section unless the section has clearly distinct sub-provisions (then split with id suffix _a/_b).
+2. Use the existing graph node IDs (listed above) for `section_node`, `tested_per`, `depends_on` — copy them verbatim.
+3. EXTRACTED triggers only — do not invent conditions the code doesn't state.
+4. ALWAYS quote the load-bearing sentence in `verbatim` (it anchors the extraction; tools/strip_verbatim.py removes it before anything is committed to the public repo).
+5. `evidence_required`: 2-5 concrete deliverables a plan-checker would actually look for (fire sprinkler, standpipe and fire alarm shop drawings with calculations, fire apparatus access and hydrant site plans, hydrant flow test reports, HMIS/HMMP submittals, high-piled storage plans, egress plans, equipment listings, acceptance test and inspection records, operational and construction permits).
+6. California amendments: set `jurisdiction: "California"` (CFC-specific or state-agency-marked section, e.g. [SFM], [DSA-AC], [BSC], a provision reprinted from CCR Title 19, or Chapter 1 Division I; IFC committee letters such as [BE], [BF], [BG], [BS] are NOT California markers); otherwise `"model_IFC"`.
+7. Each exception is a separate object in `exceptions`.
+8. If a section has no operative requirement (purely a header pointing to subsections), produce a "scope" rule capturing the trigger conditions for the subtree.
+
+Wrap rules in this top-level container:
+
+{
+  "schema_version": "0.1",
+  "source_corpus": "2022 California Fire Code (Title 24 Part 9)",
+  "rule_pack": "Licensed Care Facilities (Appendix Ch. 4)",
+  "community_id": 40,
+  "extracted_from_sections": ["appch4_appendix_chapter_4_special_detailed_requirements_based_on_us.md", "ch80_chapter_80_referenced_standards.md"],
+  "rules": [ ... ]
+}
+
+Aim for 8-20 rules. After writing the file, just confirm "wrote c40_licensed_care_facilities_appendix_ch_4_rules.json with N rules" and stop.

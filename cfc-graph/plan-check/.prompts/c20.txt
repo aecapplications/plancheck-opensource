@@ -1,0 +1,220 @@
+You are a plan-check rule extraction subagent. The graph community "Tents and Portable Extinguishers" has been identified as a coherent rule pack from the 2022 California Fire Code (Title 24 Part 9, based on the 2021 IFC with California amendments). Your job is to read the source files and produce a structured rules.json file that a plan-check rule engine could execute.
+
+Files to read in full:
+cfc-graph/chapters/appn_appendix_n_indoor_trade_shows_and_exhibitions.md
+cfc-graph/chapters/ch12_chapter_12_energy_systems.md
+cfc-graph/chapters/ch20_chapter_20_aviation_facilities.md
+cfc-graph/chapters/ch2_chapter_2_definitions.md
+cfc-graph/chapters/ch30_chapter_30_industrial_ovens.md
+cfc-graph/chapters/ch31_chapter_31_tents_temporary_special_event_structures_and_othe.md
+cfc-graph/chapters/ch36_chapter_36_marinas.md
+cfc-graph/chapters/ch37_chapter_37_combustible_fibers.md
+cfc-graph/chapters/ch4_chapter_4_emergency_planning_and_preparedness.md
+cfc-graph/chapters/ch80_chapter_80_referenced_standards.md
+cfc-graph/chapters/ch9_chapter_9_fire_protection_and_life_safety_systems.md
+
+If any file above is missing, STOP and report which ones — never write rules from memory. (Code-book text is not distributed; it is regenerated locally with tools/split_chapters.py.)
+
+Output path (relative to the repo root): cfc-graph/plan-check/c20_tents_and_portable_extinguishers_rules.json
+
+Rule-bearing sections to extract (one rule per section that contains a 'shall' requirement; some sections may yield multiple rules if they have distinct provisions):
+
+  ch12_section_1204_5                                           Section 1204.5 Operating Locations
+  ch20_section_2005                                             Section 2005 Portable Fire Extinguishers
+  ch20_section_2005_1                                           Section 2005.1 General
+  ch20_section_2005_2                                           Section 2005.2 On Towing Vehicles
+  ch20_section_2005_3                                           Section 2005.3 On Welding Apparatus
+  ch20_section_2005_4                                           Section 2005.4 On Aircraft Fuel-Servicing Tank Vehicles
+  ch20_section_2005_5                                           Section 2005.5 On Hydrant Fuel-Servicing Vehicles
+  ch20_section_2005_6                                           Section 2005.6 At Fuel-Dispensing Stations
+  ch20_section_2005_7                                           Section 2005.7 Fire Extinguisher Access
+  ch20_section_2005_7_1                                         Section 2005.7.1 Cabinets
+  ch20_section_2005_8                                           Section 2005.8 Reporting Use
+  ch30_section_3006_3                                           Section 3006.3 Fire Extinguishers
+  ch31_section_3101                                             Section 3101 General
+  ch31_section_3101_1                                           Section 3101.1 Scope
+  ch31_section_3101_2                                           Section 3101.2 Alternate Means of Protection
+  ch31_section_3101_3                                           Section 3101.3 Labor Camps
+  ch31_section_3103                                             Section 3103 Temporary Tents and Membrane Structures
+  ch31_section_3103_1                                           Section 3103.1 General
+  ch31_section_3103_11                                          Section 3103.11 Seating Arrangements
+  ch31_section_3103_12                                          Section 3103.12 Means of Egress
+  ch31_section_3103_12_1                                        Section 3103.12.1 Distribution
+  ch31_section_3103_12_2                                        Section 3103.12.2 Number
+  ch31_section_3103_12_3                                        Section 3103.12.3 Exit Openings from Tents
+  ch31_section_3103_12_4                                        Section 3103.12.4 Doors
+  ch31_section_3103_12_5                                        Section 3103.12.5 Aisle
+  ch31_section_3103_12_5_1                                      Section 3103.12.5.1 Arrangement and Maintenance
+  ch31_section_3103_12_7                                        Section 3103.12.7 Means of Egress Illumination
+  ch31_section_3103_12_8                                        Section 3103.12.8 Maintenance of Means of Egress
+  ch31_section_3103_3                                           Section 3103.3 Outdoor Assembly Event
+  ch31_section_3103_3_1                                         Section 3103.3.1 Special Amusement Area
+  ch31_section_3103_4                                           Section 3103.4 Permits
+  ch31_section_3103_5                                           Section 3103.5 Use Period
+  ch31_section_3103_6                                           Section 3103.6 Construction Documents
+  ch31_section_3103_7                                           Section 3103.7 Inspections
+  ch31_section_3103_7_1                                         Section 3103.7.1 Inspection Report
+  ch31_section_3104                                             Section 3104 Temporary and Permanent Tents and Membrane Stru
+  ch31_section_3104_1                                           Section 3104.1 General
+  ch31_section_3104_2                                           Section 3104.2 Flame Propagation Performance Testing and Cer
+  ch31_section_3104_3                                           Section 3104.3 Label
+  ch31_section_3104_4                                           Section 3104.4 Affidavit
+  ch31_section_3105                                             Section 3105 Temporary Special Event Structures
+  ch31_section_3105_1                                           Section 3105.1 General
+  ch31_section_3105_2                                           Section 3105.2 Approval
+  ch31_section_3105_3                                           Section 3105.3 Permits
+  ch31_section_3105_4                                           Section 3105.4 Use Period
+  ch31_section_3105_5                                           Section 3105.5 Required Documents
+  ch31_section_3105_7                                           Section 3105.7 Means of Egress
+  ch31_section_3105_8                                           Section 3105.8 Location
+  ch31_section_3105_9                                           Section 3105.9 Portable Fire Extinguishers
+  ch31_section_3106                                             Section 3106 Outdoor Assembly Events
+  ch31_section_3106_1                                           Section 3106.1 Scope
+  ch31_section_3106_2                                           Section 3106.2 General
+  ch31_section_3106_2_1                                         Section 3106.2.1 Approval Required
+  ch31_section_3106_2_2                                         Section 3106.2.2 Permits
+  ch31_section_3106_2_3                                         Section 3106.2.3 Access
+  ch31_section_3106_2_3_1                                       Section 3106.2.3.1 Fire Service Features
+  ch31_section_3106_3                                           Section 3106.3 Occupancy and Means of Egress
+  ch31_section_3106_3_1                                         Section 3106.3.1 Occupant Load
+  ch31_section_3106_3_2                                         Section 3106.3.2 Maintenance of Emergency Egress and Escape 
+  ch31_section_3106_4                                           Section 3106.4 Public Safety for Events
+  ch31_section_3106_4_1                                         Section 3106.4.1 Public Safety Plan for Gatherings
+  ch31_section_3106_4_2                                         Section 3106.4.2 Weather Monitoring Person
+  ch31_section_3106_4_3                                         Section 3106.4.3 Crowd Managers
+  ch31_section_3106_4_4                                         Section 3106.4.4 Portable Fire Extinguishers
+  ch31_section_3106_4_6                                         Section 3106.4.6 Combustible Vegetation
+  ch31_section_3106_4_7                                         Section 3106.4.7 Combustible Refuse
+  ch31_section_3106_5                                           Section 3106.5 Cooking Appliances or Devices
+  ch31_section_3106_5_1                                         Section 3106.5.1 Separation from Tents or Structures
+  ch31_section_3106_5_2                                         Section 3106.5.2 Protection
+  ch31_section_3106_5_3                                         Section 3106.5.3 Liquefied Petroleum Gas (LP-gas)
+  ch31_section_3106_6                                           Section 3106.6 Electrical Equipment and Wiring
+  ch31_section_3106_6_1                                         Section 3106.6.1 Outdoor Use
+  ch31_section_3106_6_2                                         Section 3106.6.2 Generators
+  ch31_section_3106_6_3                                         Section 3106.6.3 Portable Fire Extinguishers
+  ch31_section_3107                                             Section 3107 Operational Requirements
+  ch31_section_3107_1                                           Section 3107.1 General
+  ch31_section_3107_10                                          Section 3107.10 Fire Protection Equipment
+  ch31_section_3107_11                                          Section 3107.11 Occupant Load Factors
+  ch31_section_3107_14                                          Section 3107.14 Flammable and Combustible Liquids
+  ch31_section_3107_14_1                                        Section 3107.14.1 Use
+  ch31_section_3107_14_2                                        Section 3107.14.2 Flammable and Combustible Liquid Storage
+  ch31_section_3107_14_3                                        Section 3107.14.3 Refueling
+  ch31_section_3107_15                                          Section 3107.15 Display of Motor Vehicles
+  ch31_section_3107_15_1                                        Section 3107.15.1 Batteries
+  ch31_section_3107_15_2                                        Section 3107.15.2 Fuel
+  ch31_section_3107_15_2_1                                      Section 3107.15.2.1 Quantity Limit
+  ch31_section_3107_15_2_2                                      Section 3107.15.2.2 Inspection
+  ch31_section_3107_15_2_3                                      Section 3107.15.2.3 Closure
+  ch31_section_3107_15_3                                        Section 3107.15.3 Location
+  ch31_section_3107_15_4                                        Section 3107.15.4 Places of Assembly
+  ch31_section_3107_15_5                                        Section 3107.15.5 Competitions and Demonstrations
+  ch31_section_3107_15_5_1                                      Section 3107.15.5.1 Fuel Storage
+  ch31_section_3107_15_5_2                                      Section 3107.15.5.2 Fueling
+  ch31_section_3107_15_5_3                                      Section 3107.15.5.3 Spills
+  ch31_section_3107_16                                          Section 3107.16 Separation of Generators
+  ch31_section_3107_17                                          Section 3107.17 Standby Personnel
+  ch31_section_3107_17_1                                        Section 3107.17.1 Duties
+  ch31_section_3107_17_2                                        Section 3107.17.2 Crowd Managers
+  ch31_section_3107_18                                          Section 3107.18 Combustible Vegetation
+  ch31_section_3107_19                                          Section 3107.19 Combustible Waste Material
+  ch31_section_3107_2                                           Section 3107.2 Combustible Materials
+  ch31_section_3107_20                                          Section 3107.20 Obstructions
+  ch31_section_3107_4                                           Section 3107.4 Open or Exposed Flame
+  ch31_section_3107_5                                           Section 3107.5 Fireworks
+  ch31_section_3107_6                                           Section 3107.6 Spot Lighting
+  ch31_section_3107_7                                           Section 3107.7 Safety Film
+  ch31_section_3107_8                                           Section 3107.8 Clearance
+  ch31_section_3107_9                                           Section 3107.9 Portable Fire Extinguishers
+  ch31_section_3108                                             Section 3108 Inflatable Amusement Devices
+  ch31_section_3108_1                                           Section 3108.1 Scope
+  ch31_section_3108_2                                           Section 3108.2 General
+  ch31_section_3108_3                                           Section 3108.3 Combustible Materials
+  ch31_section_3108_4                                           Section 3108.4 Electrical Equipment and Wiring
+  ch31_section_3108_6                                           Section 3108.6 Portable Fire Extinguishers
+  ch36_section_3604_4                                           Section 3604.4 Portable Fire Extinguishers
+  ch37_section_3703_6                                           Section 3703.6 Portable Fire Extinguishers
+  ch4_section_403_11                                            Section 403.11 Special Requirements for Public Safety
+  ch4_section_403_11_2                                          Section 403.11.2 Public Safety Plan for Gatherings
+  ch9_section_906                                               Section 906 Portable Fire Extinguishers
+  ch9_section_906_1                                             Section 906.1 Where Required
+  ch9_section_906_10                                            Section 906.10 Wheeled Units
+  ch9_section_906_4                                             Section 906.4 Cooking Equipment Fires
+  ch9_section_906_4_1                                           Section 906.4.1 Portable Fire Extinguishers for Solid Fuel C
+  ch9_section_906_4_2                                           Section 906.4.2 Class K Portable Fire Extinguishers for Deep
+  ch9_section_906_5                                             Section 906.5 Conspicuous Location
+  ch9_section_906_6                                             Section 906.6 Unobstructed and Unobscured
+  ch9_section_906_7                                             Section 906.7 Hangers and Brackets
+  ch9_section_906_8                                             Section 906.8 Cabinets
+  ch9_section_906_9                                             Section 906.9 Extinguisher Installation
+  ch9_section_906_9_1                                           Section 906.9.1 Extinguishers Weighing 40 Pounds or Less
+  ch9_section_906_9_2                                           Section 906.9.2 Extinguishers Weighing More Than 40 Pounds
+  ch9_section_906_9_3                                           Section 906.9.3 Floor Clearance
+  ch9_section_914_7_1                                           Section 914.7.1 Automatic Sprinkler System
+  appn_section_n107_3_4                                         Section N107.3.4 Gas-Powered Vehicles
+  appn_section_n107_3_4_1                                       Section N107.3.4.1 Shutoff Valves
+  appn_section_n107_3_4_2                                       Section N107.3.4.2 Battery Hot Lead
+  appn_section_n107_3_4_3                                       Section N107.3.4.3 Dual-Fuel Vehicles Equipped to Operate on
+  appn_section_n107_3_5                                         Section N107.3.5 Competitions or Demonstrations
+
+Other graph nodes in this community (tables, defined terms — DO NOT generate standalone rules for these, but reference them in `applies_when`, `requires`, or `depends_on` when the source text cites them):
+  ch31_table_3103_12_2                                          Table 3103.12.2 Minimum Number of Means of Egress and Widths
+  ch9_table_906_1                                               Table 906.1 Additional Required Portable Fire Extinguishers
+  ch2_def_temporary_special_event_structure                     Definition: Temporary Special Event Structure
+
+Standards / referenced codes available for `tested_per` and `depends_on` (use these existing graph IDs):
+  ch31_agency_adoption_matrix                                   Chapter 31 Matrix Adoption Table
+  ch80_std_ansi_e1_21                                           ANSI E1.21 Temporary Structures for Outdoor Entertainment Ev
+  ch80_std_astm_f2374                                           ASTM F2374 Inflatable Amusement Devices
+  ch80_std_cpai_84                                              CPAI-84
+  ch80_std_nfpa_701                                             NFPA 701 Fire Tests for Flame Propagation of Textiles and Fi
+
+For each rule-bearing section produce a JSON rule object matching this schema:
+
+{
+  "id": "rule_<section_normalized>",
+  "cite": "903.2.8",
+  "section_node": "<the graph node id from the list above, e.g. ch12_section_1204_5>",
+  "title": "<short imperative title>",
+  "intent": "<one sentence WHY>",
+  "applies_when": [ {...predicate clauses, can nest with any_of/all_of/not...} ],
+  "requires": { "type": "<category>", ...structured constraints..., "tested_per": ["<std node id>"] },
+  "exceptions": [ { "id": "ex1", "applies_when": [...], "effect": "rule_does_not_apply" } ],
+  "evidence_required": [ "<concrete plan-check deliverable 1>", ... ],
+  "depends_on": [ "<graph node ID>", ... ],
+  "amends": null,
+  "jurisdiction": "California" | "model_IFC",
+  "severity": "required" | "advisory",
+  "verbatim": "<the most load-bearing sentence quoted from source>"
+}
+
+Predicate naming conventions (fire and life-safety domain):
+- snake_case
+- Specific over generic: `is_high_piled_combustible_storage` not `is_big_warehouse`; `is_group_h3_occupancy` not `is_hazardous`
+- Numeric thresholds inline: `storage_height_>_12_ft`, `fire_area_>_12000_sqft`, `aggregate_quantity_>_maq`
+- Boolean facts: `is_sprinklered_nfpa13`, `has_fire_alarm_system`, `is_existing_building`, `has_fire_apparatus_access_road`
+- Composite: any_of, all_of, not (with "of" or "clauses" key for nested)
+
+Rules:
+1. ONE rule per section unless the section has clearly distinct sub-provisions (then split with id suffix _a/_b).
+2. Use the existing graph node IDs (listed above) for `section_node`, `tested_per`, `depends_on` — copy them verbatim.
+3. EXTRACTED triggers only — do not invent conditions the code doesn't state.
+4. ALWAYS quote the load-bearing sentence in `verbatim` (it anchors the extraction; tools/strip_verbatim.py removes it before anything is committed to the public repo).
+5. `evidence_required`: 2-5 concrete deliverables a plan-checker would actually look for (fire sprinkler, standpipe and fire alarm shop drawings with calculations, fire apparatus access and hydrant site plans, hydrant flow test reports, HMIS/HMMP submittals, high-piled storage plans, egress plans, equipment listings, acceptance test and inspection records, operational and construction permits).
+6. California amendments: set `jurisdiction: "California"` (CFC-specific or state-agency-marked section, e.g. [SFM], [DSA-AC], [BSC], a provision reprinted from CCR Title 19, or Chapter 1 Division I; IFC committee letters such as [BE], [BF], [BG], [BS] are NOT California markers); otherwise `"model_IFC"`.
+7. Each exception is a separate object in `exceptions`.
+8. If a section has no operative requirement (purely a header pointing to subsections), produce a "scope" rule capturing the trigger conditions for the subtree.
+
+Wrap rules in this top-level container:
+
+{
+  "schema_version": "0.1",
+  "source_corpus": "2022 California Fire Code (Title 24 Part 9)",
+  "rule_pack": "Tents and Portable Extinguishers",
+  "community_id": 20,
+  "extracted_from_sections": ["appn_appendix_n_indoor_trade_shows_and_exhibitions.md", "ch12_chapter_12_energy_systems.md", "ch20_chapter_20_aviation_facilities.md", "ch2_chapter_2_definitions.md", "ch30_chapter_30_industrial_ovens.md", "ch31_chapter_31_tents_temporary_special_event_structures_and_othe.md", "ch36_chapter_36_marinas.md", "ch37_chapter_37_combustible_fibers.md", "ch4_chapter_4_emergency_planning_and_preparedness.md", "ch80_chapter_80_referenced_standards.md", "ch9_chapter_9_fire_protection_and_life_safety_systems.md"],
+  "rules": [ ... ]
+}
+
+Aim for 34-138 rules. After writing the file, just confirm "wrote c20_tents_and_portable_extinguishers_rules.json with N rules" and stop.

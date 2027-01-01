@@ -1,0 +1,143 @@
+You are a plan-check rule extraction subagent. The graph community "Wildland-Urban Interface" has been identified as a coherent rule pack from the 2022 California Fire Code (Title 24 Part 9, based on the 2021 IFC with California amendments). Your job is to read the source files and produce a structured rules.json file that a plan-check rule engine could execute.
+
+Files to read in full:
+cfc-graph/chapters/ch10_chapter_10_means_of_egress.md
+cfc-graph/chapters/ch2_chapter_2_definitions.md
+cfc-graph/chapters/ch3_chapter_3_general_requirements.md
+cfc-graph/chapters/ch49_chapter_49_requirements_for_wildland_urban_interface_fire_ar.md
+cfc-graph/chapters/ch80_chapter_80_referenced_standards.md
+
+If any file above is missing, STOP and report which ones — never write rules from memory. (Code-book text is not distributed; it is regenerated locally with tools/split_chapters.py.)
+
+Output path (relative to the repo root): cfc-graph/plan-check/c28_wildland_urban_interface_rules.json
+
+Rule-bearing sections to extract (one rule per section that contains a 'shall' requirement; some sections may yield multiple rules if they have distinct provisions):
+
+  ch10_section_1030_1_1_1                                       Section 1030.1.1.1 Spaces Under Grandstands and Bleachers
+  ch3_section_304                                               Section 304 Combustible Waste Material
+  ch3_section_304_1                                             Section 304.1 Waste Accumulation Prohibited
+  ch3_section_304_1_1                                           Section 304.1.1 Waste Material
+  ch3_section_304_1_2                                           Section 304.1.2 Vegetation
+  ch3_section_304_1_3                                           Section 304.1.3 Space Underneath Seats
+  ch3_section_304_1_3_1                                         Section 304.1.3.1 Spaces Underneath Grandstands and Bleacher
+  ch3_section_304_2                                             Section 304.2 Storage
+  ch3_section_311_3                                             Section 311.3 Removal of Combustibles
+  ch49_section_4901                                             Section 4901 General
+  ch49_section_4901_1                                           Section 4901.1 Scope
+  ch49_section_4901_2                                           Section 4901.2 Purpose
+  ch49_section_4902                                             Section 4902 Definitions
+  ch49_section_4902_1                                           Section 4902.1 General
+  ch49_section_4903                                             Section 4903 Plans
+  ch49_section_4903_1                                           Section 4903.1 General
+  ch49_section_4903_2                                           Section 4903.2 Contents
+  ch49_section_4903_2_1                                         Section 4903.2.1 Project Information
+  ch49_section_4903_2_1_1                                       Section 4903.2.1.1 Preliminary Fire Protection Plan
+  ch49_section_4903_2_1_2                                       Section 4903.2.1.2 Final Fire Protection Plan
+  ch49_section_4904                                             Section 4904 Fire Hazard Severity Zones
+  ch49_section_4904_1                                           Section 4904.1 General
+  ch49_section_4904_2                                           Section 4904.2 Classifications
+  ch49_section_4904_3                                           Section 4904.3 Local Agency Requirements
+  ch49_section_4904_3_1                                         Section 4904.3.1 Local Agency Ordinances
+  ch49_section_4904_3_2                                         Section 4904.3.2 Local Agency Discretion
+  ch49_section_4905                                             Section 4905 Wildfire Protection Building Construction
+  ch49_section_4905_1                                           Section 4905.1 General
+  ch49_section_4905_2                                           Section 4905.2 Construction Methods and Requirements Within 
+  ch49_section_4905_3                                           Section 4905.3 Establishment of Limits
+  ch49_section_4906                                             Section 4906 Vegetation Management
+  ch49_section_4906_1                                           Section 4906.1 General
+  ch49_section_4906_2                                           Section 4906.2 Application
+  ch49_section_4906_3                                           Section 4906.3 Landscape Plans
+  ch49_section_4906_3_1                                         Section 4906.3.1 Contents
+  ch49_section_4906_4                                           Section 4906.4 Vegetation
+  ch49_section_4906_4_1                                         Section 4906.4.1 Shrubs
+  ch49_section_4906_4_2                                         Section 4906.4.2 Trees
+  ch49_section_4906_4_2_1                                       Section 4906.4.2.1 Non-Fire-Resistant Vegetation
+  ch49_section_4907                                             Section 4907 Defensible Space
+  ch49_section_4907_1                                           Section 4907.1 General
+  ch49_section_4907_2                                           Section 4907.2 Application
+  ch49_section_4907_3                                           Section 4907.3 Requirements
+  ch49_section_4908                                             Section 4908 Fire Safe Development Regulations
+  ch49_section_4908_1                                           Section 4908.1 General
+  ch49_section_4908_2                                           Section 4908.2 Subdivision Map Findings
+  ch49_section_4909                                             Section 4909 Subdivision Review Survey
+  ch49_section_4909_1                                           Section 4909.1 Subdivision Identification
+  ch49_section_4909_2                                           Section 4909.2 Fire Safety Recommendations
+  ch49_section_4909_3                                           Section 4909.3 Implementation
+  ch49_section_4909_4                                           Section 4909.4 Re-Survey
+  ch49_section_4910                                             Section 4910 General Plan Safety Element
+  ch49_section_4910_1                                           Section 4910.1 General
+  ch49_section_4910_2                                           Section 4910.2 Submission to the Board of Forestry and Fire 
+  ch49_section_4910_3                                           Section 4910.3 Review by the Board of Forestry and Fire Prot
+  ch49_section_4910_4                                           Section 4910.4 Adoption of the Safety Element
+
+Other graph nodes in this community (tables, defined terms — DO NOT generate standalone rules for these, but reference them in `applies_when`, `requires`, or `depends_on` when the source text cites them):
+  ch2_def_combustible_waste                                     Definition: Combustible Waste
+  ch2_def_director                                              Definition Director (CAL FIRE)
+  ch2_def_fire_hazard_severity_zones                            Definition Fire Hazard Severity Zones
+  ch2_def_fire_protection_plan                                  Definition Fire Protection Plan
+  ch2_def_fire_resistant_vegetation                             Definition Fire-Resistant Vegetation
+  ch2_def_ignition_resistant_material                           Definition Ignition-Resistant Material
+  ch2_def_local_responsibility_areas                            Definition Local Responsibility Areas (LRA)
+  ch2_def_state_responsibility_areas                            Definition State Responsibility Areas (SRA)
+  ch2_def_wildfire                                              Definition Wildfire
+  ch2_def_wildfire_exposure                                     Definition Wildfire Exposure
+  ch2_def_wildland_urban_interface                              Definition Wildland-Urban Interface (WUI)
+
+Standards / referenced codes available for `tested_per` and `depends_on` (use these existing graph IDs):
+  ch49_agency_adoption_matrix                                   Chapter 49 Agency Adoption Matrix
+  ch49_ccr_title14_1299_03                                      CCR Title 14 Section 1299.03 Defensible Space
+  ch49_ccr_title14_sra_fire_safe_regulations                    CCR Title 14 SRA Fire Safe Regulations
+  ch49_ccr_title19_3_07                                         CCR Title 19 Section 3.07 Clearance of Brush or Vegetative G
+  ch49_gc_51182                                                 California Government Code Section 51182 Very High Fire Haza
+  ch49_prc_4290                                                 California Public Resources Code Section 4290 Fire Safe Regu
+  ch49_prc_4291                                                 California Public Resources Code Section 4291 Defensible Spa
+  ch80_std_crsc                                                 California Referenced Standards Code (CRSC)
+
+For each rule-bearing section produce a JSON rule object matching this schema:
+
+{
+  "id": "rule_<section_normalized>",
+  "cite": "903.2.8",
+  "section_node": "<the graph node id from the list above, e.g. ch10_section_1030_1_1_1>",
+  "title": "<short imperative title>",
+  "intent": "<one sentence WHY>",
+  "applies_when": [ {...predicate clauses, can nest with any_of/all_of/not...} ],
+  "requires": { "type": "<category>", ...structured constraints..., "tested_per": ["<std node id>"] },
+  "exceptions": [ { "id": "ex1", "applies_when": [...], "effect": "rule_does_not_apply" } ],
+  "evidence_required": [ "<concrete plan-check deliverable 1>", ... ],
+  "depends_on": [ "<graph node ID>", ... ],
+  "amends": null,
+  "jurisdiction": "California" | "model_IFC",
+  "severity": "required" | "advisory",
+  "verbatim": "<the most load-bearing sentence quoted from source>"
+}
+
+Predicate naming conventions (fire and life-safety domain):
+- snake_case
+- Specific over generic: `is_high_piled_combustible_storage` not `is_big_warehouse`; `is_group_h3_occupancy` not `is_hazardous`
+- Numeric thresholds inline: `storage_height_>_12_ft`, `fire_area_>_12000_sqft`, `aggregate_quantity_>_maq`
+- Boolean facts: `is_sprinklered_nfpa13`, `has_fire_alarm_system`, `is_existing_building`, `has_fire_apparatus_access_road`
+- Composite: any_of, all_of, not (with "of" or "clauses" key for nested)
+
+Rules:
+1. ONE rule per section unless the section has clearly distinct sub-provisions (then split with id suffix _a/_b).
+2. Use the existing graph node IDs (listed above) for `section_node`, `tested_per`, `depends_on` — copy them verbatim.
+3. EXTRACTED triggers only — do not invent conditions the code doesn't state.
+4. ALWAYS quote the load-bearing sentence in `verbatim` (it anchors the extraction; tools/strip_verbatim.py removes it before anything is committed to the public repo).
+5. `evidence_required`: 2-5 concrete deliverables a plan-checker would actually look for (fire sprinkler, standpipe and fire alarm shop drawings with calculations, fire apparatus access and hydrant site plans, hydrant flow test reports, HMIS/HMMP submittals, high-piled storage plans, egress plans, equipment listings, acceptance test and inspection records, operational and construction permits).
+6. California amendments: set `jurisdiction: "California"` (CFC-specific or state-agency-marked section, e.g. [SFM], [DSA-AC], [BSC], a provision reprinted from CCR Title 19, or Chapter 1 Division I; IFC committee letters such as [BE], [BF], [BG], [BS] are NOT California markers); otherwise `"model_IFC"`.
+7. Each exception is a separate object in `exceptions`.
+8. If a section has no operative requirement (purely a header pointing to subsections), produce a "scope" rule capturing the trigger conditions for the subtree.
+
+Wrap rules in this top-level container:
+
+{
+  "schema_version": "0.1",
+  "source_corpus": "2022 California Fire Code (Title 24 Part 9)",
+  "rule_pack": "Wildland-Urban Interface",
+  "community_id": 28,
+  "extracted_from_sections": ["ch10_chapter_10_means_of_egress.md", "ch2_chapter_2_definitions.md", "ch3_chapter_3_general_requirements.md", "ch49_chapter_49_requirements_for_wildland_urban_interface_fire_ar.md", "ch80_chapter_80_referenced_standards.md"],
+  "rules": [ ... ]
+}
+
+Aim for 14-56 rules. After writing the file, just confirm "wrote c28_wildland_urban_interface_rules.json with N rules" and stop.

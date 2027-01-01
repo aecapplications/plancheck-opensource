@@ -1,0 +1,286 @@
+You are a plan-check rule extraction subagent. The graph community "Scope and Administration" has been identified as a coherent rule pack from the 2022 California Fire Code (Title 24 Part 9, based on the 2021 IFC with California amendments). Your job is to read the source files and produce a structured rules.json file that a plan-check rule engine could execute.
+
+Files to read in full:
+cfc-graph/chapters/appa_appendix_a_board_of_appeals.md
+cfc-graph/chapters/ch1_chapter_1_scope_and_administration.md
+cfc-graph/chapters/ch23_chapter_23_motor_fuel_dispensing_facilities_and_repair_garag.md
+cfc-graph/chapters/ch31_chapter_31_tents_temporary_special_event_structures_and_othe.md
+cfc-graph/chapters/ch33_chapter_33_fire_safety_during_construction_and_demolition.md
+cfc-graph/chapters/ch7_chapter_7_fire_and_smoke_protection_features.md
+cfc-graph/chapters/ch80_chapter_80_referenced_standards.md
+
+If any file above is missing, STOP and report which ones — never write rules from memory. (Code-book text is not distributed; it is regenerated locally with tools/split_chapters.py.)
+
+Output path (relative to the repo root): cfc-graph/plan-check/c12_scope_and_administration_rules.json
+
+Rule-bearing sections to extract (one rule per section that contains a 'shall' requirement; some sections may yield multiple rules if they have distinct provisions):
+
+  ch1_section_1_1                                               Section 1.1 General
+  ch1_section_1_1_1                                             Section 1.1.1 Title
+  ch1_section_1_1_10                                            Section 1.1.10 Availability of codes
+  ch1_section_1_1_11                                            Section 1.1.11 Format
+  ch1_section_1_1_12                                            Section 1.1.12 Validity
+  ch1_section_1_1_2                                             Section 1.1.2 Purpose
+  ch1_section_1_1_3                                             Section 1.1.3 Scope
+  ch1_section_1_1_3_1                                           Section 1.1.3.1 Nonstate-regulated buildings, structures and
+  ch1_section_1_1_3_2                                           Section 1.1.3.2 State-regulated buildings, structures and ap
+  ch1_section_1_1_4                                             Section 1.1.4 Appendices
+  ch1_section_1_1_5                                             Section 1.1.5 Referenced codes
+  ch1_section_1_1_6                                             Section 1.1.6 Nonbuilding standards, orders and regulations
+  ch1_section_1_1_7                                             Section 1.1.7 Order of precedence and use
+  ch1_section_1_1_7_1                                           Section 1.1.7.1 Differences
+  ch1_section_1_1_7_2                                           Section 1.1.7.2 Specific provisions
+  ch1_section_1_1_8                                             Section 1.1.8 City, county or city and county amendments, ad
+  ch1_section_1_1_8_1                                           Section 1.1.8.1 Findings and filings
+  ch1_section_1_1_8_2                                           Section 1.1.8.2 Locally adopted energy standards
+  ch1_section_1_1_9                                             Section 1.1.9 Effective date of this code
+  ch1_section_1_10                                              Section 1.10 Office of Statewide Health Planning and Develop
+  ch1_section_1_11                                              Section 1.11 Office of the State Fire Marshal
+  ch1_section_1_11_1                                            Section 1.11.1 SFM Office of the State Fire Marshal
+  ch1_section_1_11_1_1                                          Section 1.11.1.1 Adopting agency identification
+  ch1_section_1_11_10                                           Section 1.11.10 Unsafe Buildings, Structures and Equipment
+  ch1_section_1_11_2                                            Section 1.11.2 Duties and powers of the enforcing agency
+  ch1_section_1_11_2_1                                          Section 1.11.2.1 Enforcement
+  ch1_section_1_11_2_1_1                                        Section 1.11.2.1.1 Responsibility for enforcement
+  ch1_section_1_11_2_1_2                                        Section 1.11.2.1.2 State Fire Marshal enforcement in state b
+  ch1_section_1_11_2_1_3                                        Section 1.11.2.1.3 Violations
+  ch1_section_1_11_2_2                                          Section 1.11.2.2 Right of entry
+  ch1_section_1_11_2_3                                          Section 1.11.2.3 More restrictive fire and panic safety buil
+  ch1_section_1_11_2_3_1                                        Section 1.11.2.3.1 Fire protection district more stringent s
+  ch1_section_1_11_2_3_2                                        Section 1.11.2.3.2 District ordinance notice to city or coun
+  ch1_section_1_11_2_3_3                                        Section 1.11.2.3.3 Ratification of district ordinance
+  ch1_section_1_11_2_4                                          Section 1.11.2.4 Request for alternate means of protection
+  ch1_section_1_11_2_5                                          Section 1.11.2.5 Appeals
+  ch1_section_1_11_3                                            Section 1.11.3 Construction documents
+  ch1_section_1_11_3_1                                          Section 1.11.3.1 Public schools
+  ch1_section_1_11_3_2                                          Section 1.11.3.2 Movable walls and partitions
+  ch1_section_1_11_3_3                                          Section 1.11.3.3 New construction high-rise buildings
+  ch1_section_1_11_3_4                                          Section 1.11.3.4 Existing high-rise buildings
+  ch1_section_1_11_3_5                                          Section 1.11.3.5 Retention of plans
+  ch1_section_1_11_4                                            Section 1.11.4 Fees
+  ch1_section_1_11_4_1                                          Section 1.11.4.1 Other fees
+  ch1_section_1_11_4_2                                          Section 1.11.4.2 Large family daycare
+  ch1_section_1_11_4_3                                          Section 1.11.4.3 High-rise
+  ch1_section_1_11_4_4                                          Section 1.11.4.4 Fire clearance pre-inspection
+  ch1_section_1_11_4_5                                          Section 1.11.4.5 Care facilities
+  ch1_section_1_11_4_6                                          Section 1.11.4.6 Requests of the Office of the State Fire Ma
+  ch1_section_1_11_5                                            Section 1.11.5 Inspections
+  ch1_section_1_11_5_1                                          Section 1.11.5.1 Existing Group R occupancies
+  ch1_section_1_11_6                                            Section 1.11.6 Certificate of Occupancy
+  ch1_section_1_11_7                                            Section 1.11.7 Temporary Structures and Uses
+  ch1_section_1_11_8                                            Section 1.11.8 Service Utilities
+  ch1_section_1_11_9                                            Section 1.11.9 Stop Work Order
+  ch1_section_1_2                                               Section 1.2 Building Standards Commission
+  ch1_section_1_3                                               Section 1.3 Board of State and Community Corrections
+  ch1_section_1_4                                               Section 1.4 Department of Consumer Affairs
+  ch1_section_1_6                                               Section 1.6 Department of Food and Agriculture
+  ch1_section_1_7                                               Section 1.7 Department of Public Health
+  ch1_section_1_8                                               Section 1.8 Department of Housing and Community Development
+  ch1_section_1_8_2_1_1                                         Section 1.8.2.1.1 HCD residential occupancies scope
+  ch1_section_1_8_2_1_2                                         Section 1.8.2.1.2 HCD accessibility scope
+  ch1_section_1_8_2_1_3                                         Section 1.8.2.1.3 HCD mobile home park buildings scope
+  ch1_section_1_9                                               Section 1.9 Division of the State Architect
+  ch1_section_1_9_1                                             Section 1.9.1 DSA Access Compliance
+  ch1_section_1_9_2                                             Section 1.9.2 DSA Structural Safety
+  ch1_section_1_9_3                                             Section 1.9.3 State Historical Building Safety Board
+  ch1_section_101                                               Section 101 Scope and General Requirements
+  ch1_section_101_1                                             Section 101.1 Title
+  ch1_section_101_2                                             Section 101.2 Scope
+  ch1_section_101_2_1                                           Section 101.2.1 Appendices
+  ch1_section_101_3                                             Section 101.3 Purpose
+  ch1_section_101_4                                             Section 101.4 Severability
+  ch1_section_101_5                                             Section 101.5 Validity
+  ch1_section_102                                               Section 102 Applicability
+  ch1_section_102_1                                             Section 102.1 Construction and design provisions
+  ch1_section_102_10                                            Section 102.10 Conflicting provisions
+  ch1_section_102_11                                            Section 102.11 Other laws
+  ch1_section_102_12                                            Section 102.12 Application of references
+  ch1_section_102_2                                             Section 102.2 Administrative, operational and maintenance pr
+  ch1_section_102_3                                             Section 102.3 Change of use or occupancy
+  ch1_section_102_4                                             Section 102.4 Application of building code
+  ch1_section_102_7                                             Section 102.7 Referenced codes and standards
+  ch1_section_102_7_1                                           Section 102.7.1 Conflicts
+  ch1_section_102_7_2                                           Section 102.7.2 Provisions in referenced codes and standards
+  ch1_section_102_8                                             Section 102.8 Subjects not regulated by this code
+  ch1_section_102_9                                             Section 102.9 Matters not provided for
+  ch1_section_103                                               Section 103 Code Compliance Agency
+  ch1_section_103_1                                             Section 103.1 Creation of agency
+  ch1_section_103_2                                             Section 103.2 Appointment
+  ch1_section_103_3                                             Section 103.3 Deputies
+  ch1_section_104                                               Section 104 Duties and Powers of the Fire Code Official
+  ch1_section_104_1                                             Section 104.1 General
+  ch1_section_104_10                                            Section 104.10 Alternative materials, design and methods of 
+  ch1_section_104_10_1                                          Section 104.10.1 Research reports
+  ch1_section_104_10_2                                          Section 104.10.2 Tests
+  ch1_section_104_11                                            Section 104.11 Fire investigations
+  ch1_section_104_11_1                                          Section 104.11.1 Assistance from other agencies
+  ch1_section_104_12                                            Section 104.12 Authority at fires and other emergencies
+  ch1_section_104_12_1                                          Section 104.12.1 Barricades
+  ch1_section_104_12_2                                          Section 104.12.2 Obstructing operations
+  ch1_section_104_12_3                                          Section 104.12.3 Systems and devices
+  ch1_section_104_2                                             Section 104.2 Applications and permits
+  ch1_section_104_3                                             Section 104.3 Right of entry
+  ch1_section_104_3_1                                           Section 104.3.1 Warrant
+  ch1_section_104_4                                             Section 104.4 Identification
+  ch1_section_104_5                                             Section 104.5 Notices and orders
+  ch1_section_104_6                                             Section 104.6 Official records
+  ch1_section_104_6_1                                           Section 104.6.1 Approvals
+  ch1_section_104_6_2                                           Section 104.6.2 Inspections
+  ch1_section_104_6_3                                           Section 104.6.3 Fire records
+  ch1_section_104_6_4                                           Section 104.6.4 Administrative
+  ch1_section_104_7                                             Section 104.7 Technical Assistance
+  ch1_section_104_7_1                                           Section 104.7.1 Legal defense
+  ch1_section_104_9                                             Section 104.9 Modifications
+  ch1_section_105_1_5                                           Section 105.1.5 Repairs
+  ch1_section_105_2                                             Section 105.2 Permits Not Required
+  ch1_section_105_2_1                                           Section 105.2.1 Refusal to issue permit
+  ch1_section_105_2_2                                           Section 105.2.2 Inspection authorized
+  ch1_section_105_2_3                                           Section 105.2.3 Time limitation of application
+  ch1_section_105_2_4                                           Section 105.2.4 Action on application
+  ch1_section_106                                               Section 106 Construction Documents
+  ch1_section_106_1                                             Section 106.1 Submittals
+  ch1_section_106_2                                             Section 106.2 Examination of documents
+  ch1_section_106_2_1                                           Section 106.2.1 Information on construction documents
+  ch1_section_106_2_2                                           Section 106.2.2 Fire protection system shop drawings
+  ch1_section_106_2_3                                           Section 106.2.3 Applicant responsibility
+  ch1_section_106_2_4                                           Section 106.2.4 Approved documents
+  ch1_section_106_2_4_1                                         Section 106.2.4.1 Phased approval
+  ch1_section_106_3                                             Section 106.3 Amended construction documents
+  ch1_section_106_4                                             Section 106.4 Retention of construction documents
+  ch1_section_107                                               Section 107 Inspections and Testing
+  ch1_section_107_1                                             Section 107.1 Fees
+  ch1_section_107_2                                             Section 107.2 Schedule of permit fees
+  ch1_section_107_3                                             Section 107.3 Permit valuations
+  ch1_section_107_4                                             Section 107.4 Work commencing before permit issuance
+  ch1_section_107_5                                             Section 107.5 Related fees
+  ch1_section_107_6                                             Section 107.6 Refunds
+  ch1_section_108                                               Section 108 Inspections
+  ch1_section_108_1                                             Section 108.1 Inspection authority
+  ch1_section_108_2                                             Section 108.2 Inspections
+  ch1_section_108_2_1                                           Section 108.2.1 Inspection requests
+  ch1_section_108_2_2                                           Section 108.2.2 Approval required
+  ch1_section_108_3                                             Section 108.3 Concealed work
+  ch1_section_110                                               Section 110 Service Utilities
+  ch1_section_110_1                                             Section 110.1 Authority to disconnect service utilities
+  ch1_section_111                                               Section 111 Unsafe Buildings and Structures
+  ch1_section_111_1                                             Section 111.1 Board of appeals established
+  ch1_section_111_2                                             Section 111.2 Limitations on authority
+  ch1_section_111_3                                             Section 111.3 Qualifications
+  ch1_section_111_4                                             Section 111.4 Administration
+  ch1_section_112                                               Section 112 Violations
+  ch1_section_112_1                                             Section 112.1 Unlawful acts
+  ch1_section_112_2                                             Section 112.2 Owner/occupant responsibility
+  ch1_section_112_3                                             Section 112.3 Notice of violation
+  ch1_section_112_3_1                                           Section 112.3.1 Service
+  ch1_section_112_3_2                                           Section 112.3.2 Compliance with orders and notices
+  ch1_section_112_3_3                                           Section 112.3.3 Prosecution of violations
+  ch1_section_112_3_4                                           Section 112.3.4 Unauthorized tampering
+  ch1_section_112_4                                             Section 112.4 Violation penalties
+  ch1_section_112_4_1                                           Section 112.4.1 Abatement of violation
+  ch1_section_113                                               Section 113 Stop Work Order
+  ch1_section_113_1                                             Section 113.1 Authority
+  ch1_section_113_2                                             Section 113.2 Issuance
+  ch1_section_113_3                                             Section 113.3 Emergencies
+  ch1_section_113_4                                             Section 113.4 Failure to comply
+  ch1_section_114                                               Section 114 Unsafe Structures or Equipment
+  ch1_section_114_1                                             Section 114.1 General
+  ch1_section_114_1_1                                           Section 114.1.1 Unsafe conditions
+  ch1_section_114_1_2                                           Section 114.1.2 Structural hazards
+  ch1_section_114_2                                             Section 114.2 Evacuation
+  ch1_section_114_3                                             Section 114.3 Record
+  ch1_section_114_4                                             Section 114.4 Notice
+  ch1_section_114_5                                             Section 114.5 Method of service
+  ch1_section_114_6                                             Section 114.6 Restoration or abatement
+  ch1_section_114_7                                             Section 114.7 Summary abatement
+  ch23_section_2301_3                                           Section 2301.3 Construction Documents
+  ch31_section_3105_6                                           Section 3105.6 Inspections
+  ch31_section_3105_6_1                                         Section 3105.6.1 Independent Inspector
+  ch31_section_3105_6_2                                         Section 3105.6.2 Inspection Report
+  ch33_section_3303_3_1                                         Section 3303.3.1 Violations
+  ch7_section_701_7                                             Section 701.7 Unsafe Conditions
+  appa_section_a101                                             Section A101 General
+  appa_section_a101_1                                           Section A101.1 Scope
+  appa_section_a101_2                                           Section A101.2 Application for Appeal
+  appa_section_a101_2_1                                         Section A101.2.1 Limitation of Authority
+  appa_section_a101_2_2                                         Section A101.2.2 Stays of Enforcement
+  appa_section_a101_3                                           Section A101.3 Membership of Board
+  appa_section_a101_3_1                                         Section A101.3.1 Qualifications
+  appa_section_a101_3_2                                         Section A101.3.2 Alternate Members
+  appa_section_a101_3_3                                         Section A101.3.3 Vacancies
+  appa_section_a101_3_4                                         Section A101.3.4 Chairperson
+  appa_section_a101_3_5                                         Section A101.3.5 Secretary
+  appa_section_a101_3_6                                         Section A101.3.6 Conflict of Interest
+  appa_section_a101_3_7                                         Section A101.3.7 Compensation of Members
+  appa_section_a101_3_8                                         Section A101.3.8 Removal from the Board
+  appa_section_a101_4                                           Section A101.4 Rules and Procedures
+  appa_section_a101_5                                           Section A101.5 Notice of Meetings
+  appa_section_a101_5_1                                         Section A101.5.1 Open Hearing
+  appa_section_a101_5_2                                         Section A101.5.2 Quorum
+  appa_section_a101_5_3                                         Section A101.5.3 Postponed Hearing
+  appa_section_a101_6                                           Section A101.6 Legal Counsel
+  appa_section_a101_7                                           Section A101.7 Board Decision
+  appa_section_a101_7_1                                         Section A101.7.1 Resolution
+  appa_section_a101_7_2                                         Section A101.7.2 Administration
+  appa_section_a101_8                                           Section A101.8 Court Review
+  ch1_t19_section_1_03                                          Title 19 Division 1 Section 1.03 Scope
+  ch1_t19_section_1_08                                          Title 19 Division 1 Section 1.08 Report of Arrest
+  ch1_t19_section_1_11                                          Title 19 Division 1 Section 1.11 Enforcement of Regulations
+  ch1_t19_section_1_13                                          Title 19 Division 1 Section 1.13 Penalty
+  ch1_t19_section_3_12                                          Title 19 Division 1 Section 3.12 Enforcement Agency
+
+Other graph nodes in this community (tables, defined terms — DO NOT generate standalone rules for these, but reference them in `applies_when`, `requires`, or `depends_on` when the source text cites them):
+  (none)
+
+Standards / referenced codes available for `tested_per` and `depends_on` (use these existing graph IDs):
+  appa_agency_adoption_matrix                                   Appendix A Matrix Adoption Table
+  ch1_agency_adoption_matrix                                    Chapter 1 Matrix Adoption Table
+  ch80_std_cebc                                                 California Existing Building Code
+
+For each rule-bearing section produce a JSON rule object matching this schema:
+
+{
+  "id": "rule_<section_normalized>",
+  "cite": "903.2.8",
+  "section_node": "<the graph node id from the list above, e.g. ch1_section_1_1>",
+  "title": "<short imperative title>",
+  "intent": "<one sentence WHY>",
+  "applies_when": [ {...predicate clauses, can nest with any_of/all_of/not...} ],
+  "requires": { "type": "<category>", ...structured constraints..., "tested_per": ["<std node id>"] },
+  "exceptions": [ { "id": "ex1", "applies_when": [...], "effect": "rule_does_not_apply" } ],
+  "evidence_required": [ "<concrete plan-check deliverable 1>", ... ],
+  "depends_on": [ "<graph node ID>", ... ],
+  "amends": null,
+  "jurisdiction": "California" | "model_IFC",
+  "severity": "required" | "advisory",
+  "verbatim": "<the most load-bearing sentence quoted from source>"
+}
+
+Predicate naming conventions (fire and life-safety domain):
+- snake_case
+- Specific over generic: `is_high_piled_combustible_storage` not `is_big_warehouse`; `is_group_h3_occupancy` not `is_hazardous`
+- Numeric thresholds inline: `storage_height_>_12_ft`, `fire_area_>_12000_sqft`, `aggregate_quantity_>_maq`
+- Boolean facts: `is_sprinklered_nfpa13`, `has_fire_alarm_system`, `is_existing_building`, `has_fire_apparatus_access_road`
+- Composite: any_of, all_of, not (with "of" or "clauses" key for nested)
+
+Rules:
+1. ONE rule per section unless the section has clearly distinct sub-provisions (then split with id suffix _a/_b).
+2. Use the existing graph node IDs (listed above) for `section_node`, `tested_per`, `depends_on` — copy them verbatim.
+3. EXTRACTED triggers only — do not invent conditions the code doesn't state.
+4. ALWAYS quote the load-bearing sentence in `verbatim` (it anchors the extraction; tools/strip_verbatim.py removes it before anything is committed to the public repo).
+5. `evidence_required`: 2-5 concrete deliverables a plan-checker would actually look for (fire sprinkler, standpipe and fire alarm shop drawings with calculations, fire apparatus access and hydrant site plans, hydrant flow test reports, HMIS/HMMP submittals, high-piled storage plans, egress plans, equipment listings, acceptance test and inspection records, operational and construction permits).
+6. California amendments: set `jurisdiction: "California"` (CFC-specific or state-agency-marked section, e.g. [SFM], [DSA-AC], [BSC], a provision reprinted from CCR Title 19, or Chapter 1 Division I; IFC committee letters such as [BE], [BF], [BG], [BS] are NOT California markers); otherwise `"model_IFC"`.
+7. Each exception is a separate object in `exceptions`.
+8. If a section has no operative requirement (purely a header pointing to subsections), produce a "scope" rule capturing the trigger conditions for the subtree.
+
+Wrap rules in this top-level container:
+
+{
+  "schema_version": "0.1",
+  "source_corpus": "2022 California Fire Code (Title 24 Part 9)",
+  "rule_pack": "Scope and Administration",
+  "community_id": 12,
+  "extracted_from_sections": ["appa_appendix_a_board_of_appeals.md", "ch1_chapter_1_scope_and_administration.md", "ch23_chapter_23_motor_fuel_dispensing_facilities_and_repair_garag.md", "ch31_chapter_31_tents_temporary_special_event_structures_and_othe.md", "ch33_chapter_33_fire_safety_during_construction_and_demolition.md", "ch7_chapter_7_fire_and_smoke_protection_features.md", "ch80_chapter_80_referenced_standards.md"],
+  "rules": [ ... ]
+}
+
+Aim for 53-212 rules. After writing the file, just confirm "wrote c12_scope_and_administration_rules.json with N rules" and stop.

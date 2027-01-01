@@ -1,0 +1,191 @@
+You are a plan-check rule extraction subagent. The graph community "Aerosols and Retail Liquid Storage" has been identified as a coherent rule pack from the 2022 California Fire Code (Title 24 Part 9, based on the 2021 IFC with California amendments). Your job is to read the source files and produce a structured rules.json file that a plan-check rule engine could execute.
+
+Files to read in full:
+cfc-graph/chapters/ch2_chapter_2_definitions.md
+cfc-graph/chapters/ch51_chapter_51_aerosols.md
+cfc-graph/chapters/ch57_chapter_57_flammable_and_combustible_liquids.md
+cfc-graph/chapters/ch80_chapter_80_referenced_standards.md
+
+If any file above is missing, STOP and report which ones — never write rules from memory. (Code-book text is not distributed; it is regenerated locally with tools/split_chapters.py.)
+
+Output path (relative to the repo root): cfc-graph/plan-check/c24_aerosols_and_retail_liquid_storage_rules.json
+
+Rule-bearing sections to extract (one rule per section that contains a 'shall' requirement; some sections may yield multiple rules if they have distinct provisions):
+
+  ch51_section_5101                                             Section 5101 General
+  ch51_section_5101_2                                           Section 5101.2 Permit Required
+  ch51_section_5101_3                                           Section 5101.3 Safety Data Sheets
+  ch51_section_5101_4                                           Section 5101.4 Containers
+  ch51_section_5103                                             Section 5103 Classification of Aerosol Products
+  ch51_section_5103_1                                           Section 5103.1 Classification Levels
+  ch51_section_5103_2                                           Section 5103.2 Identification
+  ch51_section_5103_2_1                                         Section 5103.2.1 Aerosol Products
+  ch51_section_5103_2_2                                         Section 5103.2.2 Aerosol Cooking Spray Products
+  ch51_section_5103_2_3                                         Section 5103.2.3 Plastic Aerosol Products
+  ch51_section_5104                                             Section 5104 Inside Storage of Aerosol Products
+  ch51_section_5104_1                                           Section 5104.1 General
+  ch51_section_5104_1_1                                         Section 5104.1.1 Plastic Aerosol Products
+  ch51_section_5104_1_2                                         Section 5104.1.2 Plastic Aerosol 3 Products
+  ch51_section_5104_1_3                                         Section 5104.1.3 Plastic Aerosol X Products
+  ch51_section_5104_1_3_1                                       Section 5104.1.3.1 Storage, Use or Handling
+  ch51_section_5104_2                                           Section 5104.2 Storage in Groups A, B, E, F, I and R
+  ch51_section_5104_2_1                                         Section 5104.2.1 Excess Storage
+  ch51_section_5104_2_2                                         Section 5104.2.2 Aerosol Cooking Spray Products
+  ch51_section_5104_3                                           Section 5104.3 Storage in General Purpose Warehouses
+  ch51_section_5104_3_1                                         Section 5104.3.1 Nonsegregated Storage
+  ch51_section_5104_3_2                                         Section 5104.3.2 Segregated Storage
+  ch51_section_5104_3_2_1                                       Section 5104.3.2.1 Chain-Link Fence Enclosures
+  ch51_section_5104_3_2_2                                       Section 5104.3.2.2 Aisles
+  ch51_section_5104_3_3                                         Section 5104.3.3 Aerosol Cooking Spray Products
+  ch51_section_5104_5                                           Section 5104.5 Storage in Inside Flammable Liquid Storage Ro
+  ch51_section_5104_5_1                                         Section 5104.5.1 Storage Rooms of 500 Square Feet or Less
+  ch51_section_5104_5_2                                         Section 5104.5.2 Storage Rooms Greater Than 500 Square Feet
+  ch51_section_5104_6                                           Section 5104.6 Storage in Liquid Warehouses
+  ch51_section_5104_6_1                                         Section 5104.6.1 Containment
+  ch51_section_5104_6_2                                         Section 5104.6.2 Sprinkler Design
+  ch51_section_5104_6_3                                         Section 5104.6.3 Opening Protection into Segregated Storage 
+  ch51_section_5104_7                                           Section 5104.7 Storage in Group M Occupancies
+  ch51_section_5104_8                                           Section 5104.8 Storage of Aerosol Cooking Spray Products
+  ch51_section_5104_8_1                                         Section 5104.8.1 Mixed Storage
+  ch51_section_5104_8_2                                         Section 5104.8.2 Storage Conditions
+  ch51_section_5105                                             Section 5105 Outside Storage
+  ch51_section_5105_1                                           Section 5105.1 General
+  ch51_section_5106                                             Section 5106 Retail Display
+  ch51_section_5106_1                                           Section 5106.1 General
+  ch51_section_5106_2                                           Section 5106.2 Aerosol Display and Normal Merchandising Not 
+  ch51_section_5106_2_1                                         Section 5106.2.1 Maximum Quantities in Retail Display Areas
+  ch51_section_5106_2_2                                         Section 5106.2.2 Cooking Spray and Plastic Aerosol 3 Storage
+  ch51_section_5106_2_3                                         Section 5106.2.3 Display of Aerosol Products
+  ch51_section_5106_2_4                                         Section 5106.2.4 Combustible Cartons
+  ch51_section_5106_2_5                                         Section 5106.2.5 Retail Display Automatic Sprinkler System
+  ch51_section_5106_3                                           Section 5106.3 Display and Merchandising Exceeding 8 Feet in
+  ch51_section_5106_3_1                                         Section 5106.3.1 Maximum Quantities in Retail Display Areas
+  ch51_section_5106_3_2                                         Section 5106.3.2 Automatic Sprinkler Protection
+  ch51_section_5106_3_3                                         Section 5106.3.3 Separation of Level 2 and 3 Aerosol Product
+  ch51_section_5106_4                                           Section 5106.4 Maximum Quantities in Storage Areas
+  ch51_section_5106_5                                           Section 5106.5 Special Protection Design Adjacent to Flammab
+  ch51_section_5106_5_1                                         Section 5106.5.1 Fire Protection
+  ch51_section_5106_5_2                                         Section 5106.5.2 Cartoned Aerosol Products
+  ch51_section_5106_5_3                                         Section 5106.5.3 Shelving
+  ch51_section_5106_5_4                                         Section 5106.5.4 Aisles
+  ch51_section_5106_5_5                                         Section 5106.5.5 Flue Spaces
+  ch51_section_5106_5_6                                         Section 5106.5.6 Horizontal Barriers
+  ch51_section_5106_5_7                                         Section 5106.5.7 Class I, II, III, IV and Plastic Commoditie
+  ch51_section_5106_5_8                                         Section 5106.5.8 Flammable and Combustible Liquids
+  ch51_section_5107                                             Section 5107 Manufacturing Facilities
+  ch51_section_5107_1                                           Section 5107.1 General
+  ch57_section_5701_5                                           Section 5701.5 Material Classification
+  ch57_section_5702                                             Section 5702 Definitions
+  ch57_section_5702_1                                           Section 5702.1 Definitions
+  ch57_section_5704_3                                           Section 5704.3 Container and Portable Tank Storage
+  ch57_section_5704_3_1                                         Section 5704.3.1 Design, Construction and Capacity of Contai
+  ch57_section_5704_3_1_1                                       Section 5704.3.1.1 Approved Containers
+  ch57_section_5704_3_2                                         Section 5704.3.2 Liquid Storage Cabinets
+  ch57_section_5704_3_2_2                                       Section 5704.3.2.2 Cabinet Capacity
+  ch57_section_5704_3_4                                         Section 5704.3.4 Quantity Limits for Storage
+  ch57_section_5704_3_4_1                                       Section 5704.3.4.1 Maximum Allowable Quantity per Control Ar
+  ch57_section_5704_3_4_2                                       Section 5704.3.4.2 Occupancy Quantity Limits
+  ch57_section_5704_3_4_3                                       Section 5704.3.4.3 Quantities Exceeding Limits for Control A
+  ch57_section_5704_3_4_4                                       Section 5704.3.4.4 Liquids for Maintenance and Operation of 
+  ch57_section_5704_3_6                                         Section 5704.3.6 Wholesale and Retail Sales Uses
+  ch57_section_5704_3_6_1                                       Section 5704.3.6.1 Container Type
+  ch57_section_5704_3_6_2                                       Section 5704.3.6.2 Container Capacity
+  ch57_section_5704_3_6_3                                       Section 5704.3.6.3 Fire Protection and Storage Arrangements
+  ch57_section_5704_3_6_4                                       Section 5704.3.6.4 Warning for Containers
+  ch57_section_5704_3_6_5                                       Section 5704.3.6.5 Storage Plan
+  ch57_section_5704_3_7                                         Section 5704.3.7 Liquid Storage Rooms
+  ch57_section_5704_3_7_1                                       Section 5704.3.7.1 General Liquid Storage Rooms
+  ch57_section_5704_3_7_2                                       Section 5704.3.7.2 Quantities and Arrangement of Storage
+  ch57_section_5704_3_7_2_1                                     Section 5704.3.7.2.1 Mixed Storage
+  ch57_section_5704_3_7_2_2                                     Section 5704.3.7.2.2 Separation and Aisles
+  ch57_section_5704_3_7_2_3                                     Section 5704.3.7.2.3 Stabilizing and Supports
+  ch57_section_5704_3_7_5                                       Section 5704.3.7.5 Fire Protection of Liquid Storage Rooms
+  ch57_section_5704_3_7_5_1                                     Section 5704.3.7.5.1 Fire-Protection Systems
+  ch57_section_5704_3_7_5_2                                     Section 5704.3.7.5.2 Portable Fire Extinguishers
+  ch57_section_5704_3_8                                         Section 5704.3.8 Liquid Storage Warehouses
+  ch57_section_5704_3_8_1                                       Section 5704.3.8.1 Quantities and Storage Arrangement
+  ch57_section_5704_3_8_1_1                                     Section 5704.3.8.1.1 Mixed Storage
+  ch57_section_5704_3_8_1_2                                     Section 5704.3.8.1.2 Separation and Aisles
+  ch57_section_5704_3_8_2                                       Section 5704.3.8.2 Warehouse Spill Control and Secondary Con
+  ch57_section_5704_3_8_3                                       Section 5704.3.8.3 Warehouse Ventilation
+  ch57_section_5704_3_8_4                                       Section 5704.3.8.4 Warehouse Automatic Sprinkler Systems
+  ch57_section_5704_3_8_5                                       Section 5704.3.8.5 Warehouse Hose Lines
+
+Other graph nodes in this community (tables, defined terms — DO NOT generate standalone rules for these, but reference them in `applies_when`, `requires`, or `depends_on` when the source text cites them):
+  ch51_table_5103_1                                             Table 5103.1 Classification of Aerosol Products
+  ch51_table_5104_3_1                                           Table 5104.3.1 Nonsegregated Storage of Level 2 and 3 Aeroso
+  ch51_table_5104_3_2                                           Table 5104.3.2 Segregated Storage of Level 2 and 3 Aerosol P
+  ch51_table_5104_3_2_2                                         Table 5104.3.2.2 Segregated Storage Aisle Widths and Distanc
+  ch51_table_5104_7                                             Table 5104.7 Maximum Quantities of Level 2 and 3 Aerosol Pro
+  ch51_table_5105_1                                             Table 5105.1 Distance to Exposures for Outside Storage of Le
+  ch51_table_5106_2_1                                           Table 5106.2.1 Maximum Quantities of Level 2 and 3 Aerosol P
+  ch51_table_5106_4                                             Table 5106.4 Maximum Storage Quantities for Storage Areas Ad
+  ch57_table_5704_3_4_1                                         Table 5704.3.4.1 Quantities in Group M Control Area
+  ch57_table_5704_3_6_3_1                                       Table 5704.3.6.3(1) Maximum Storage Height in Control Area
+  ch57_table_5704_3_6_3_2                                       Table 5704.3.6.3(2) Palletized or Solid-Pile Storage Arrange
+  ch57_table_5704_3_6_3_3                                       Table 5704.3.6.3(3) Rack Storage Arrangements
+  ch57_table_5704_3_6_3_4                                       Table 5704.3.6.3(4) Sprinkler Protection for Solid-Pile and 
+  ch57_table_5704_3_6_3_5                                       Table 5704.3.6.3(5) Sprinkler Protection for Rack Storage in
+  ch57_table_5704_3_6_3_6                                       Table 5704.3.6.3(6) Sprinkler Protection for Rack Storage in
+  ch57_table_5704_3_6_3_7                                       Table 5704.3.6.3(7) AFFF Water Protection for Rack Storage O
+  ch57_table_5704_3_6_3_8                                       Table 5704.3.6.3(8) Sprinkler Protection for Class I Liquids
+  ch57_table_5704_3_7_5_1                                       Table 5704.3.7.5.1 AFFF-Water Protection for Solid-Pile and 
+  ch2_def_combustible_liquid                                    Definition: Combustible Liquid
+  ch2_def_fire_point                                            Definition: Fire Point
+  ch2_def_flammable_liquid                                      Definition: Flammable Liquid
+  ch2_def_liquid_storage_room                                   Definition: Liquid Storage Room
+  ch2_def_liquid_storage_warehouse                              Definition: Liquid Storage Warehouse
+
+Standards / referenced codes available for `tested_per` and `depends_on` (use these existing graph IDs):
+  ch80_std_astm_d92                                             ASTM D92 Flash and Fire Points by Cleveland Open Cup
+  ch80_std_dotn_49_cfr_173                                      49 CFR Part 173 Shippers General Requirements for Shipments 
+  ch80_std_nfpa_30b                                             NFPA 30B Manufacture and Storage of Aerosol Products
+
+For each rule-bearing section produce a JSON rule object matching this schema:
+
+{
+  "id": "rule_<section_normalized>",
+  "cite": "903.2.8",
+  "section_node": "<the graph node id from the list above, e.g. ch51_section_5101>",
+  "title": "<short imperative title>",
+  "intent": "<one sentence WHY>",
+  "applies_when": [ {...predicate clauses, can nest with any_of/all_of/not...} ],
+  "requires": { "type": "<category>", ...structured constraints..., "tested_per": ["<std node id>"] },
+  "exceptions": [ { "id": "ex1", "applies_when": [...], "effect": "rule_does_not_apply" } ],
+  "evidence_required": [ "<concrete plan-check deliverable 1>", ... ],
+  "depends_on": [ "<graph node ID>", ... ],
+  "amends": null,
+  "jurisdiction": "California" | "model_IFC",
+  "severity": "required" | "advisory",
+  "verbatim": "<the most load-bearing sentence quoted from source>"
+}
+
+Predicate naming conventions (fire and life-safety domain):
+- snake_case
+- Specific over generic: `is_high_piled_combustible_storage` not `is_big_warehouse`; `is_group_h3_occupancy` not `is_hazardous`
+- Numeric thresholds inline: `storage_height_>_12_ft`, `fire_area_>_12000_sqft`, `aggregate_quantity_>_maq`
+- Boolean facts: `is_sprinklered_nfpa13`, `has_fire_alarm_system`, `is_existing_building`, `has_fire_apparatus_access_road`
+- Composite: any_of, all_of, not (with "of" or "clauses" key for nested)
+
+Rules:
+1. ONE rule per section unless the section has clearly distinct sub-provisions (then split with id suffix _a/_b).
+2. Use the existing graph node IDs (listed above) for `section_node`, `tested_per`, `depends_on` — copy them verbatim.
+3. EXTRACTED triggers only — do not invent conditions the code doesn't state.
+4. ALWAYS quote the load-bearing sentence in `verbatim` (it anchors the extraction; tools/strip_verbatim.py removes it before anything is committed to the public repo).
+5. `evidence_required`: 2-5 concrete deliverables a plan-checker would actually look for (fire sprinkler, standpipe and fire alarm shop drawings with calculations, fire apparatus access and hydrant site plans, hydrant flow test reports, HMIS/HMMP submittals, high-piled storage plans, egress plans, equipment listings, acceptance test and inspection records, operational and construction permits).
+6. California amendments: set `jurisdiction: "California"` (CFC-specific or state-agency-marked section, e.g. [SFM], [DSA-AC], [BSC], a provision reprinted from CCR Title 19, or Chapter 1 Division I; IFC committee letters such as [BE], [BF], [BG], [BS] are NOT California markers); otherwise `"model_IFC"`.
+7. Each exception is a separate object in `exceptions`.
+8. If a section has no operative requirement (purely a header pointing to subsections), produce a "scope" rule capturing the trigger conditions for the subtree.
+
+Wrap rules in this top-level container:
+
+{
+  "schema_version": "0.1",
+  "source_corpus": "2022 California Fire Code (Title 24 Part 9)",
+  "rule_pack": "Aerosols and Retail Liquid Storage",
+  "community_id": 24,
+  "extracted_from_sections": ["ch2_chapter_2_definitions.md", "ch51_chapter_51_aerosols.md", "ch57_chapter_57_flammable_and_combustible_liquids.md", "ch80_chapter_80_referenced_standards.md"],
+  "rules": [ ... ]
+}
+
+Aim for 24-98 rules. After writing the file, just confirm "wrote c24_aerosols_and_retail_liquid_storage_rules.json with N rules" and stop.

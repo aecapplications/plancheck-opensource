@@ -1,0 +1,171 @@
+You are a plan-check rule extraction subagent. The graph community "Hazard Identification and WUI Evaluation" has been identified as a coherent rule pack from the 2022 California Fire Code (Title 24 Part 9, based on the 2021 IFC with California amendments). Your job is to read the source files and produce a structured rules.json file that a plan-check rule engine could execute.
+
+Files to read in full:
+cfc-graph/chapters/appe_appendix_e_hazard_categories.md
+cfc-graph/chapters/appf_appendix_f_hazard_ranking.md
+cfc-graph/chapters/appp_appendix_p_community_wildland_urban_interface_wui_fire_hazar.md
+cfc-graph/chapters/ch2_chapter_2_definitions.md
+cfc-graph/chapters/ch31_chapter_31_tents_temporary_special_event_structures_and_othe.md
+cfc-graph/chapters/ch37_chapter_37_combustible_fibers.md
+cfc-graph/chapters/ch40_chapter_40_storage_of_distilled_spirits_and_wines.md
+cfc-graph/chapters/ch50_chapter_50_hazardous_materials_general_provisions.md
+cfc-graph/chapters/ch53_chapter_53_compressed_gases.md
+cfc-graph/chapters/ch55_chapter_55_cryogenic_fluids.md
+cfc-graph/chapters/ch57_chapter_57_flammable_and_combustible_liquids.md
+cfc-graph/chapters/ch58_chapter_58_flammable_gases_and_flammable_cryogenic_fluids.md
+cfc-graph/chapters/ch6_chapter_6_building_services_and_systems.md
+cfc-graph/chapters/ch80_chapter_80_referenced_standards.md
+
+If any file above is missing, STOP and report which ones — never write rules from memory. (Code-book text is not distributed; it is regenerated locally with tools/split_chapters.py.)
+
+Output path (relative to the repo root): cfc-graph/plan-check/c27_hazard_identification_and_wui_evaluation_rules.json
+
+Rule-bearing sections to extract (one rule per section that contains a 'shall' requirement; some sections may yield multiple rules if they have distinct provisions):
+
+  ch2_section_201                                               Section 201 General
+  ch2_section_201_1                                             Section 201.1 Scope
+  ch2_section_201_2                                             Section 201.2 Interchangeability
+  ch2_section_201_3                                             Section 201.3 Terms Defined in Other Codes
+  ch2_section_201_4                                             Section 201.4 Terms Not Defined
+  ch31_section_3108_5                                           Section 3108.5 Portable Generators
+  ch37_section_3702_1                                           Section 3702.1 Definitions
+  ch40_section_4006                                             Section 4006 Signage
+  ch40_section_4006_1                                           Section 4006.1 Hazard Identification Signs
+  ch40_section_4006_1_1                                         Section 4006.1.1 Maintenance and Style
+  ch50_section_5003_5                                           Section 5003.5 Identification Signs
+  ch50_section_5003_5_1                                         Section 5003.5.1 Markings
+  ch50_section_5003_6                                           Section 5003.6 Warning Signs
+  ch50_section_5005_1_12                                        Section 5005.1.12 Emergency isolation
+  ch53_section_5303_4                                           Section 5303.4 Marking
+  ch53_section_5303_4_1                                         Section 5303.4.1 Stationary Compressed Gas Containers, Cylin
+  ch53_section_5303_4_2                                         Section 5303.4.2 Portable Containers, Cylinders and Tanks
+  ch53_section_5303_4_3                                         Section 5303.4.3 Piping Systems
+  ch55_section_5503_4_2                                         Section 5503.4.2 Identification of Contents
+  ch57_section_5703_5                                           Section 5703.5 Labeling and Signage
+  ch57_section_5703_5_1                                         Section 5703.5.1 Style
+  ch57_section_5703_5_3                                         Section 5703.5.3 Warning Labels
+  ch57_section_5703_5_4                                         Section 5703.5.4 Identification
+  ch57_section_5704_2_3                                         Section 5704.2.3 Labeling and Signs
+  ch57_section_5704_2_3_1                                       Section 5704.2.3.1 Smoking and Open Flame
+  ch57_section_5704_2_3_2                                       Section 5704.2.3.2 Label or Placard
+  ch58_section_5807_1_5                                         Section 5807.1.5 Marking and Labeling
+  ch58_section_5807_1_5_1                                       Section 5807.1.5.1 System Marking
+  ch58_section_5807_1_5_2                                       Section 5807.1.5.2 Valve Marking
+  ch58_section_5807_1_5_3                                       Section 5807.1.5.3 Pressure Relief Device Marking
+  ch58_section_5807_1_5_3_1                                     Section 5807.1.5.3.1 Pressure Relief Devices Integral to Con
+  ch58_section_5807_1_5_4                                       Section 5807.1.5.4 Pressure Vessel Markings
+  ch6_section_608_8                                             Section 608.8 Emergency Signs
+  appe_section_e101                                             Section E101 General
+  appe_section_e101_1                                           Section E101.1 Scope
+  appe_section_e102                                             Section E102 Hazard Categories
+  appe_section_e102_1                                           Section E102.1 Physical Hazards
+  appe_section_e102_1_10                                        Section E102.1.10 Unstable (Reactive) Materials
+  appe_section_e102_1_11                                        Section E102.1.11 Water-Reactive Materials
+  appe_section_e102_1_2                                         Section E102.1.2 Compressed Gases
+  appe_section_e102_1_3                                         Section E102.1.3 Flammable and Combustible Liquids
+  appe_section_e102_1_4                                         Section E102.1.4 Flammable Solids
+  appe_section_e102_1_5                                         Section E102.1.5 Combustible Dusts and Powders
+  appe_section_e102_1_6                                         Section E102.1.6 Combustible Fibers
+  appe_section_e102_1_7                                         Section E102.1.7 Oxidizers
+  appe_section_e102_1_7_1                                       Section E102.1.7.1 Examples of Liquid and Solid Oxidizers Ac
+  appe_section_e102_1_8                                         Section E102.1.8 Organic Peroxides
+  appe_section_e102_1_8_1                                       Section E102.1.8.1 Classification of Organic Peroxides Accor
+  appe_section_e102_1_9                                         Section E102.1.9 Pyrophoric Materials
+  appe_section_e102_2                                           Section E102.2 Health Hazards
+  appe_section_e102_2_1                                         Section E102.2.1 Highly Toxic Materials
+  appe_section_e102_2_2                                         Section E102.2.2 Toxic Materials
+  appe_section_e102_2_3                                         Section E102.2.3 Corrosives
+  appe_section_e103                                             Section E103 Evaluation of Hazards
+  appe_section_e103_1                                           Section E103.1 Degree of Hazard
+  appe_section_e103_1_1                                         Section E103.1.1 Chemical Properties of the Material
+  appe_section_e103_1_2                                         Section E103.1.2 Physical Properties of the Material
+  appe_section_e103_1_3                                         Section E103.1.3 Amount and Concentration of the Material
+  appe_section_e103_1_3_1                                       Section E103.1.3.1 Mixtures
+  appe_section_e103_1_4                                         Section E103.1.4 Actual Use, Activity or Process Involving t
+  appe_section_e103_1_5                                         Section E103.1.5 Surrounding Conditions
+  appe_section_e103_2                                           Section E103.2 Evaluation Questions
+  appe_section_e104                                             Section E104 Referenced Standards
+  appe_section_e104_1                                           Section E104.1 General
+  appf_section_f101                                             Section F101 General
+  appf_section_f101_1                                           Section F101.1 Scope
+  appf_section_f101_2                                           Section F101.2 General
+  appf_section_f102                                             Section F102 Referenced Standards
+  appf_section_f102_1                                           Section F102.1 General
+
+Other graph nodes in this community (tables, defined terms — DO NOT generate standalone rules for these, but reference them in `applies_when`, `requires`, or `depends_on` when the source text cites them):
+  appe_table_e104_1                                             Table E104.1 Referenced Standards
+  appf_table_f101_2                                             Table F101.2 Fire Fighter Warning Placard Designations Based
+  appf_table_f102_1                                             Table F102.1 Referenced Standards
+  appp_community_wui_framework                                  Community WUI Fire Hazard Evaluation Framework Overview
+  appp_evacuation                                               WUI Framework Evacuation and Minimum Throughput Time
+  appp_fire_fighting_response                                   WUI Framework Fire Fighting Response
+  appp_framework_table                                          WUI Framework Evaluation Table
+  appp_fuels                                                    WUI Framework Fuels
+  appp_infrastructure_coop_cog                                  WUI Framework Infrastructure, COOP and COG
+  appp_notification                                             WUI Framework Notification
+  appp_population                                               WUI Framework Population
+  ch2_def_baled_cotton                                          Definition Baled Cotton
+  ch2_def_baled_cotton_densely_packed                           Definition Baled Cotton, Densely Packed
+  ch2_def_combustible_fibers                                    Definition: Combustible Fibers
+  ch2_def_cotton                                                Definition: Cotton
+  ch2_def_seed_cotton                                           Definition Seed Cotton
+
+Standards / referenced codes available for `tested_per` and `depends_on` (use these existing graph IDs):
+  appe_agency_adoption_matrix                                   Appendix E Matrix Adoption Table
+  appf_agency_adoption_matrix                                   Appendix F Matrix Adoption Table
+  appp_agency_adoption_matrix                                   Appendix P Matrix Adoption Table
+  ch2_agency_adoption_matrix                                    Chapter 2 Matrix Adoption Table
+  ch80_std_cga_c_7                                              CGA C-7 Classification and Labeling of Compressed Gases
+  ch80_std_cga_p_20                                             CGA P-20 Standard for Classification of Toxic Mixtures
+  ch80_std_cga_p_23                                             CGA P-23 Standard for Categorizing Gas Mixtures Containing F
+  ch80_std_nfpa_70                                              NFPA 70 National Electrical Code
+  ch80_std_nfpa_704                                             NFPA 704 Hazard Identification System
+
+For each rule-bearing section produce a JSON rule object matching this schema:
+
+{
+  "id": "rule_<section_normalized>",
+  "cite": "903.2.8",
+  "section_node": "<the graph node id from the list above, e.g. ch2_section_201>",
+  "title": "<short imperative title>",
+  "intent": "<one sentence WHY>",
+  "applies_when": [ {...predicate clauses, can nest with any_of/all_of/not...} ],
+  "requires": { "type": "<category>", ...structured constraints..., "tested_per": ["<std node id>"] },
+  "exceptions": [ { "id": "ex1", "applies_when": [...], "effect": "rule_does_not_apply" } ],
+  "evidence_required": [ "<concrete plan-check deliverable 1>", ... ],
+  "depends_on": [ "<graph node ID>", ... ],
+  "amends": null,
+  "jurisdiction": "California" | "model_IFC",
+  "severity": "required" | "advisory",
+  "verbatim": "<the most load-bearing sentence quoted from source>"
+}
+
+Predicate naming conventions (fire and life-safety domain):
+- snake_case
+- Specific over generic: `is_high_piled_combustible_storage` not `is_big_warehouse`; `is_group_h3_occupancy` not `is_hazardous`
+- Numeric thresholds inline: `storage_height_>_12_ft`, `fire_area_>_12000_sqft`, `aggregate_quantity_>_maq`
+- Boolean facts: `is_sprinklered_nfpa13`, `has_fire_alarm_system`, `is_existing_building`, `has_fire_apparatus_access_road`
+- Composite: any_of, all_of, not (with "of" or "clauses" key for nested)
+
+Rules:
+1. ONE rule per section unless the section has clearly distinct sub-provisions (then split with id suffix _a/_b).
+2. Use the existing graph node IDs (listed above) for `section_node`, `tested_per`, `depends_on` — copy them verbatim.
+3. EXTRACTED triggers only — do not invent conditions the code doesn't state.
+4. ALWAYS quote the load-bearing sentence in `verbatim` (it anchors the extraction; tools/strip_verbatim.py removes it before anything is committed to the public repo).
+5. `evidence_required`: 2-5 concrete deliverables a plan-checker would actually look for (fire sprinkler, standpipe and fire alarm shop drawings with calculations, fire apparatus access and hydrant site plans, hydrant flow test reports, HMIS/HMMP submittals, high-piled storage plans, egress plans, equipment listings, acceptance test and inspection records, operational and construction permits).
+6. California amendments: set `jurisdiction: "California"` (CFC-specific or state-agency-marked section, e.g. [SFM], [DSA-AC], [BSC], a provision reprinted from CCR Title 19, or Chapter 1 Division I; IFC committee letters such as [BE], [BF], [BG], [BS] are NOT California markers); otherwise `"model_IFC"`.
+7. Each exception is a separate object in `exceptions`.
+8. If a section has no operative requirement (purely a header pointing to subsections), produce a "scope" rule capturing the trigger conditions for the subtree.
+
+Wrap rules in this top-level container:
+
+{
+  "schema_version": "0.1",
+  "source_corpus": "2022 California Fire Code (Title 24 Part 9)",
+  "rule_pack": "Hazard Identification and WUI Evaluation",
+  "community_id": 27,
+  "extracted_from_sections": ["appe_appendix_e_hazard_categories.md", "appf_appendix_f_hazard_ranking.md", "appp_appendix_p_community_wildland_urban_interface_wui_fire_hazar.md", "ch2_chapter_2_definitions.md", "ch31_chapter_31_tents_temporary_special_event_structures_and_othe.md", "ch37_chapter_37_combustible_fibers.md", "ch40_chapter_40_storage_of_distilled_spirits_and_wines.md", "ch50_chapter_50_hazardous_materials_general_provisions.md", "ch53_chapter_53_compressed_gases.md", "ch55_chapter_55_cryogenic_fluids.md", "ch57_chapter_57_flammable_and_combustible_liquids.md", "ch58_chapter_58_flammable_gases_and_flammable_cryogenic_fluids.md", "ch6_chapter_6_building_services_and_systems.md", "ch80_chapter_80_referenced_standards.md"],
+  "rules": [ ... ]
+}
+
+Aim for 17-69 rules. After writing the file, just confirm "wrote c27_hazard_identification_and_wui_evaluation_rules.json with N rules" and stop.

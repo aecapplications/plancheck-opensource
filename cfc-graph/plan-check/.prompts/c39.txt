@@ -1,0 +1,90 @@
+You are a plan-check rule extraction subagent. The graph community "Fumigation and Fogging" has been identified as a coherent rule pack from the 2022 California Fire Code (Title 24 Part 9, based on the 2021 IFC with California amendments). Your job is to read the source files and produce a structured rules.json file that a plan-check rule engine could execute.
+
+Files to read in full:
+cfc-graph/chapters/ch25_chapter_25_fruit_and_crop_ripening.md
+cfc-graph/chapters/ch26_chapter_26_fumigation_and_insecticidal_fogging.md
+
+If any file above is missing, STOP and report which ones — never write rules from memory. (Code-book text is not distributed; it is regenerated locally with tools/split_chapters.py.)
+
+Output path (relative to the repo root): cfc-graph/plan-check/c39_fumigation_and_fogging_rules.json
+
+Rule-bearing sections to extract (one rule per section that contains a 'shall' requirement; some sections may yield multiple rules if they have distinct provisions):
+
+  ch25_section_2507                                             Section 2507 Warning Signs
+  ch25_section_2507_1                                           Section 2507.1 Where Required
+  ch26_section_2601                                             Section 2601 General
+  ch26_section_2601_1                                           Section 2601.1 Scope
+  ch26_section_2601_2                                           Section 2601.2 Permits
+  ch26_section_2602                                             Section 2602 Definitions
+  ch26_section_2603                                             Section 2603 Fire Safety Requirements
+  ch26_section_2603_1                                           Section 2603.1 General
+  ch26_section_2603_2                                           Section 2603.2 Sources of Ignition
+  ch26_section_2603_2_1                                         Section 2603.2.1 Electricity
+  ch26_section_2603_2_2                                         Section 2603.2.2 Electronic Devices
+  ch26_section_2603_2_3                                         Section 2603.2.3 Duration
+  ch26_section_2603_3                                           Section 2603.3 Notification
+  ch26_section_2603_3_1                                         Section 2603.3.1 Warning Signs
+  ch26_section_2603_3_2                                         Section 2603.3.2 Breathing Apparatus
+  ch26_section_2603_3_3                                         Section 2603.3.3 Watch Personnel
+  ch26_section_2603_3_4                                         Section 2603.3.4 Evacuation During Fumigation
+  ch26_section_2603_3_5                                         Section 2603.3.5 Evacuation During Insecticidal Fogging Oper
+  ch26_section_2603_4                                           Section 2603.4 Insecticidal Fogging Liquids
+  ch26_section_2603_5                                           Section 2603.5 Sealing of Buildings, Structures and Spaces
+  ch26_section_2603_5_1                                         Section 2603.5.1 Maintenance of Openings
+  ch26_section_2603_6                                           Section 2603.6 Venting and Cleanup
+  ch26_section_2603_7                                           Section 2603.7 Flammable Fumigants Restricted
+
+Other graph nodes in this community (tables, defined terms — DO NOT generate standalone rules for these, but reference them in `applies_when`, `requires`, or `depends_on` when the source text cites them):
+  (none)
+
+Standards / referenced codes available for `tested_per` and `depends_on` (use these existing graph IDs):
+  ch26_agency_adoption_matrix                                   Chapter 26 Agency Adoption Matrix
+
+For each rule-bearing section produce a JSON rule object matching this schema:
+
+{
+  "id": "rule_<section_normalized>",
+  "cite": "903.2.8",
+  "section_node": "<the graph node id from the list above, e.g. ch25_section_2507>",
+  "title": "<short imperative title>",
+  "intent": "<one sentence WHY>",
+  "applies_when": [ {...predicate clauses, can nest with any_of/all_of/not...} ],
+  "requires": { "type": "<category>", ...structured constraints..., "tested_per": ["<std node id>"] },
+  "exceptions": [ { "id": "ex1", "applies_when": [...], "effect": "rule_does_not_apply" } ],
+  "evidence_required": [ "<concrete plan-check deliverable 1>", ... ],
+  "depends_on": [ "<graph node ID>", ... ],
+  "amends": null,
+  "jurisdiction": "California" | "model_IFC",
+  "severity": "required" | "advisory",
+  "verbatim": "<the most load-bearing sentence quoted from source>"
+}
+
+Predicate naming conventions (fire and life-safety domain):
+- snake_case
+- Specific over generic: `is_high_piled_combustible_storage` not `is_big_warehouse`; `is_group_h3_occupancy` not `is_hazardous`
+- Numeric thresholds inline: `storage_height_>_12_ft`, `fire_area_>_12000_sqft`, `aggregate_quantity_>_maq`
+- Boolean facts: `is_sprinklered_nfpa13`, `has_fire_alarm_system`, `is_existing_building`, `has_fire_apparatus_access_road`
+- Composite: any_of, all_of, not (with "of" or "clauses" key for nested)
+
+Rules:
+1. ONE rule per section unless the section has clearly distinct sub-provisions (then split with id suffix _a/_b).
+2. Use the existing graph node IDs (listed above) for `section_node`, `tested_per`, `depends_on` — copy them verbatim.
+3. EXTRACTED triggers only — do not invent conditions the code doesn't state.
+4. ALWAYS quote the load-bearing sentence in `verbatim` (it anchors the extraction; tools/strip_verbatim.py removes it before anything is committed to the public repo).
+5. `evidence_required`: 2-5 concrete deliverables a plan-checker would actually look for (fire sprinkler, standpipe and fire alarm shop drawings with calculations, fire apparatus access and hydrant site plans, hydrant flow test reports, HMIS/HMMP submittals, high-piled storage plans, egress plans, equipment listings, acceptance test and inspection records, operational and construction permits).
+6. California amendments: set `jurisdiction: "California"` (CFC-specific or state-agency-marked section, e.g. [SFM], [DSA-AC], [BSC], a provision reprinted from CCR Title 19, or Chapter 1 Division I; IFC committee letters such as [BE], [BF], [BG], [BS] are NOT California markers); otherwise `"model_IFC"`.
+7. Each exception is a separate object in `exceptions`.
+8. If a section has no operative requirement (purely a header pointing to subsections), produce a "scope" rule capturing the trigger conditions for the subtree.
+
+Wrap rules in this top-level container:
+
+{
+  "schema_version": "0.1",
+  "source_corpus": "2022 California Fire Code (Title 24 Part 9)",
+  "rule_pack": "Fumigation and Fogging",
+  "community_id": 39,
+  "extracted_from_sections": ["ch25_chapter_25_fruit_and_crop_ripening.md", "ch26_chapter_26_fumigation_and_insecticidal_fogging.md"],
+  "rules": [ ... ]
+}
+
+Aim for 8-23 rules. After writing the file, just confirm "wrote c39_fumigation_and_fogging_rules.json with N rules" and stop.

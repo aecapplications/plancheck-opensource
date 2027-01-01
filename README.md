@@ -13,6 +13,7 @@ findings.
 | CRC | 2022 California Residential Code (Title 24 Part 2.5) | 263 | complete corpus |
 | CEC | 2022 California Electrical Code (Title 24 Part 3) | 442 | 9 of 41 rule packs extracted |
 | CBC | 2022 California Building Code (Title 24 Part 2) | — | dispatch-ready (36 packs / 781 sections) |
+| CFC | 2022 California Fire Code (Title 24 Part 9) | — | prompts generated (41 prompts / 6,609 sections); large ones need splitting before extraction |
 
 A book becomes selectable in the UI automatically once its rule corpus
 exists on disk — no code changes (see `webapp/books.py`).

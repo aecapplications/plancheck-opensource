@@ -1,0 +1,687 @@
+You are a plan-check rule extraction subagent. The graph community "Means of Egress and Existing High-Rise" has been identified as a coherent rule pack from the 2022 California Fire Code (Title 24 Part 9, based on the 2021 IFC with California amendments). Your job is to read the source files and produce a structured rules.json file that a plan-check rule engine could execute.
+
+Files to read in full:
+cfc-graph/chapters/appch4_appendix_chapter_4_special_detailed_requirements_based_on_us.md
+cfc-graph/chapters/appk_appendix_k_construction_requirements_for_existing_ambulatory.md
+cfc-graph/chapters/appn_appendix_n_indoor_trade_shows_and_exhibitions.md
+cfc-graph/chapters/ch10_chapter_10_means_of_egress.md
+cfc-graph/chapters/ch11_chapter_11_construction_requirements_for_existing_buildings.md
+cfc-graph/chapters/ch12_chapter_12_energy_systems.md
+cfc-graph/chapters/ch1_chapter_1_scope_and_administration.md
+cfc-graph/chapters/ch23_chapter_23_motor_fuel_dispensing_facilities_and_repair_garag.md
+cfc-graph/chapters/ch2_chapter_2_definitions.md
+cfc-graph/chapters/ch31_chapter_31_tents_temporary_special_event_structures_and_othe.md
+cfc-graph/chapters/ch37_chapter_37_combustible_fibers.md
+cfc-graph/chapters/ch48_chapter_48_motion_picture_and_television_production_studio_s.md
+cfc-graph/chapters/ch50_chapter_50_hazardous_materials_general_provisions.md
+cfc-graph/chapters/ch53_chapter_53_compressed_gases.md
+cfc-graph/chapters/ch57_chapter_57_flammable_and_combustible_liquids.md
+cfc-graph/chapters/ch58_chapter_58_flammable_gases_and_flammable_cryogenic_fluids.md
+cfc-graph/chapters/ch59_chapter_59_flammable_solids.md
+cfc-graph/chapters/ch5_chapter_5_fire_service_features.md
+cfc-graph/chapters/ch60_chapter_60_highly_toxic_and_toxic_materials.md
+cfc-graph/chapters/ch62_chapter_62_organic_peroxides.md
+cfc-graph/chapters/ch65_chapter_65_pyroxylin_cellulose_nitrate_plastics.md
+cfc-graph/chapters/ch6_chapter_6_building_services_and_systems.md
+cfc-graph/chapters/ch7_chapter_7_fire_and_smoke_protection_features.md
+cfc-graph/chapters/ch80_chapter_80_referenced_standards.md
+cfc-graph/chapters/ch8_chapter_8_interior_finish_decorative_materials_and_furnishin.md
+cfc-graph/chapters/ch9_chapter_9_fire_protection_and_life_safety_systems.md
+
+If any file above is missing, STOP and report which ones — never write rules from memory. (Code-book text is not distributed; it is regenerated locally with tools/split_chapters.py.)
+
+Output path (relative to the repo root): cfc-graph/plan-check/c00_means_of_egress_and_existing_high_rise_rules.json
+
+Rule-bearing sections to extract (one rule per section that contains a 'shall' requirement; some sections may yield multiple rules if they have distinct provisions):
+
+  ch1_section_1_1_7_3                                           Section 1.1.7.3 Conflicts
+  ch1_section_1_1_7_3_1                                         Section 1.1.7.3.1 Detached one- and two-family dwellings cod
+  ch10_section_1001                                             Section 1001 Administration
+  ch10_section_1001_1                                           Section 1001.1 General
+  ch10_section_1001_2                                           Section 1001.2 Minimum Requirements
+  ch10_section_1003                                             Section 1003 General Means of Egress
+  ch10_section_1003_1                                           Section 1003.1 Applicability
+  ch10_section_1003_2                                           Section 1003.2 Ceiling Height
+  ch10_section_1003_3                                           Section 1003.3 Protruding Objects
+  ch10_section_1003_3_1                                         Section 1003.3.1 Headroom
+  ch10_section_1003_3_2                                         Section 1003.3.2 Post-Mounted Objects
+  ch10_section_1003_3_3                                         Section 1003.3.3 Horizontal Projections
+  ch10_section_1003_3_3_1                                       Section 1003.3.3.1 Horizontal Projections for Group I-2 and 
+  ch10_section_1003_3_4                                         Section 1003.3.4 Clear Width
+  ch10_section_1003_4                                           Section 1003.4 Slip-Resistant Surface
+  ch10_section_1003_5                                           Section 1003.5 Elevation Change
+  ch10_section_1003_6                                           Section 1003.6 Means of Egress Continuity
+  ch10_section_1003_7                                           Section 1003.7 Elevators, Escalators and Moving Walks
+  ch10_section_1004                                             Section 1004 Occupant Load
+  ch10_section_1004_3                                           Section 1004.3 Multiple-Function Occupant Load
+  ch10_section_1004_4                                           Section 1004.4 Multiple Occupancies
+  ch10_section_1004_5                                           Section 1004.5 Areas Without Fixed Seating
+  ch10_section_1004_5_1                                         Section 1004.5.1 Increased Occupant Load
+  ch10_section_1004_6                                           Section 1004.6 Fixed Seating
+  ch10_section_1004_7                                           Section 1004.7 Outdoor Areas
+  ch10_section_1004_8                                           Section 1004.8 Concentrated Business Use Areas
+  ch10_section_1005_1                                           Section 1005.1 General
+  ch10_section_1005_7                                           Section 1005.7 Encroachment
+  ch10_section_1005_7_1                                         Section 1005.7.1 Doors
+  ch10_section_1005_7_2                                         Section 1005.7.2 Other Projections
+  ch10_section_1005_7_3                                         Section 1005.7.3 Protruding Objects
+  ch10_section_1009                                             Section 1009 Accessible Means of Egress
+  ch10_section_1009_10                                          Section 1009.10 Directional Signage
+  ch10_section_1009_11                                          Section 1009.11 Instructions
+  ch10_section_1009_12                                          Section 1009.12 Alarms and Emergency Warning Systems and Two
+  ch10_section_1009_2                                           Section 1009.2 Continuity and Components
+  ch10_section_1009_2_1                                         Section 1009.2.1 Elevators Required
+  ch10_section_1009_3                                           Section 1009.3 Stairways
+  ch10_section_1009_3_1                                         Section 1009.3.1 Exit Access Stairways
+  ch10_section_1009_3_2                                         Section 1009.3.2 Stairway Width
+  ch10_section_1009_3_3                                         Section 1009.3.3 Area of Refuge
+  ch10_section_1009_4                                           Section 1009.4 Elevators
+  ch10_section_1009_4_1                                         Section 1009.4.1 Standby Power
+  ch10_section_1009_4_2                                         Section 1009.4.2 Area of Refuge
+  ch10_section_1009_5                                           Section 1009.5 Platform Lifts
+  ch10_section_1009_6                                           Section 1009.6 Areas of Refuge
+  ch10_section_1009_6_2                                         Section 1009.6.2 Stairway or Elevator Access
+  ch10_section_1009_6_3                                         Section 1009.6.3 Size
+  ch10_section_1009_6_4                                         Section 1009.6.4 Separation
+  ch10_section_1009_6_5                                         Section 1009.6.5 Two-Way Communication
+  ch10_section_1009_7                                           Section 1009.7 Exterior Areas for Assisted Rescue
+  ch10_section_1009_7_1                                         Section 1009.7.1 Size
+  ch10_section_1009_7_2                                         Section 1009.7.2 Separation
+  ch10_section_1009_7_3                                         Section 1009.7.3 Openness
+  ch10_section_1009_7_4                                         Section 1009.7.4 Stairways
+  ch10_section_1009_8                                           Section 1009.8 Two-Way Communication
+  ch10_section_1009_8_1                                         Section 1009.8.1 System Requirements
+  ch10_section_1009_8_2                                         Section 1009.8.2 Directions
+  ch10_section_1009_9                                           Section 1009.9 Signage
+  ch10_section_1011                                             Section 1011 Stairways
+  ch10_section_1011_1                                           Section 1011.1 General
+  ch10_section_1011_10                                          Section 1011.10 Spiral Stairways
+  ch10_section_1011_11                                          Section 1011.11 Handrails
+  ch10_section_1011_12                                          Section 1011.12 Stairway to Roof
+  ch10_section_1011_12_1                                        Section 1011.12.1 Stairway to Elevator Equipment
+  ch10_section_1011_12_2                                        Section 1011.12.2 Roof Access
+  ch10_section_1011_13                                          Section 1011.13 Guards
+  ch10_section_1011_14                                          Section 1011.14 Alternating Tread Devices
+  ch10_section_1011_14_1                                        Section 1011.14.1 Handrails of Alternating Tread Devices
+  ch10_section_1011_14_2                                        Section 1011.14.2 Treads of Alternating Tread Devices
+  ch10_section_1011_15                                          Section 1011.15 Ship's Ladders
+  ch10_section_1011_15_1                                        Section 1011.15.1 Handrails of Ship's Ladders
+  ch10_section_1011_15_2                                        Section 1011.15.2 Treads of Ship's Ladders
+  ch10_section_1011_16                                          Section 1011.16 Ladders
+  ch10_section_1011_2                                           Section 1011.2 Width and Capacity
+  ch10_section_1011_3                                           Section 1011.3 Headroom
+  ch10_section_1011_4                                           Section 1011.4 Walkline
+  ch10_section_1011_5                                           Section 1011.5 Stair Treads and Risers
+  ch10_section_1011_5_1                                         Section 1011.5.1 Dimension Reference Surfaces
+  ch10_section_1011_5_2                                         Section 1011.5.2 Riser Height and Tread Depth
+  ch10_section_1011_5_3                                         Section 1011.5.3 Winder Treads
+  ch10_section_1011_5_4                                         Section 1011.5.4 Dimensional Uniformity
+  ch10_section_1011_5_4_1                                       Section 1011.5.4.1 Nonuniform Height Risers
+  ch10_section_1011_5_5                                         Section 1011.5.5 Nosing and Riser Profile
+  ch10_section_1011_5_5_1                                       Section 1011.5.5.1 Nosing Projection Size
+  ch10_section_1011_5_5_2                                       Section 1011.5.5.2 Nosing Projection Uniformity
+  ch10_section_1011_5_5_3                                       Section 1011.5.5.3 Solid Risers
+  ch10_section_1011_6                                           Section 1011.6 Stairway Landings
+  ch10_section_1011_7                                           Section 1011.7 Stairway Construction
+  ch10_section_1011_7_1                                         Section 1011.7.1 Stairway Walking Surface
+  ch10_section_1011_7_2                                         Section 1011.7.2 Outdoor Conditions
+  ch10_section_1011_7_3                                         Section 1011.7.3 Enclosures Under Interior Stairways
+  ch10_section_1011_7_4                                         Section 1011.7.4 Enclosures Under Exterior Stairways
+  ch10_section_1011_8                                           Section 1011.8 Vertical Rise
+  ch10_section_1011_9                                           Section 1011.9 Curved Stairways
+  ch10_section_1012                                             Section 1012 Ramps
+  ch10_section_1012_1                                           Section 1012.1 Scope
+  ch10_section_1012_10                                          Section 1012.10 Edge Protection
+  ch10_section_1012_10_1                                        Section 1012.10.1 Curb, Rail, Wall or Barrier
+  ch10_section_1012_10_2                                        Section 1012.10.2 Extended Floor or Ground Surface
+  ch10_section_1012_2                                           Section 1012.2 Slope
+  ch10_section_1012_3                                           Section 1012.3 Cross Slope
+  ch10_section_1012_4                                           Section 1012.4 Vertical Rise
+  ch10_section_1012_5                                           Section 1012.5 Minimum Dimensions
+  ch10_section_1012_5_1                                         Section 1012.5.1 Width and Capacity
+  ch10_section_1012_5_2                                         Section 1012.5.2 Ramp Headroom
+  ch10_section_1012_5_3                                         Section 1012.5.3 Restrictions
+  ch10_section_1012_6                                           Section 1012.6 Landings
+  ch10_section_1012_6_1                                         Section 1012.6.1 Slope
+  ch10_section_1012_6_2                                         Section 1012.6.2 Width
+  ch10_section_1012_6_3                                         Section 1012.6.3 Length
+  ch10_section_1012_6_4                                         Section 1012.6.4 Change in Direction
+  ch10_section_1012_6_5                                         Section 1012.6.5 Doorways
+  ch10_section_1012_7                                           Section 1012.7 Ramp Construction
+  ch10_section_1012_7_1                                         Section 1012.7.1 Ramp Surface
+  ch10_section_1012_7_2                                         Section 1012.7.2 Outdoor Conditions
+  ch10_section_1012_8                                           Section 1012.8 Handrails
+  ch10_section_1012_9                                           Section 1012.9 Guards
+  ch10_section_1013                                             Section 1013 Exit Signs
+  ch10_section_1013_1                                           Section 1013.1 Where Required
+  ch10_section_1013_2                                           Section 1013.2 Low-Level Exit Signs in Group R-1
+  ch10_section_1013_3                                           Section 1013.3 Illumination
+  ch10_section_1013_4                                           Section 1013.4 Raised Characters and Braille
+  ch10_section_1013_6                                           Section 1013.6 Externally Illuminated Exit Signs
+  ch10_section_1013_6_1                                         Section 1013.6.1 Graphics
+  ch10_section_1013_6_2                                         Section 1013.6.2 Exit Sign Illumination
+  ch10_section_1013_6_3                                         Section 1013.6.3 Power Source
+  ch10_section_1013_7                                           Section 1013.7 Floor-Level Exit Signs
+  ch10_section_1013_8                                           Section 1013.8 Path Marking
+  ch10_section_1014                                             Section 1014 Handrails
+  ch10_section_1014_1                                           Section 1014.1 Where Required
+  ch10_section_1014_2                                           Section 1014.2 Height
+  ch10_section_1014_3                                           Section 1014.3 Handrail Graspability
+  ch10_section_1014_3_1                                         Section 1014.3.1 Type I
+  ch10_section_1014_3_2                                         Section 1014.3.2 Type II
+  ch10_section_1014_4                                           Section 1014.4 Continuity
+  ch10_section_1014_5                                           Section 1014.5 Fittings
+  ch10_section_1014_6                                           Section 1014.6 Handrail Extensions
+  ch10_section_1014_7                                           Section 1014.7 Clearance
+  ch10_section_1014_8                                           Section 1014.8 Projections
+  ch10_section_1014_9                                           Section 1014.9 Intermediate Handrails
+  ch10_section_1015                                             Section 1015 Guards
+  ch10_section_1015_1                                           Section 1015.1 General
+  ch10_section_1015_2                                           Section 1015.2 Where Required
+  ch10_section_1015_2_1                                         Section 1015.2.1 Glazing
+  ch10_section_1015_3                                           Section 1015.3 Height
+  ch10_section_1015_4                                           Section 1015.4 Opening Limitations
+  ch10_section_1015_5                                           Section 1015.5 Screen Porches
+  ch10_section_1015_6                                           Section 1015.6 Mechanical Equipment, Systems and Devices
+  ch10_section_1015_7                                           Section 1015.7 Roof Access
+  ch10_section_1015_8                                           Section 1015.8 Window Openings
+  ch10_section_1015_8_1                                         Section 1015.8.1 Window Opening Control Devices
+  ch10_section_1016                                             Section 1016 Exit Access
+  ch10_section_1016_1                                           Section 1016.1 General
+  ch10_section_1016_2                                           Section 1016.2 Egress Through Intervening Spaces
+  ch10_section_1016_2_1                                         Section 1016.2.1 Multiple Tenants
+  ch10_section_1017_2_1                                         Section 1017.2.1 Exterior Egress Balcony Increase
+  ch10_section_1018                                             Section 1018 Aisles
+  ch10_section_1018_1                                           Section 1018.1 General
+  ch10_section_1018_2                                           Section 1018.2 Aisles in Assembly Spaces
+  ch10_section_1018_3                                           Section 1018.3 Aisles in Groups B and M
+  ch10_section_1018_4                                           Section 1018.4 Aisle Accessways in Group M
+  ch10_section_1018_5                                           Section 1018.5 Aisles in Other Than Assembly Spaces and Grou
+  ch10_section_1019                                             Section 1019 Exit Access Stairways and Ramps
+  ch10_section_1019_1                                           Section 1019.1 General
+  ch10_section_1019_2                                           Section 1019.2 All Occupancies
+  ch10_section_1019_3                                           Section 1019.3 Exit Access Stairways Allowed
+  ch10_section_1019_4                                           Section 1019.4 Exit Access Stairways Enclosure
+  ch10_section_1020                                             Section 1020 Corridors
+  ch10_section_1020_1                                           Section 1020.1 General
+  ch10_section_1020_2                                           Section 1020.2 Construction
+  ch10_section_1020_2_1                                         Section 1020.2.1 Hoistway Opening Protection
+  ch10_section_1020_3                                           Section 1020.3 Corridor Width and Capacity
+  ch10_section_1020_4                                           Section 1020.4 Obstruction
+  ch10_section_1020_5                                           Section 1020.5 Dead Ends
+  ch10_section_1020_6                                           Section 1020.6 Air Movement in Corridors
+  ch10_section_1020_6_1                                         Section 1020.6.1 Corridor Ceiling
+  ch10_section_1020_7                                           Section 1020.7 Corridor Continuity
+  ch10_section_1021                                             Section 1021 Egress Balconies
+  ch10_section_1021_1                                           Section 1021.1 General
+  ch10_section_1021_2                                           Section 1021.2 Wall Separation
+  ch10_section_1021_3                                           Section 1021.3 Openness
+  ch10_section_1021_4                                           Section 1021.4 Location
+  ch10_section_1022                                             Section 1022 Exits
+  ch10_section_1022_1                                           Section 1022.1 General
+  ch10_section_1022_3                                           Section 1022.3 Basement Exits in Group I-2 Occupancies
+  ch10_section_1023                                             Section 1023 Interior Exit Stairways and Ramps
+  ch10_section_1023_1                                           Section 1023.1 General
+  ch10_section_1023_10                                          Section 1023.10 Elevator Lobby Identification Signs
+  ch10_section_1023_11                                          Section 1023.11 Tactile Floor-Level Signs
+  ch10_section_1023_12                                          Section 1023.12 Smokeproof Enclosures
+  ch10_section_1023_12_1                                        Section 1023.12.1 Termination and Extension
+  ch10_section_1023_12_2                                        Section 1023.12.2 Enclosure Access
+  ch10_section_1023_13                                          Section 1023.13 Standpipes
+  ch10_section_1023_2                                           Section 1023.2 Construction
+  ch10_section_1023_3                                           Section 1023.3 Termination
+  ch10_section_1023_3_1                                         Section 1023.3.1 Extension
+  ch10_section_1023_4                                           Section 1023.4 Openings
+  ch10_section_1023_5                                           Section 1023.5 Penetrations
+  ch10_section_1023_6                                           Section 1023.6 Ventilation
+  ch10_section_1023_7                                           Section 1023.7 Interior Exit Stairway and Ramp Exterior Wall
+  ch10_section_1023_8                                           Section 1023.8 Barriers at Level of Exit Discharge
+  ch10_section_1023_9                                           Section 1023.9 Stairway Identification Signs
+  ch10_section_1023_9_1                                         Section 1023.9.1 Signage Requirements
+  ch10_section_1024                                             Section 1024 Exit Passageways
+  ch10_section_1024_1                                           Section 1024.1 General
+  ch10_section_1024_2                                           Section 1024.2 Width and Capacity
+  ch10_section_1024_3                                           Section 1024.3 Construction
+  ch10_section_1024_4                                           Section 1024.4 Termination
+  ch10_section_1024_5                                           Section 1024.5 Openings
+  ch10_section_1024_6                                           Section 1024.6 Penetrations
+  ch10_section_1024_7                                           Section 1024.7 Ventilation
+  ch10_section_1024_8                                           Section 1024.8 Exit Passageway Exterior Walls
+  ch10_section_1024_9                                           Section 1024.9 Standpipes
+  ch10_section_1025_1                                           Section 1025.1 General
+  ch10_section_1026                                             Section 1026 Horizontal Exits
+  ch10_section_1026_1                                           Section 1026.1 General
+  ch10_section_1026_2                                           Section 1026.2 Separation
+  ch10_section_1026_3                                           Section 1026.3 Opening Protectives
+  ch10_section_1026_4                                           Section 1026.4 Refuge Area
+  ch10_section_1026_4_1                                         Section 1026.4.1 Capacity
+  ch10_section_1026_4_2                                         Section 1026.4.2 Number of Exits
+  ch10_section_1026_5                                           Section 1026.5 Standpipes
+  ch10_section_1027                                             Section 1027 Exterior Exit Stairways and Ramps
+  ch10_section_1027_1                                           Section 1027.1 General
+  ch10_section_1027_2                                           Section 1027.2 Use in a Means of Egress
+  ch10_section_1027_3                                           Section 1027.3 Open Side
+  ch10_section_1027_4                                           Section 1027.4 Side Yards
+  ch10_section_1027_5                                           Section 1027.5 Location
+  ch10_section_1027_6                                           Section 1027.6 Exterior Exit Stairway and Ramp Protection
+  ch10_section_1028                                             Section 1028 Exit Discharge
+  ch10_section_1028_1                                           Section 1028.1 General
+  ch10_section_1028_2                                           Section 1028.2 Exit Discharge Components
+  ch10_section_1028_3                                           Section 1028.3 Exit Discharge Width or Capacity
+  ch10_section_1028_4                                           Section 1028.4 Exit Discharge Components
+  ch10_section_1029                                             Section 1029 Egress Courts
+  ch10_section_1029_1                                           Section 1029.1 General
+  ch10_section_1029_2                                           Section 1029.2 Width or Capacity
+  ch10_section_1029_3                                           Section 1029.3 Construction and Openings
+  ch10_section_1030_1                                           Section 1030.1 General
+  ch10_section_1030_1_1                                         Section 1030.1.1 Bleachers
+  ch10_section_1030_12                                          Section 1030.12 Construction
+  ch10_section_1030_12_1                                        Section 1030.12.1 Walking Surface
+  ch10_section_1030_12_2                                        Section 1030.12.2 Outdoor Conditions
+  ch10_section_1030_14_1                                        Section 1030.14.1 Ramped Aisles
+  ch10_section_1030_14_1_1                                      Section 1030.14.1.1 Cross Slope
+  ch10_section_1030_14_1_2                                      Section 1030.14.1.2 Landings
+  ch10_section_1030_14_1_3                                      Section 1030.14.1.3 Edge Protection
+  ch10_section_1030_14_2                                        Section 1030.14.2 Assembly Stepped Aisle Riser and Tread
+  ch10_section_1030_14_2_1                                      Section 1030.14.2.1 Treads
+  ch10_section_1030_14_2_3                                      Section 1030.14.2.3 Tread Contrasting Marking Stripe
+  ch10_section_1030_14_2_4                                      Section 1030.14.2.4 Nosing and Profile
+  ch10_section_1030_16                                          Section 1030.16 Assembly Handrails
+  ch10_section_1030_16_1                                        Section 1030.16.1 Assembly Handrail Continuity
+  ch10_section_1030_16_2                                        Section 1030.16.2 Handrail Termination
+  ch10_section_1030_16_3                                        Section 1030.16.3 Mid-Aisle Termination
+  ch10_section_1030_16_4                                        Section 1030.16.4 Rails
+  ch10_section_1030_17                                          Section 1030.17 Assembly Guards
+  ch10_section_1030_17_1                                        Section 1030.17.1 Perimeter Guards
+  ch10_section_1030_17_2                                        Section 1030.17.2 Cross Aisles
+  ch10_section_1030_17_3                                        Section 1030.17.3 Sightline-Constrained Guard Heights
+  ch10_section_1030_17_4                                        Section 1030.17.4 Guards at the End of Aisles
+  ch10_section_1031                                             Section 1031 Emergency Escape and Rescue
+  ch10_section_1031_1                                           Section 1031.1 General
+  ch10_section_1031_3                                           Section 1031.3 Emergency Escape and Rescue Openings
+  ch10_section_1031_3_1                                         Section 1031.3.1 Minimum Net Clear Opening Area
+  ch10_section_1031_3_2                                         Section 1031.3.2 Minimum Dimensions
+  ch10_section_1031_3_3                                         Section 1031.3.3 Maximum Height from Floor
+  ch10_section_1031_4                                           Section 1031.4 Emergency Escape and Rescue Doors
+  ch10_section_1031_5                                           Section 1031.5 Area Wells
+  ch10_section_1031_5_1                                         Section 1031.5.1 Minimum Size
+  ch10_section_1031_5_2                                         Section 1031.5.2 Ladders or Steps
+  ch10_section_1031_5_2_1                                       Section 1031.5.2.1 Ladders
+  ch10_section_1031_5_2_2                                       Section 1031.5.2.2 Steps
+  ch10_section_1031_5_3                                         Section 1031.5.3 Drainage
+  ch10_section_1031_6                                           Section 1031.6 Bars, Grilles, Covers and Screens
+  ch10_section_1032                                             Section 1032 Maintenance of the Means of Egress
+  ch10_section_1032_1                                           Section 1032.1 General
+  ch10_section_1032_10                                          Section 1032.10 Emergency Lighting Equipment Inspection and 
+  ch10_section_1032_10_1                                        Section 1032.10.1 Activation Test
+  ch10_section_1032_10_2                                        Section 1032.10.2 Power Test
+  ch10_section_1032_3                                           Section 1032.3 Obstructions
+  ch10_section_1032_3_1                                         Section 1032.3.1 Group I-2
+  ch10_section_1032_4                                           Section 1032.4 Exit Signs
+  ch10_section_1032_5                                           Section 1032.5 Nonexit Identification
+  ch10_section_1032_6                                           Section 1032.6 Finishes, Furnishings and Decorations
+  ch10_section_1032_7                                           Section 1032.7 Emergency Escape and Rescue Openings
+  ch10_section_1032_8                                           Section 1032.8 Inspection, Testing and Maintenance
+  ch10_section_1032_9                                           Section 1032.9 Floor Identification Signs
+  ch11_section_1103_7_8                                         Section 1103.7.8 Existing Group R-1 and R-2 High-Rise Buildi
+  ch11_section_1103_7_8_1                                       Section 1103.7.8.1 General
+  ch11_section_1103_7_8_2                                       Section 1103.7.8.2 Installation
+  ch11_section_1103_7_9_1                                       Section 1103.7.9.1 Fire Alarm System
+  ch11_section_1104_2                                           Section 1104.2 Elevators, Escalators and Moving Walks
+  ch11_section_1104_22                                          Section 1104.22 Exterior Stairway Protection
+  ch11_section_1104_24                                          Section 1104.24 Floor Identification Signs (Existing)
+  ch11_section_1113                                             Section 1113 Existing Group R-1 and Group R-2 Occupancies
+  ch11_section_1113_1                                           Section 1113.1 Scope
+  ch11_section_1113_1_1                                         Section 1113.1.1 Application
+  ch11_section_1113_10                                          Section 1113.10 Separation of Occupancies
+  ch11_section_1113_11                                          Section 1113.11 Equivalent Protection
+  ch11_section_1113_12                                          Section 1113.12 Fire Alarms
+  ch11_section_1113_12_1                                        Section 1113.12.1 General
+  ch11_section_1113_12_2                                        Section 1113.12.2 Installation
+  ch11_section_1113_13                                          Section 1113.13 Existing Group R Occupancy High-Rise Buildin
+  ch11_section_1113_13_1                                        Section 1113.13.1 General
+  ch11_section_1113_13_2                                        Section 1113.13.2 Corridor Openings
+  ch11_section_1113_13_3                                        Section 1113.13.3 Fire Alarm Systems
+  ch11_section_1113_13_3_1                                      Section 1113.13.3.1 General
+  ch11_section_1113_13_3_2                                      Section 1113.13.3.2 Installation
+  ch11_section_1113_13_3_3                                      Section 1113.13.3.3 Fire-Extinguishing Systems
+  ch11_section_1113_2                                           Section 1113.2 Number of Exits
+  ch11_section_1113_3                                           Section 1113.3 Stair Construction
+  ch11_section_1113_4                                           Section 1113.4 Interior Stairways
+  ch11_section_1113_5                                           Section 1113.5 Exterior Stairways
+  ch11_section_1113_6                                           Section 1113.6 Fire Escapes, Exit Ladder Devices
+  ch11_section_1113_6_1                                         Section 1113.6.1 Exit Ladder Devices
+  ch11_section_1113_6_1_1                                       Section 1113.6.1.1 Scope
+  ch11_section_1113_6_1_2                                       Section 1113.6.1.2 Instructions
+  ch11_section_1113_6_1_3                                       Section 1113.6.1.3 General Design
+  ch11_section_1113_6_1_4                                       Section 1113.6.1.4 Performance
+  ch11_section_1113_6_1_4_1                                     Section 1113.6.1.4.1 Exit Ladder Device Design Load
+  ch11_section_1113_6_1_4_2                                     Section 1113.6.1.4.2 Retractable Exit Ladder Device Load
+  ch11_section_1113_6_1_5                                       Section 1113.6.1.5 Rung-Strength Test
+  ch11_section_1113_6_1_6                                       Section 1113.6.1.6 Rung-to-Side-Rail Shear Test
+  ch11_section_1113_6_1_7                                       Section 1113.6.1.7 Release Mechanism Test
+  ch11_section_1113_6_1_8                                       Section 1113.6.1.8 Low Temperature Operation Test
+  ch11_section_1113_7                                           Section 1113.7 Doors and Openings
+  ch11_section_1113_8                                           Section 1113.8 Exit Signs
+  ch11_section_1113_9                                           Section 1113.9 Enclosure of Vertical Openings
+  ch11_section_1114                                             Section 1114 Existing High-Rise Buildings
+  ch11_section_1114_1                                           Section 1114.1 Scope and Definition
+  ch11_section_1114_10                                          Section 1114.10 Protection of Exterior Openings
+  ch11_section_1114_11                                          Section 1114.11 Locking of Stairway Doors
+  ch11_section_1114_12                                          Section 1114.12 Enclosures
+  ch11_section_1114_13                                          Section 1114.13 Opening Protection
+  ch11_section_1114_14                                          Section 1114.14 Fire Alarm System
+  ch11_section_1114_15                                          Section 1114.15 Existing Systems
+  ch11_section_1114_16                                          Section 1114.16 Annunciation
+  ch11_section_1114_17                                          Section 1114.17 Monitoring
+  ch11_section_1114_18                                          Section 1114.18 Systems Interconnection
+  ch11_section_1114_19                                          Section 1114.19 Manual Fire Alarm Boxes
+  ch11_section_1114_2                                           Section 1114.2 Compliance Data
+  ch11_section_1114_20                                          Section 1114.20 Emergency Voice/Alarm Communication System
+  ch11_section_1114_21                                          Section 1114.21 Fire Department System
+  ch11_section_1114_22                                          Section 1114.22 Interior Wall and Ceiling Finish
+  ch11_section_1114_23                                          Section 1114.23 Ventilation
+  ch11_section_1114_25                                          Section 1114.25 Elevator Recall Smoke Detection
+  ch11_section_1114_26                                          Section 1114.26 Exit Signs and Illumination
+  ch11_section_1114_3                                           Section 1114.3 Continued Use
+  ch11_section_1114_4                                           Section 1114.4 Alternate Protection
+  ch11_section_1114_5                                           Section 1114.5 Basic Provisions
+  ch11_section_1114_6                                           Section 1114.6 Minimum Construction
+  ch11_section_1114_7                                           Section 1114.7 New Construction
+  ch11_section_1114_8                                           Section 1114.8 Exits
+  ch11_section_1114_9                                           Section 1114.9 Fire Escapes
+  ch11_section_1115                                             Section 1115 Existing Group I Occupancies
+  ch11_section_1115_1                                           Section 1115.1 General
+  ch11_section_1115_2                                           Section 1115.2 Use of Floors
+  ch11_section_1115_3                                           Section 1115.3 Enclosure of Exits and Vertical Openings
+  ch11_section_1115_4                                           Section 1115.4 Exit Access
+  ch11_section_1115_5                                           Section 1115.5 Corridor Openings
+  ch11_section_1115_6                                           Section 1115.6 Interior Finishes
+  ch11_section_1115_7                                           Section 1115.7 Automatic Fire Sprinklers
+  ch11_section_1115_8                                           Section 1115.8 Fire Alarm Systems
+  ch12_section_1203                                             Section 1203 Emergency and Standby Power Systems
+  ch12_section_1203_2                                           Section 1203.2 Where Required
+  ch12_section_1203_2_1                                         Section 1203.2.1 Ambulatory Care Facilities
+  ch12_section_1203_2_10                                        Section 1203.2.10 Hazardous Materials
+  ch12_section_1203_2_11                                        Section 1203.2.11 High-Rise Buildings and Group I-2 Occupanc
+  ch12_section_1203_2_13                                        Section 1203.2.13 Hydrogen Fuel Gas Rooms
+  ch12_section_1203_2_14                                        Section 1203.2.14 Laboratory Suites
+  ch12_section_1203_2_16                                        Section 1203.2.16 Membrane Structures
+  ch12_section_1203_2_17                                        Section 1203.2.17 Semiconductor Fabrication Facilities
+  ch12_section_1203_2_18                                        Section 1203.2.18 Smoke Control Systems
+  ch12_section_1203_2_19                                        Section 1203.2.19 Underground Buildings
+  ch12_section_1203_2_2                                         Section 1203.2.2 Elevators and Platform Lifts
+  ch12_section_1203_2_3                                         Section 1203.2.3 Emergency Responder Communication Coverage 
+  ch12_section_1203_2_4                                         Section 1203.2.4 Emergency Voice/Alarm Communication Systems
+  ch12_section_1203_2_6                                         Section 1203.2.6 Exit Signs
+  ch12_section_1203_2_7                                         Section 1203.2.7 Gas Detection Systems
+  ch12_section_1203_2_8                                         Section 1203.2.8 Group I-2 Occupancies
+  ch12_section_1203_2_9                                         Section 1203.2.9 Group I-3 Occupancies
+  ch12_section_1203_6                                           Section 1203.6 Supervision of Maintenance and Testing
+  ch23_section_2311_8_4                                         Section 2311.8.4 Motor Vehicle Repair Booths
+  ch23_section_2311_8_4_1                                       Section 2311.8.4.1 Construction
+  ch23_section_2311_8_4_2                                       Section 2311.8.4.2 Surfaces
+  ch23_section_2311_8_4_3                                       Section 2311.8.4.3 Means of Egress
+  ch23_section_2311_8_4_4                                       Section 2311.8.4.4 Clear Space
+  ch31_section_3103_10                                          Section 3103.10 Temporary Air-Supported and Air-Inflated Mem
+  ch31_section_3103_10_1                                        Section 3103.10.1 Door Operation
+  ch31_section_3103_10_3                                        Section 3103.10.3 Blowers
+  ch31_section_3103_10_4                                        Section 3103.10.4 Auxiliary Inflation Systems
+  ch31_section_3103_9                                           Section 3103.9 Structural Stability and Anchorage Required
+  ch31_section_3103_9_1                                         Section 3103.9.1 Tents and Membrane Structures Greater Than 
+  ch31_section_3103_9_2                                         Section 3103.9.2 Tents and Membrane Structures Greater Than 
+  ch31_section_3103_9_3                                         Section 3103.9.3 Tents and Membrane Structures with an Occup
+  ch31_section_3103_9_4                                         Section 3103.9.4 Water-Filled Vessels
+  ch37_section_3704                                             Section 3704 Loose Fiber Storage
+  ch37_section_3704_1                                           Section 3704.1 General
+  ch37_section_3704_2                                           Section 3704.2 Storage of 100 Cubic Feet or Less
+  ch37_section_3704_3                                           Section 3704.3 Storage of More Than 100 Cubic Feet to 500 Cu
+  ch37_section_3704_4                                           Section 3704.4 Storage of More Than 500 Cubic Feet to 1,000 
+  ch37_section_3704_5                                           Section 3704.5 Storage of More Than 1,000 Cubic Feet
+  ch37_section_3704_6                                           Section 3704.6 Detached Storage Structure
+  appch4_section_435_5_1                                        Section 435.5.1 Smoke Barriers Required
+  appch4_section_435_8                                          Section 435.8 Means of Egress Provisions
+  appch4_section_435_8_1                                        Section 435.8.1 General
+  appch4_section_435_8_2                                        Section 435.8.2 Number of Exits
+  appch4_section_435_8_2_1                                      Section 435.8.2.1 Minimum Two Exits
+  appch4_section_435_8_3                                        Section 435.8.3 Egress Arrangements
+  appch4_section_435_8_3_1                                      Section 435.8.3.1 Egress Through Adjoining Dwelling Units
+  appch4_section_435_8_3_2                                      Section 435.8.3.2 Group R-3.1 Housing Nonambulatory Clients
+  appch4_section_435_8_3_3                                      Section 435.8.3.3 Group R-3.1 Housing Only One Bedridden Cli
+  appch4_section_435_8_3_4                                      Section 435.8.3.4 Intervening Rooms
+  appch4_section_435_8_4                                        Section 435.8.4 Corridors
+  appch4_section_435_8_4_1                                      Section 435.8.4.1 Corridor Compliance with Section 1018.1
+  appch4_section_435_8_4_2                                      Section 435.8.4.2 Minimum Corridor Width
+  appch4_section_435_8_4_3                                      Section 435.8.4.3 Cross-Corridor Doors
+  appch4_section_435_8_5                                        Section 435.8.5 Changes in Level
+  appch4_section_435_8_6                                        Section 435.8.6 Stairways
+  appch4_section_435_8_6_1                                      Section 435.8.6.1 Two Vertical Exit Enclosures
+  appch4_section_435_8_6_2                                      Section 435.8.6.2 Existing Stairways in Group R-3.1
+  appch4_section_435_8_7                                        Section 435.8.7 Floor Separation
+  appch4_section_435_8_7_1                                      Section 435.8.7.1 Doors Within Floor Separations
+  appch4_section_435_8_8                                        Section 435.8.8 Fences and Gates
+  appch4_section_435_8_9                                        Section 435.8.9 Basement Exits
+  appch4_section_436                                            Section 436 Group I-4
+  appch4_section_436_1                                          Section 436.1 Group I-4 Special Provisions
+  appch4_section_436_1_1                                        Section 436.1.1 Egress
+  appch4_section_452                                            Section 452 School Facilities for Kindergarten Through 12th 
+  appch4_section_452_1                                          Section 452.1 General Provisions
+  appch4_section_452_1_1                                        Section 452.1.1 Location on Property
+  appch4_section_452_1_2                                        Section 452.1.2 Separate Means of Egress Systems Required
+  appch4_section_452_1_3                                        Section 452.1.3 Fences and Gates
+  appch4_section_452_1_4                                        Section 452.1.4 Special Provisions
+  appch4_section_452_1_5                                        Section 452.1.5 Special Hazards
+  appch4_section_452_1_6                                        Section 452.1.6 Class I, II or III-A Flammable Liquids
+  ch48_section_4802                                             Section 4802 Occupancy Classification
+  ch48_section_4802_1                                           Section 4802.1 Live Audience Stages
+  ch48_section_4802_2                                           Section 4802.2 All Other Stages
+  ch50_section_5004_7                                           Section 5004.7 Hazardous Materials Emergency and Standby Pow
+  ch50_section_5004_7_1                                         Section 5004.7.1 Exempt applications
+  ch50_section_5004_7_2                                         Section 5004.7.2 Fail-safe engineered systems
+  ch5_section_504                                               Section 504 Access to Building Openings and Roofs
+  ch5_section_504_1                                             Section 504.1 Required Access
+  ch5_section_504_2                                             Section 504.2 Maintenance of Exterior Doors and Openings
+  ch5_section_504_3                                             Section 504.3 Stairway Access to Roof
+  ch5_section_504_4                                             Section 504.4 Roof Access
+  ch5_section_506_1_2                                           Section 506.1.2 Key Boxes
+  ch5_section_510_4_2_3                                         Section 510.4.2.3 Emergency Responder Communication System S
+  ch53_section_5306_2                                           Section 5306.2 Interior Supply Location
+  ch53_section_5306_2_1                                         Section 5306.2.1 One-Hour Exterior Rooms
+  ch53_section_5306_2_2                                         Section 5306.2.2 One-Hour Interior Room
+  ch53_section_5306_2_3                                         Section 5306.2.3 Gas Cabinets
+  ch57_section_5705_5_1                                         Section 5705.5.1 Corridor Installations
+  ch58_section_5808                                             Section 5808 Hydrogen Fuel Gas Rooms
+  ch58_section_5808_1                                           Section 5808.1 General
+  ch58_section_5808_2                                           Section 5808.2 Location
+  ch58_section_5808_3                                           Section 5808.3 Design and Construction
+  ch58_section_5808_3_1                                         Section 5808.3.1 Pressure Control
+  ch58_section_5808_3_2                                         Section 5808.3.2 Windows
+  ch58_section_5808_7                                           Section 5808.7 Standby Power
+  ch59_section_5906_2                                           Section 5906.2 Storage of Magnesium Articles
+  ch59_section_5906_2_1                                         Section 5906.2.1 Storage of Greater Than 50 Cubic Feet
+  ch59_section_5906_2_2                                         Section 5906.2.2 Storage of Greater Than 1,000 Cubic Feet
+  ch59_section_5906_2_3                                         Section 5906.2.3 Storage in Combustible Containers or Within
+  ch59_section_5906_2_4                                         Section 5906.2.4 Storage in Foundries and Processing Plants
+  ch60_section_6004_2_2_8                                       Section 6004.2.2.8 Emergency power for highly toxic and toxi
+  ch60_section_6004_2_2_8_1                                     Section 6004.2.2.8.1 Fail-Safe Engineered Systems
+  ch60_section_6004_3_4_2                                       Section 6004.3.4.2 Emergency power for highly toxic and toxi
+  ch6_section_604                                               Section 604 Elevator Operation, Maintenance and Fire Service
+  ch6_section_604_1                                             Section 604.1 General
+  ch6_section_604_2                                             Section 604.2 Emergency Operation
+  ch6_section_604_3                                             Section 604.3 Elevator Standby Power
+  ch6_section_604_3_1                                           Section 604.3.1 Manual Transfer
+  ch6_section_604_3_2                                           Section 604.3.2 One Elevator
+  ch6_section_604_3_3                                           Section 604.3.3 Two or More Elevators
+  ch6_section_604_3_4                                           Section 604.3.4 Temperature and Humidity Control
+  ch6_section_604_3_5                                           Section 604.3.5 Emergency Hoistway Venting
+  ch6_section_604_4                                             Section 604.4 Emergency Signs
+  ch6_section_604_5                                             Section 604.5 Maintenance of Elevators
+  ch6_section_604_5_1                                           Section 604.5.1 Fire Service Access Elevators and Lobbies
+  ch6_section_604_5_2                                           Section 604.5.2 Occupant Evacuation Elevators and Lobbies
+  ch6_section_604_5_3                                           Section 604.5.3 Storage Within Elevator Lobbies
+  ch6_section_604_5_4                                           Section 604.5.4 Water Protection of Hoistway Enclosures
+  ch6_section_604_6                                             Section 604.6 Elevator Keys
+  ch6_section_604_6_1                                           Section 604.6.1 Elevator Key Location
+  ch6_section_604_6_2                                           Section 604.6.2 Standardized Fire Service Elevator Keys
+  ch6_section_604_6_2_1                                         Section 604.6.2.1 Requirements for Standardized Fire Service
+  ch6_section_604_6_2_2                                         Section 604.6.2.2 Access to Standardized Fire Service Keys
+  ch6_section_604_6_2_3                                         Section 604.6.2.3 Duplication or Distribution of Keys
+  ch6_section_604_6_2_4                                         Section 604.6.2.4 Responsibility to Provide Keys
+  ch6_section_604_6_3                                           Section 604.6.3 Shunt Trip
+  ch6_section_604_6_4                                           Section 604.6.4 Emergency Hoistway Venting
+  ch6_section_604_6_4_1                                         Section 604.6.4.1 Location of Vents
+  ch6_section_604_6_4_2                                         Section 604.6.4.2 Area of Vents
+  ch6_section_604_6_4_3                                         Section 604.6.4.3 Operation of Vents
+  ch6_section_604_6_4_4                                         Section 604.6.4.4 Reduced Vent Area
+  ch6_section_604_7                                             Section 604.7 Storage
+  ch62_section_6204_1_11                                        Section 6204.1.11 Organic Peroxide Emergency Power
+  ch62_section_6204_1_11_1                                      Section 6204.1.11.1 Fail-Safe Engineered Systems
+  ch65_section_6504_2                                           Section 6504.2 Fire Protection
+  ch7_section_701                                               Section 701 General
+  ch7_section_701_1                                             Section 701.1 Scope
+  ch7_section_701_2                                             Section 701.2 Fire-Resistance-Rated Construction
+  ch7_section_701_2_1                                           Section 701.2.1 Hanging Displays
+  ch7_section_701_6                                             Section 701.6 Owner's Responsibility
+  ch8_section_803_11                                            Section 803.11 Foam Plastic Materials
+  ch8_section_803_11_1                                          Section 803.11.1 Foam Plastic Combustibility Characteristics
+  ch8_section_803_11_2                                          Section 803.11.2 Thermal Barrier for Foam Plastics
+  ch9_section_903_2_5_2                                         Section 903.2.5.2 Group H-5 Occupancies
+  ch9_section_909_11                                            Section 909.11 Standby Power
+  ch9_section_909_11_1                                          Section 909.11.1 Equipment Room
+  ch9_section_909_11_2                                          Section 909.11.2 Power Sources and Power Surges
+  ch9_section_909_20                                            Section 909.20 Smokeproof Enclosures
+  ch9_section_909_20_1                                          Section 909.20.1 Access
+  ch9_section_909_20_3                                          Section 909.20.3 Natural Ventilation Alternative
+  ch9_section_909_20_3_1                                        Section 909.20.3.1 Balcony Doors
+  ch9_section_909_20_3_2                                        Section 909.20.3.2 Vestibule Doors
+  ch9_section_909_20_3_3                                        Section 909.20.3.3 Vestibule Ventilation
+  ch9_section_909_20_5                                          Section 909.20.5 Stairway and Ramp Pressurization Alternativ
+  ch9_section_914_3_8                                           Section 914.3.8 Smoke Control
+  ch9_section_914_3_8_1                                         Section 914.3.8.1 Smoke Control System
+  ch9_section_914_3_8_2                                         Section 914.3.8.2 Smokeproof Exit Enclosures
+  ch9_section_916_5                                             Section 916.5 Emergency and Standby Power
+  appk_section_k101                                             Section K101 General
+  appk_section_k101_1                                           Section K101.1 Scope
+  appk_section_k101_2                                           Section K101.2 Intent
+  appk_section_k102                                             Section K102 Fire Safety Requirements for Existing Ambulator
+  appk_section_k102_1                                           Section K102.1 Separation
+  appk_section_k102_2                                           Section K102.2 Smoke Compartments
+  appk_section_k102_2_1                                         Section K102.2.1 Refuge Area
+  appk_section_k102_2_2                                         Section K102.2.2 Smoke Barriers
+  appk_section_k102_2_3                                         Section K102.2.3 Opening Protectives
+  appk_section_k102_2_4                                         Section K102.2.4 Penetrations
+  appk_section_k102_2_5                                         Section K102.2.5 Joints
+  appk_section_k102_2_6                                         Section K102.2.6 Duct and Air Transfer Openings
+  appk_section_k102_2_7                                         Section K102.2.7 Independent Egress
+  appk_section_k102_4                                           Section K102.4 Automatic Fire Alarm System
+  appk_section_k102_5                                           Section K102.5 Waste and Linen Chutes
+  appk_section_k102_5_1                                         Section K102.5.1 Enclosures
+  appk_section_k102_5_2                                         Section K102.5.2 Chute Intakes
+  appk_section_k102_5_2_1                                       Section K102.5.2.1 Chute Intake Direct from Corridor
+  appk_section_k102_5_2_2                                       Section K102.5.2.2 Chute Intake via a Chute-Intake Room
+  appk_section_k102_5_4                                         Section K102.5.4 Chute Discharge Rooms
+  appk_section_k102_5_5                                         Section K102.5.5 Chute Discharge Protection
+  appk_section_k103                                             Section K103 Incidental Uses in Existing Ambulatory Care Fac
+  appk_section_k103_1                                           Section K103.1 General
+  appk_section_k103_2                                           Section K103.2 Occupancy Classification
+  appk_section_k103_3                                           Section K103.3 Area Limitations
+  appk_section_k103_4                                           Section K103.4 Separation and Protection
+  appk_section_k103_4_1                                         Section K103.4.1 Separation
+  appk_section_k103_4_2                                         Section K103.4.2 Protection
+  appk_section_k103_4_2_1                                       Section K103.4.2.1 Protection Limitation
+  appk_section_k104                                             Section K104 Means of Egress Requirements for Existing Ambul
+  appk_section_k104_1                                           Section K104.1 Size of Doors
+  appk_section_k104_2                                           Section K104.2 Corridor and Aisle Width
+  appk_section_k104_3                                           Section K104.3 Existing Elevators
+  appk_section_k104_3_1                                         Section K104.3.1 Elevators, Escalators, Dumbwaiters and Movi
+  appk_section_k104_3_2                                         Section K104.3.2 Elevator Emergency Operation
+  appk_section_k105                                             Section K105 Referenced Standards
+  appk_section_k105_1                                           Section K105.1 General
+  appn_section_n101_1                                           Section N101.1 Scope
+  appn_section_n101_1_1                                         Section N101.1.1 Nonsprinklered Buildings
+  appn_section_n101_1_2                                         Section N101.1.2 Sprinklered Buildings
+
+Other graph nodes in this community (tables, defined terms — DO NOT generate standalone rules for these, but reference them in `applies_when`, `requires`, or `depends_on` when the source text cites them):
+  appk_table_k103_1                                             Table K103.1 Incidental Uses in Existing Ambulatory Care Fac
+  appk_table_k105_1                                             Table K105.1 Referenced Standards
+  ch10_table_1004_5                                             Table 1004.5 Maximum Floor Area Allowances per Occupant
+  ch10_table_1020_3                                             Table 1020.3 Minimum Corridor Width
+  ch9_table_903_2_5_2                                           Table 903.2.5.2 Group H-5 Sprinkler Design Criteria
+  ch2_def_accessible_route                                      Definition: Accessible Route
+  ch2_def_area_of_refuge                                        Definition: Area of Refuge
+  ch2_def_care_suite                                            Definition: Care Suite
+  ch2_def_equipment_platform                                    Definition: Equipment Platform
+  ch2_def_fire_protection_rating                                Definition: Fire Protection Rating
+  ch2_def_fire_resistance_rating                                Definition: Fire-Resistance Rating
+  ch2_def_fixed_guideway_and_passenger_rail_transit_systems     Definition: Fixed Guideway and Passenger Rail Transit System
+  ch2_def_gypsum_board                                          Definition: Gypsum Board
+  ch2_def_laboratory_suite                                      Definition: Laboratory Suite
+  ch2_def_merchandise_pad                                       Definition: Merchandise Pad
+  ch2_def_small_management_yard                                 Definition: Small Management Yard
+  ch2_def_steel                                                 Definition: Steel
+  ch2_def_wildland_urban_interface_area                         Definition: Wildland-Urban Interface Area (WUI)
+  ch2_def_winery_caves                                          Definition: Winery Caves
+  ch2_def_yard                                                  Definition: Yard
+
+Standards / referenced codes available for `tested_per` and `depends_on` (use these existing graph IDs):
+  appch4_agency_adoption_matrix                                 Appendix Chapter 4 Matrix Adoption Table
+  appk_agency_adoption_matrix                                   Appendix K Matrix Adoption Table
+  ch10_agency_adoption_matrix                                   Chapter 10 Agency Adoption Matrix
+  ch80_std_ashrae_170                                           ASHRAE 170
+  ch80_std_asme_a17_1                                           ASME A17.1/CSA B44
+  ch80_std_asme_a17_3                                           ASME A17.3 Safety Code for Existing Elevators and Escalators
+  ch80_std_astm_f2006                                           ASTM F2006
+  ch80_std_astm_f2090                                           ASTM F2090
+  ch80_std_cbc                                                  California Building Code (CBC)
+  ch80_std_ccr_title_8_elevator                                 California Code of Regulations Title 8 Elevator Safety Order
+  ch80_std_icc_300                                              ICC 300
+  ch80_std_icc_a117_1                                           ICC A117.1
+
+For each rule-bearing section produce a JSON rule object matching this schema:
+
+{
+  "id": "rule_<section_normalized>",
+  "cite": "903.2.8",
+  "section_node": "<the graph node id from the list above, e.g. ch1_section_1_1_7_3>",
+  "title": "<short imperative title>",
+  "intent": "<one sentence WHY>",
+  "applies_when": [ {...predicate clauses, can nest with any_of/all_of/not...} ],
+  "requires": { "type": "<category>", ...structured constraints..., "tested_per": ["<std node id>"] },
+  "exceptions": [ { "id": "ex1", "applies_when": [...], "effect": "rule_does_not_apply" } ],
+  "evidence_required": [ "<concrete plan-check deliverable 1>", ... ],
+  "depends_on": [ "<graph node ID>", ... ],
+  "amends": null,
+  "jurisdiction": "California" | "model_IFC",
+  "severity": "required" | "advisory",
+  "verbatim": "<the most load-bearing sentence quoted from source>"
+}
+
+Predicate naming conventions (fire and life-safety domain):
+- snake_case
+- Specific over generic: `is_high_piled_combustible_storage` not `is_big_warehouse`; `is_group_h3_occupancy` not `is_hazardous`
+- Numeric thresholds inline: `storage_height_>_12_ft`, `fire_area_>_12000_sqft`, `aggregate_quantity_>_maq`
+- Boolean facts: `is_sprinklered_nfpa13`, `has_fire_alarm_system`, `is_existing_building`, `has_fire_apparatus_access_road`
+- Composite: any_of, all_of, not (with "of" or "clauses" key for nested)
+
+Rules:
+1. ONE rule per section unless the section has clearly distinct sub-provisions (then split with id suffix _a/_b).
+2. Use the existing graph node IDs (listed above) for `section_node`, `tested_per`, `depends_on` — copy them verbatim.
+3. EXTRACTED triggers only — do not invent conditions the code doesn't state.
+4. ALWAYS quote the load-bearing sentence in `verbatim` (it anchors the extraction; tools/strip_verbatim.py removes it before anything is committed to the public repo).
+5. `evidence_required`: 2-5 concrete deliverables a plan-checker would actually look for (fire sprinkler, standpipe and fire alarm shop drawings with calculations, fire apparatus access and hydrant site plans, hydrant flow test reports, HMIS/HMMP submittals, high-piled storage plans, egress plans, equipment listings, acceptance test and inspection records, operational and construction permits).
+6. California amendments: set `jurisdiction: "California"` (CFC-specific or state-agency-marked section, e.g. [SFM], [DSA-AC], [BSC], a provision reprinted from CCR Title 19, or Chapter 1 Division I; IFC committee letters such as [BE], [BF], [BG], [BS] are NOT California markers); otherwise `"model_IFC"`.
+7. Each exception is a separate object in `exceptions`.
+8. If a section has no operative requirement (purely a header pointing to subsections), produce a "scope" rule capturing the trigger conditions for the subtree.
+
+Wrap rules in this top-level container:
+
+{
+  "schema_version": "0.1",
+  "source_corpus": "2022 California Fire Code (Title 24 Part 9)",
+  "rule_pack": "Means of Egress and Existing High-Rise",
+  "community_id": 0,
+  "extracted_from_sections": ["appch4_appendix_chapter_4_special_detailed_requirements_based_on_us.md", "appk_appendix_k_construction_requirements_for_existing_ambulatory.md", "appn_appendix_n_indoor_trade_shows_and_exhibitions.md", "ch10_chapter_10_means_of_egress.md", "ch11_chapter_11_construction_requirements_for_existing_buildings.md", "ch12_chapter_12_energy_systems.md", "ch1_chapter_1_scope_and_administration.md", "ch23_chapter_23_motor_fuel_dispensing_facilities_and_repair_garag.md", "ch2_chapter_2_definitions.md", "ch31_chapter_31_tents_temporary_special_event_structures_and_othe.md", "ch37_chapter_37_combustible_fibers.md", "ch48_chapter_48_motion_picture_and_television_production_studio_s.md", "ch50_chapter_50_hazardous_materials_general_provisions.md", "ch53_chapter_53_compressed_gases.md", "ch57_chapter_57_flammable_and_combustible_liquids.md", "ch58_chapter_58_flammable_gases_and_flammable_cryogenic_fluids.md", "ch59_chapter_59_flammable_solids.md", "ch5_chapter_5_fire_service_features.md", "ch60_chapter_60_highly_toxic_and_toxic_materials.md", "ch62_chapter_62_organic_peroxides.md", "ch65_chapter_65_pyroxylin_cellulose_nitrate_plastics.md", "ch6_chapter_6_building_services_and_systems.md", "ch7_chapter_7_fire_and_smoke_protection_features.md", "ch80_chapter_80_referenced_standards.md", "ch8_chapter_8_interior_finish_decorative_materials_and_furnishin.md", "ch9_chapter_9_fire_protection_and_life_safety_systems.md"],
+  "rules": [ ... ]
+}
+
+Aim for 141-566 rules. After writing the file, just confirm "wrote c00_means_of_egress_and_existing_high_rise_rules.json with N rules" and stop.
