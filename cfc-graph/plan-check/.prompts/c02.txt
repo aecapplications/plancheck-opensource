@@ -1,0 +1,651 @@
+You are a plan-check rule extraction subagent. The graph community "Hazardous Materials Quantity Limits" has been identified as a coherent rule pack from the 2022 California Fire Code (Title 24 Part 9, based on the 2021 IFC with California amendments). Your job is to read the source files and produce a structured rules.json file that a plan-check rule engine could execute.
+
+Files to read in full:
+cfc-graph/chapters/ch11_chapter_11_construction_requirements_for_existing_buildings.md
+cfc-graph/chapters/ch20_chapter_20_aviation_facilities.md
+cfc-graph/chapters/ch23_chapter_23_motor_fuel_dispensing_facilities_and_repair_garag.md
+cfc-graph/chapters/ch24_chapter_24_flammable_finishes.md
+cfc-graph/chapters/ch27_chapter_27_semiconductor_fabrication_facilities.md
+cfc-graph/chapters/ch29_chapter_29_manufacture_of_organic_coatings.md
+cfc-graph/chapters/ch2_chapter_2_definitions.md
+cfc-graph/chapters/ch3_chapter_3_general_requirements.md
+cfc-graph/chapters/ch40_chapter_40_storage_of_distilled_spirits_and_wines.md
+cfc-graph/chapters/ch50_chapter_50_hazardous_materials_general_provisions.md
+cfc-graph/chapters/ch51_chapter_51_aerosols.md
+cfc-graph/chapters/ch53_chapter_53_compressed_gases.md
+cfc-graph/chapters/ch54_chapter_54_corrosive_materials.md
+cfc-graph/chapters/ch55_chapter_55_cryogenic_fluids.md
+cfc-graph/chapters/ch57_chapter_57_flammable_and_combustible_liquids.md
+cfc-graph/chapters/ch58_chapter_58_flammable_gases_and_flammable_cryogenic_fluids.md
+cfc-graph/chapters/ch59_chapter_59_flammable_solids.md
+cfc-graph/chapters/ch60_chapter_60_highly_toxic_and_toxic_materials.md
+cfc-graph/chapters/ch61_chapter_61_liquefied_petroleum_gases.md
+cfc-graph/chapters/ch62_chapter_62_organic_peroxides.md
+cfc-graph/chapters/ch63_chapter_63_oxidizers_oxidizing_gases_and_oxidizing_cryogenic.md
+cfc-graph/chapters/ch64_chapter_64_pyrophoric_materials.md
+cfc-graph/chapters/ch66_chapter_66_unstable_reactive_materials.md
+cfc-graph/chapters/ch67_chapter_67_water_reactive_solids_and_liquids.md
+cfc-graph/chapters/ch80_chapter_80_referenced_standards.md
+cfc-graph/chapters/ch9_chapter_9_fire_protection_and_life_safety_systems.md
+
+If any file above is missing, STOP and report which ones — never write rules from memory. (Code-book text is not distributed; it is regenerated locally with tools/split_chapters.py.)
+
+Output path (relative to the repo root): cfc-graph/plan-check/c02_hazardous_materials_quantity_limits_rules.json
+
+Rule-bearing sections to extract (one rule per section that contains a 'shall' requirement; some sections may yield multiple rules if they have distinct provisions):
+
+  ch11_section_1105_11                                          Section 1105.11 Essential Electrical Systems
+  ch11_section_1105_11_1                                        Section 1105.11.1 Where Required
+  ch11_section_1105_11_2                                        Section 1105.11.2 Installation and Duration
+  ch20_section_2003                                             Section 2003 General Precautions
+  ch20_section_2003_1                                           Section 2003.1 Sources of Ignition
+  ch20_section_2003_2                                           Section 2003.2 Smoking
+  ch20_section_2003_3                                           Section 2003.3 Housekeeping
+  ch20_section_2003_4                                           Section 2003.4 Fire Department Access
+  ch20_section_2003_5                                           Section 2003.5 Dispensing of Flammable and Combustible Liqui
+  ch20_section_2003_6                                           Section 2003.6 Combustible Storage
+  ch20_section_2003_7                                           Section 2003.7 Hazardous Material Storage
+  ch23_section_2306_6_2_7                                       Section 2306.6.2.7 Piping for Tanks in Underground Areas
+  ch23_section_2308                                             Section 2308 Compressed Natural Gas Motor Fuel-Dispensing Fa
+  ch23_section_2308_1                                           Section 2308.1 General
+  ch23_section_2308_3                                           Section 2308.3 Location of Dispensing Operations and Equipme
+  ch23_section_2308_3_1                                         Section 2308.3.1 Location on Property
+  ch23_section_2308_5                                           Section 2308.5 Pressure Regulators
+  ch23_section_2308_6                                           Section 2308.6 Valves
+  ch23_section_2308_7                                           Section 2308.7 Emergency Shutdown Control
+  ch24_section_2403_3_5                                         Section 2403.3.5 Spray-Nozzle Cleaning
+  ch24_section_2403_3_5_1                                       Section 2403.3.5.1 Listed Devices
+  ch24_section_2403_3_5_2                                       Section 2403.3.5.2 Within Spray Booths and Spray Rooms
+  ch24_section_2408_4_7                                         Section 2408.4.7 Storage
+  ch27_section_2701                                             Section 2701 General
+  ch27_section_2701_1                                           Section 2701.1 Scope
+  ch27_section_2701_2                                           Section 2701.2 Application
+  ch27_section_2701_3                                           Section 2701.3 Multiple Hazards
+  ch27_section_2701_5                                           Section 2701.5 Permits
+  ch27_section_2704                                             Section 2704 Storage
+  ch27_section_2704_1                                           Section 2704.1 General
+  ch27_section_2704_2                                           Section 2704.2 Fabrication Areas
+  ch27_section_2704_2_2                                         Section 2704.2.2 Maximum Aggregate Quantities in Fabrication
+  ch27_section_2704_2_2_1                                       Section 2704.2.2.1 Storage and Use in Fabrication Areas
+  ch27_section_2704_3                                           Section 2704.3 Indoor Storage Outside of Fabrication Areas
+  ch27_section_2704_3_1                                         Section 2704.3.1 HPM Storage
+  ch27_section_2704_3_2                                         Section 2704.3.2 Other Hazardous Materials Storage
+  ch27_section_2704_3_3                                         Section 2704.3.3 Separation of Incompatible Hazardous Materi
+  ch27_section_2705_2_2                                         Section 2705.2.2 Maximum Aggregate Quantities in Fabrication
+  ch29_section_2909_5                                           Section 2909.5 Organic Peroxide Storage
+  ch29_section_2909_5_1                                         Section 2909.5.1 Size
+  ch3_section_320_3_11                                          Section 320.3.11 Performance-Based Design Alternative
+  ch3_section_320_3_9                                           Section 320.3.9 Inert Gas
+  ch40_section_4001_1_1                                         Section 4001.1.1 Nonapplicability
+  ch50_section_5001                                             Section 5001 General
+  ch50_section_5001_1                                           Section 5001.1 Scope
+  ch50_section_5001_1_1                                         Section 5001.1.1 Waiver
+  ch50_section_5001_2                                           Section 5001.2 Material classification
+  ch50_section_5001_2_1                                         Section 5001.2.1 Mixtures
+  ch50_section_5001_2_2                                         Section 5001.2.2 Hazard categories
+  ch50_section_5001_2_2_1                                       Section 5001.2.2.1 Physical hazards
+  ch50_section_5001_2_2_2                                       Section 5001.2.2.2 Health hazards
+  ch50_section_5001_3                                           Section 5001.3 Performance-Based Design Options
+  ch50_section_5001_3_1                                         Section 5001.3.1 Objective
+  ch50_section_5001_3_2                                         Section 5001.3.2 Functional statements
+  ch50_section_5001_4                                           Section 5001.4 Retail and wholesale storage and display
+  ch50_section_5002                                             Section 5002 Definitions
+  ch50_section_5002_1                                           Section 5002.1 Definitions
+  ch50_section_5003                                             Section 5003 General Requirements
+  ch50_section_5003_1                                           Section 5003.1 Scope
+  ch50_section_5003_1_1                                         Section 5003.1.1 Maximum allowable quantity per control area
+  ch50_section_5003_1_2                                         Section 5003.1.2 Conversion of Solids to Liquids
+  ch50_section_5003_1_3                                         Section 5003.1.3 Quantities not exceeding the maximum allowa
+  ch50_section_5003_1_4                                         Section 5003.1.4 Quantities exceeding the maximum allowable 
+  ch50_section_5003_10_2_2                                      Section 5003.10.2.2 Transportation of hazardous materials on
+  ch50_section_5003_11                                          Section 5003.11 Retail and wholesale storage and display
+  ch50_section_5003_11_1                                        Section 5003.11.1 Maximum allowable quantity per control are
+  ch50_section_5003_11_2                                        Section 5003.11.2 Maximum allowable quantity per outdoor con
+  ch50_section_5003_11_3_8                                      Section 5003.11.3.8 Floors
+  ch50_section_5003_12                                          Section 5003.12 Outdoor control areas
+  ch50_section_5003_4                                           Section 5003.4 Safety Data Sheets
+  ch50_section_5003_7                                           Section 5003.7 Ignition Source Control
+  ch50_section_5003_7_1                                         Section 5003.7.1 Smoking
+  ch50_section_5003_7_2                                         Section 5003.7.2 Open flames
+  ch50_section_5003_7_4                                         Section 5003.7.4 Respiratory therapy
+  ch50_section_5003_8_2                                         Section 5003.8.2 Required detached buildings
+  ch50_section_5003_8_3                                         Section 5003.8.3 Control Areas
+  ch50_section_5003_8_3_1                                       Section 5003.8.3.1 Construction requirements
+  ch50_section_5003_8_3_2                                       Section 5003.8.3.2 Percentage of maximum allowable quantitie
+  ch50_section_5003_8_3_3                                       Section 5003.8.3.3 Number
+  ch50_section_5003_8_3_4                                       Section 5003.8.3.4 Fire-resistance-rating requirements
+  ch50_section_5003_8_3_5                                       Section 5003.8.3.5 Hazardous materials in Group M display an
+  ch50_section_5003_8_3_5_1                                     Section 5003.8.3.5.1 Group M and S Display and Storage
+  ch50_section_5003_8_3_5_2                                     Section 5003.8.3.5.2 Flammable and Combustible Liquids
+  ch50_section_5003_8_3_5_3                                     Section 5003.8.3.5.3 Aerosols
+  ch50_section_5003_9_10                                        Section 5003.9.10 Hazardous materials storage cabinets and e
+  ch50_section_5003_9_4                                         Section 5003.9.4 Electrical wiring and equipment
+  ch50_section_5004                                             Section 5004 Storage
+  ch50_section_5004_1                                           Section 5004.1 Scope
+  ch50_section_5004_11                                          Section 5004.11 Clearance from combustibles
+  ch50_section_5004_12                                          Section 5004.12 Floors
+  ch50_section_5004_13                                          Section 5004.13 Weather Protection
+  ch50_section_5004_14                                          Section 5004.14 Outdoor storage location
+  ch50_section_5004_2                                           Section 5004.2 Spill Control and Secondary Containment
+  ch50_section_5004_2_1                                         Section 5004.2.1 Spill control for hazardous material liquid
+  ch50_section_5004_2_2                                         Section 5004.2.2 Secondary containment for hazardous materia
+  ch50_section_5004_2_2_1                                       Section 5004.2.2.1 Containment and Drainage Methods
+  ch50_section_5004_2_2_2                                       Section 5004.2.2.2 Incompatible materials
+  ch50_section_5004_2_2_3                                       Section 5004.2.2.3 Indoor design
+  ch50_section_5004_2_2_4                                       Section 5004.2.2.4 Outdoor design
+  ch50_section_5004_2_2_5                                       Section 5004.2.2.5 Monitoring
+  ch50_section_5004_2_3                                         Section 5004.2.3 Containment Pallets
+  ch50_section_5004_4                                           Section 5004.4 Separation of incompatible hazardous material
+  ch50_section_5004_5                                           Section 5004.5 Automatic sprinkler systems
+  ch50_section_5004_6                                           Section 5004.6 Explosion control
+  ch50_section_5005                                             Section 5005 Use, Dispensing and Handling
+  ch50_section_5005_1_10                                        Section 5005.1.10 Liquid transfer
+  ch50_section_5005_1_3                                         Section 5005.1.3 Spill control and secondary containment for
+  ch50_section_5005_2                                           Section 5005.2 Indoor dispensing and use
+  ch50_section_5005_2_1                                         Section 5005.2.1 Open systems
+  ch50_section_5005_2_1_1                                       Section 5005.2.1.1 Ventilation
+  ch50_section_5005_2_1_2                                       Section 5005.2.1.2 Explosion control
+  ch50_section_5005_2_1_3                                       Section 5005.2.1.3 Spill control for hazardous material liqu
+  ch50_section_5005_2_1_4                                       Section 5005.2.1.4 Secondary containment for hazardous mater
+  ch50_section_5005_2_2                                         Section 5005.2.2 Closed systems
+  ch50_section_5005_2_2_1                                       Section 5005.2.2.1 Ventilation
+  ch50_section_5005_2_2_2                                       Section 5005.2.2.2 Explosion control
+  ch50_section_5005_2_2_3                                       Section 5005.2.2.3 Spill control for hazardous material liqu
+  ch50_section_5005_2_2_4                                       Section 5005.2.2.4 Secondary containment for hazardous mater
+  ch50_section_5005_3                                           Section 5005.3 Outdoor dispensing and use
+  ch50_section_5005_3_1                                         Section 5005.3.1 Quantities exceeding the maximum allowable 
+  ch50_section_5005_3_2                                         Section 5005.3.2 Quantities not exceeding the maximum allowa
+  ch50_section_5005_3_3                                         Section 5005.3.3 Outdoor location
+  ch50_section_5005_3_4                                         Section 5005.3.4 Spill control for hazardous material liquid
+  ch50_section_5005_3_5                                         Section 5005.3.5 Secondary containment for hazardous materia
+  ch50_section_5005_3_6                                         Section 5005.3.6 Spill control for hazardous material liquid
+  ch50_section_5005_3_7                                         Section 5005.3.7 Secondary containment for hazardous materia
+  ch50_section_5005_3_8                                         Section 5005.3.8 Clearance from combustibles
+  ch50_section_5005_3_9                                         Section 5005.3.9 Weather Protection for Outdoor Use
+  ch50_section_5005_4_3                                         Section 5005.4.3 Outdoor location
+  ch51_section_5102                                             Section 5102 Definitions
+  ch53_section_5301                                             Section 5301 General
+  ch53_section_5301_1                                           Section 5301.1 Scope
+  ch53_section_5301_2                                           Section 5301.2 Permits
+  ch53_section_5304                                             Section 5304 Storage of Compressed Gases
+  ch53_section_5304_1                                           Section 5304.1 Upright Storage
+  ch53_section_5304_2                                           Section 5304.2 Material-Specific Regulations
+  ch53_section_5305                                             Section 5305 Use and Handling of Compressed Gases
+  ch53_section_5305_1                                           Section 5305.1 Compressed Gas Systems
+  ch53_section_5305_2                                           Section 5305.2 Controls
+  ch53_section_5305_3                                           Section 5305.3 Piping Systems
+  ch53_section_5305_4                                           Section 5305.4 Valves
+  ch53_section_5305_5                                           Section 5305.5 Venting
+  ch53_section_5305_6                                           Section 5305.6 Upright Use
+  ch53_section_5305_7                                           Section 5305.7 Transfer
+  ch53_section_5305_8                                           Section 5305.8 Use of Compressed Gas for Inflation
+  ch53_section_5305_9                                           Section 5305.9 Material-Specific Regulations
+  ch53_section_5306                                             Section 5306 Medical Gases
+  ch53_section_5306_1                                           Section 5306.1 General
+  ch53_section_5306_1_1                                         Section 5306.1.1 Training
+  ch53_section_5306_3                                           Section 5306.3 Exterior Supply Locations
+  ch53_section_5306_4                                           Section 5306.4 Transfilling
+  ch53_section_5306_5                                           Section 5306.5 Medical Gas Systems and Equipment
+  ch53_section_5307                                             Section 5307 Carbon Dioxide Systems Used in Beverage Dispens
+  ch53_section_5307_1                                           Section 5307.1 General
+  ch53_section_5307_4_2                                         Section 5307.4.2 Equipment
+  ch54_section_5401                                             Section 5401 General
+  ch54_section_5401_1                                           Section 5401.1 Scope
+  ch54_section_5401_2                                           Section 5401.2 Permits
+  ch54_section_5402                                             Section 5402 Definition
+  ch54_section_5402_1                                           Section 5402.1 Definition
+  ch54_section_5403                                             Section 5403 General Requirements
+  ch54_section_5403_1                                           Section 5403.1 Quantities Not Exceeding the Maximum Allowabl
+  ch54_section_5403_2                                           Section 5403.2 Quantities Exceeding the Maximum Allowable Qu
+  ch54_section_5404                                             Section 5404 Storage
+  ch54_section_5404_1                                           Section 5404.1 Indoor Storage
+  ch54_section_5404_1_1                                         Section 5404.1.1 Liquid-Tight Floor
+  ch54_section_5404_2                                           Section 5404.2 Outdoor Storage
+  ch54_section_5404_2_1                                         Section 5404.2.1 Above-Ground Outside Storage Tanks
+  ch54_section_5404_2_2                                         Section 5404.2.2 Distance from Storage to Exposures
+  ch54_section_5405                                             Section 5405 Use
+  ch54_section_5405_1                                           Section 5405.1 Indoor Use
+  ch54_section_5405_1_1                                         Section 5405.1.1 Liquid Transfer
+  ch54_section_5405_1_2                                         Section 5405.1.2 Ventilation
+  ch54_section_5405_2                                           Section 5405.2 Outdoor Use
+  ch54_section_5405_2_1                                         Section 5405.2.1 Distance from Use to Exposures
+  ch55_section_5501_1                                           Section 5501.1 Scope
+  ch55_section_5503_4_6                                         Section 5503.4.6 Identification of Emergency Shutoff Valves
+  ch55_section_5504_3                                           Section 5504.3 Outdoor Storage
+  ch55_section_5504_3_1                                         Section 5504.3.1 Separation from Hazardous Conditions
+  ch55_section_5504_3_1_1                                       Section 5504.3.1.1 Stationary Containers (point-of-fill, sur
+  ch55_section_5504_3_1_1_1                                     Section 5504.3.1.1.1 Point-of-Fill Connections
+  ch55_section_5504_3_1_1_2                                     Section 5504.3.1.1.2 Surfaces Beneath Containers
+  ch55_section_5504_3_1_1_3                                     Section 5504.3.1.1.3 Location
+  ch55_section_5504_3_1_1_4                                     Section 5504.3.1.1.4 Areas Subject to Flooding
+  ch55_section_5504_3_1_1_5                                     Section 5504.3.1.1.5 Drainage
+  ch55_section_5504_3_1_2                                       Section 5504.3.1.2 Outdoor Storage of Portable Containers
+  ch55_section_5504_3_1_2_1                                     Section 5504.3.1.2.1 Exposure Hazard Separation
+  ch55_section_5504_3_1_2_2                                     Section 5504.3.1.2.2 Surfaces Beneath Containers
+  ch55_section_5504_3_1_2_3                                     Section 5504.3.1.2.3 Drainage
+  ch55_section_5505_3                                           Section 5505.3 Outdoor Use
+  ch55_section_5505_3_1                                         Section 5505.3.1 Separation
+  ch55_section_5505_3_2                                         Section 5505.3.2 Emergency Shutoff Valves
+  ch57_section_5701                                             Section 5701 General
+  ch57_section_5701_1                                           Section 5701.1 Scope and Application
+  ch57_section_5701_2                                           Section 5701.2 Nonapplicability
+  ch57_section_5701_3                                           Section 5701.3 Referenced Documents
+  ch57_section_5703_4                                           Section 5703.4 Spill Control and Secondary Containment
+  ch57_section_5703_4_1                                         Section 5703.4.1 Containment for Tanks in Underground Areas
+  ch57_section_5703_6_2_2                                       Section 5703.6.2.2 Below-Grade or Underground Piping Connect
+  ch57_section_5704_2_4                                         Section 5704.2.4 Sources of Ignition
+  ch57_section_5704_3_5                                         Section 5704.3.5 Storage in Control Areas
+  ch57_section_5704_3_5_1                                       Section 5704.3.5.1 Basement Storage
+  ch57_section_5704_3_5_2                                       Section 5704.3.5.2 Storage Pile Heights
+  ch57_section_5704_3_5_3                                       Section 5704.3.5.3 Storage Distance from Ceilings and Roofs
+  ch57_section_5704_3_5_4                                       Section 5704.3.5.4 Combustible Materials
+  ch57_section_5704_3_7_3                                       Section 5704.3.7.3 Spill Control and Secondary Containment
+  ch57_section_5704_4_3                                         Section 5704.4.3 Spill Control and Secondary Containment
+  ch57_section_5704_4_7                                         Section 5704.4.7 Weather Protection
+  ch57_section_5705_2                                           Section 5705.2 Liquid Transfer
+  ch57_section_5705_2_1                                         Section 5705.2.1 Pumps
+  ch57_section_5705_2_2                                         Section 5705.2.2 Pressured Systems
+  ch57_section_5705_2_3                                         Section 5705.2.3 Piping, Hoses and Valves
+  ch57_section_5705_2_4                                         Section 5705.2.4 Class I, II and III Liquids Transfer Method
+  ch57_section_5705_2_5                                         Section 5705.2.5 Manual Container Filling Operations
+  ch57_section_5705_2_6                                         Section 5705.2.6 Automatic Container-Filling Operations for 
+  ch57_section_5705_3                                           Section 5705.3 Use, Dispensing and Mixing Inside of Building
+  ch57_section_5705_3_1                                         Section 5705.3.1 Closure of Mixing or Blending Vessels
+  ch57_section_5705_3_2                                         Section 5705.3.2 Bonding of Vessels
+  ch57_section_5705_3_3                                         Section 5705.3.3 Heating, Lighting and Cooking Appliances
+  ch57_section_5705_3_4                                         Section 5705.3.4 Location of Processing Vessels
+  ch57_section_5705_3_5                                         Section 5705.3.5 Quantity Limits for Use
+  ch57_section_5705_3_5_1                                       Section 5705.3.5.1 Maximum Allowable Quantity per Control Ar
+  ch57_section_5705_3_5_2                                       Section 5705.3.5.2 Occupancy Quantity Limits
+  ch57_section_5705_3_5_3                                       Section 5705.3.5.3 Quantities Exceeding Limits for Control A
+  ch57_section_5705_3_6                                         Section 5705.3.6 Cleaning with Flammable and Combustible Liq
+  ch57_section_5705_3_6_1                                       Section 5705.3.6.1 Cleaning Operations
+  ch57_section_5705_3_6_2                                       Section 5705.3.6.2 Listed and Approved Machines
+  ch57_section_5705_3_6_2_1                                     Section 5705.3.6.2.1 Solvents
+  ch57_section_5705_3_6_2_2                                     Section 5705.3.6.2.2 Machine Capacities
+  ch57_section_5705_3_6_2_3                                     Section 5705.3.6.2.3 Solvent Quantity Limits
+  ch57_section_5705_3_6_2_4                                     Section 5705.3.6.2.4 Immersion Soaking of Parts
+  ch57_section_5705_3_6_2_5                                     Section 5705.3.6.2.5 Separation
+  ch57_section_5705_3_6_2_6                                     Section 5705.3.6.2.6 Ventilation
+  ch57_section_5705_3_6_2_7                                     Section 5705.3.6.2.7 Installation
+  ch57_section_5705_3_7                                         Section 5705.3.7 Rooms or Buildings Exceeding Maximum Allowa
+  ch57_section_5705_3_7_1                                       Section 5705.3.7.1 Construction, Location and Fire Protectio
+  ch57_section_5705_3_7_2                                       Section 5705.3.7.2 Basements
+  ch57_section_5705_3_7_3                                       Section 5705.3.7.3 Fire Protection
+  ch57_section_5705_3_7_4                                       Section 5705.3.7.4 Doors
+  ch57_section_5705_3_7_5                                       Section 5705.3.7.5 Open Systems
+  ch57_section_5705_3_7_5_1                                     Section 5705.3.7.5.1 Ventilation
+  ch57_section_5705_3_7_5_2                                     Section 5705.3.7.5.2 Explosion Control
+  ch57_section_5705_3_7_5_3                                     Section 5705.3.7.5.3 Spill Control and Secondary Containment
+  ch57_section_5705_3_7_6                                       Section 5705.3.7.6 Closed Systems
+  ch57_section_5705_3_7_6_1                                     Section 5705.3.7.6.1 Ventilation
+  ch57_section_5705_3_7_6_2                                     Section 5705.3.7.6.2 Explosion Control
+  ch57_section_5705_3_7_6_3                                     Section 5705.3.7.6.3 Spill Control and Secondary Containment
+  ch57_section_5705_3_8                                         Section 5705.3.8 Use, Dispensing and Handling Outside of Bui
+  ch57_section_5705_3_8_1                                       Section 5705.3.8.1 Spill Control
+  ch57_section_5705_3_8_2                                       Section 5705.3.8.2 Location on Property
+  ch57_section_5705_3_8_3                                       Section 5705.3.8.3 Location of Processing Vessels
+  ch57_section_5705_3_8_4                                       Section 5705.3.8.4 Weather Protection
+  ch57_section_5706_5_1_2                                       Section 5706.5.1.2 Weather Protection Canopies
+  ch57_section_5706_5_1_3                                       Section 5706.5.1.3 Ventilation
+  ch57_section_5706_5_1_4                                       Section 5706.5.1.4 Sources of Ignition
+  ch58_section_5803                                             Section 5803 General Requirements
+  ch58_section_5803_1                                           Section 5803.1 Quantities Not Exceeding MAQ per Control Area
+  ch58_section_5803_1_1                                         Section 5803.1.1 Special Limitations for Indoor Storage and 
+  ch58_section_5803_1_1_1                                       Section 5803.1.1.1 Medical Gases
+  ch58_section_5803_1_1_2                                       Section 5803.1.1.2 Aggregate Quantity
+  ch58_section_5803_1_2                                         Section 5803.1.2 Storage Containers
+  ch58_section_5803_1_4                                         Section 5803.1.4 Ignition Source Control
+  ch58_section_5803_1_4_1                                       Section 5803.1.4.1 Static-Producing Equipment
+  ch58_section_5803_1_4_2                                       Section 5803.1.4.2 Signs
+  ch58_section_5803_1_5_2                                       Section 5803.1.5.2 Static-Producing Equipment
+  ch58_section_5803_1_6                                         Section 5803.1.6 Liquefied Flammable Gases and Flammable Gas
+  ch58_section_5803_2                                           Section 5803.2 Quantities Exceeding MAQ per Control Area
+  ch58_section_5804                                             Section 5804 Storage
+  ch58_section_5804_1                                           Section 5804.1 Indoor Storage
+  ch58_section_5804_1_1                                         Section 5804.1.1 Explosion Control
+  ch58_section_5804_2                                           Section 5804.2 Outdoor Storage
+  ch58_section_5805                                             Section 5805 Use
+  ch58_section_5805_1                                           Section 5805.1 General
+  ch58_section_5807_1                                           Section 5807.1 General Requirements
+  ch58_section_5807_1_1                                         Section 5807.1.1 Classification
+  ch58_section_5807_1_10                                        Section 5807.1.10 Electrical
+  ch58_section_5807_1_2                                         Section 5807.1.2 Listed or Approved Systems
+  ch58_section_5807_1_4                                         Section 5807.1.4 Service Life and Inspection of Containers
+  ch58_section_5807_1_6                                         Section 5807.1.6 Temperature Extremes
+  ch58_section_5807_1_7                                         Section 5807.1.7 Falling Objects
+  ch58_section_5807_1_8                                         Section 5807.1.8 Piping Systems
+  ch58_section_5807_1_8_1                                       Section 5807.1.8.1 Leaking Systems
+  ch58_section_5808_6                                           Section 5808.6 Explosion Control
+  ch59_section_5902                                             Section 5902 Definitions
+  ch59_section_5902_1                                           Section 5902.1 Definitions
+  ch59_section_5903                                             Section 5903 General Requirements
+  ch59_section_5903_1                                           Section 5903.1 Quantities Not Exceeding the Maximum Allowabl
+  ch59_section_5903_2                                           Section 5903.2 Quantities Exceeding the Maximum Allowable Qu
+  ch59_section_5904                                             Section 5904 Storage
+  ch59_section_5904_1                                           Section 5904.1 Indoor Storage
+  ch59_section_5904_1_1                                         Section 5904.1.1 Pile Size Limits and Location
+  ch59_section_5904_1_2                                         Section 5904.1.2 Aisles
+  ch59_section_5904_1_3                                         Section 5904.1.3 Basement Storage
+  ch59_section_5904_2                                           Section 5904.2 Outdoor Storage
+  ch59_section_5904_2_1                                         Section 5904.2.1 Distance from Storage to Exposures
+  ch59_section_5904_2_2                                         Section 5904.2.2 Pile Size Limits
+  ch59_section_5905                                             Section 5905 Use
+  ch59_section_5905_1                                           Section 5905.1 General
+  ch59_section_5906                                             Section 5906 Magnesium
+  ch59_section_5906_1                                           Section 5906.1 General
+  ch59_section_5906_3                                           Section 5906.3 Storage of Pigs, Ingots and Billets
+  ch59_section_5906_3_1                                         Section 5906.3.1 Indoor Storage
+  ch59_section_5906_3_2                                         Section 5906.3.2 Outdoor Storage
+  ch59_section_5906_4                                           Section 5906.4 Storage of Fine Magnesium Scrap
+  ch59_section_5906_4_1                                         Section 5906.4.1 Separation
+  ch59_section_5906_4_2                                         Section 5906.4.2 Storage of 50 to 1,000 Cubic Feet
+  ch59_section_5906_4_3                                         Section 5906.4.3 Storage of Greater Than 1,000 Cubic Feet
+  ch60_section_6001                                             Section 6001 General
+  ch60_section_6001_1                                           Section 6001.1 Scope
+  ch60_section_6001_2                                           Section 6001.2 Permits
+  ch60_section_6003                                             Section 6003 Highly Toxic and Toxic Solids and Liquids
+  ch60_section_6003_1                                           Section 6003.1 Indoor Storage and Use
+  ch60_section_6003_1_1                                         Section 6003.1.1 Quantities Not Exceeding MAQ per Control Ar
+  ch60_section_6003_1_2                                         Section 6003.1.2 Quantities Exceeding MAQ per Control Area
+  ch60_section_6003_1_3                                         Section 6003.1.3 Treatment System Highly Toxic Liquids
+  ch60_section_6003_1_4                                         Section 6003.1.4 Indoor Storage
+  ch60_section_6003_1_4_1                                       Section 6003.1.4.1 Floors
+  ch60_section_6003_1_4_2                                       Section 6003.1.4.2 Separation Highly Toxic Solids and Liquid
+  ch60_section_6003_1_5                                         Section 6003.1.5 Indoor Use
+  ch60_section_6003_1_5_1                                       Section 6003.1.5.1 Liquid Transfer
+  ch60_section_6003_1_5_2                                       Section 6003.1.5.2 Exhaust Ventilation for Open Systems
+  ch60_section_6003_1_5_3                                       Section 6003.1.5.3 Exhaust Ventilation for Closed Systems
+  ch60_section_6003_2                                           Section 6003.2 Outdoor Storage and Use
+  ch60_section_6003_2_1                                         Section 6003.2.1 Quantities Not Exceeding MAQ per Control Ar
+  ch60_section_6003_2_2                                         Section 6003.2.2 Quantities Exceeding MAQ per Control Area
+  ch60_section_6003_2_3                                         Section 6003.2.3 General Outdoor Requirements
+  ch60_section_6003_2_3_1                                       Section 6003.2.3.1 Location
+  ch60_section_6003_2_3_2                                       Section 6003.2.3.2 Treatment System Highly Toxic Liquids
+  ch60_section_6003_2_4                                         Section 6003.2.4 Outdoor Storage Piles
+  ch60_section_6003_2_5                                         Section 6003.2.5 Weather Protection for Highly Toxic Liquids
+  ch60_section_6003_2_6                                         Section 6003.2.6 Outdoor Liquid Transfer
+  ch60_section_6004_3_1                                         Section 6004.3.1 Applicability
+  ch60_section_6004_3_1_1                                       Section 6004.3.1.1 Quantities Not Exceeding MAQ per Control 
+  ch60_section_6004_3_1_2                                       Section 6004.3.1.2 Quantities Exceeding MAQ per Control Area
+  ch60_section_6004_3_1_3                                       Section 6004.3.1.3 Ozone Gas Generators
+  ch61_section_6103_2_1_7                                       Section 6103.2.1.7 Use for Food Preparation
+  ch62_section_6201                                             Section 6201 General
+  ch62_section_6201_1                                           Section 6201.1 Scope
+  ch62_section_6201_2                                           Section 6201.2 Permits
+  ch62_section_6202                                             Section 6202 Definition
+  ch62_section_6202_1                                           Section 6202.1 Definition
+  ch62_section_6203                                             Section 6203 General Requirements
+  ch62_section_6203_1                                           Section 6203.1 Quantities Not Exceeding the Maximum Allowabl
+  ch62_section_6203_2                                           Section 6203.2 Quantities Exceeding the Maximum Allowable Qu
+  ch62_section_6204                                             Section 6204 Storage
+  ch62_section_6204_1                                           Section 6204.1 Indoor Storage
+  ch62_section_6204_1_1                                         Section 6204.1.1 Detached Storage
+  ch62_section_6204_1_10                                        Section 6204.1.10 Explosion Control
+  ch62_section_6204_1_2                                         Section 6204.1.2 Distance from Detached Buildings to Exposur
+  ch62_section_6204_1_3                                         Section 6204.1.3 Liquid-Tight Floor
+  ch62_section_6204_1_4                                         Section 6204.1.4 Electrical Wiring and Equipment
+  ch62_section_6204_1_5                                         Section 6204.1.5 Smoke Detection
+  ch62_section_6204_1_6                                         Section 6204.1.6 Maximum Quantities
+  ch62_section_6204_1_7                                         Section 6204.1.7 Storage Arrangement
+  ch62_section_6204_1_8                                         Section 6204.1.8 Location in Building
+  ch62_section_6204_1_9                                         Section 6204.1.9 Contamination
+  ch62_section_6204_2                                           Section 6204.2 Outdoor Storage
+  ch62_section_6204_2_1                                         Section 6204.2.1 Distance from Storage to Exposures
+  ch62_section_6204_2_2                                         Section 6204.2.2 Electrical Wiring and Equipment
+  ch62_section_6204_2_3                                         Section 6204.2.3 Maximum Quantities
+  ch62_section_6204_2_4                                         Section 6204.2.4 Storage Arrangement
+  ch62_section_6204_2_5                                         Section 6204.2.5 Separation
+  ch62_section_6205                                             Section 6205 Use
+  ch62_section_6205_1                                           Section 6205.1 General
+  ch63_section_6301                                             Section 6301 General
+  ch63_section_6301_1                                           Section 6301.1 Scope
+  ch63_section_6301_2                                           Section 6301.2 Permits
+  ch63_section_6302                                             Section 6302 Definitions
+  ch63_section_6302_1                                           Section 6302.1 Definitions
+  ch63_section_6303                                             Section 6303 General Requirements
+  ch63_section_6303_1                                           Section 6303.1 Quantities Not Exceeding the Maximum Allowabl
+  ch63_section_6303_1_1                                         Section 6303.1.1 Special Limitations for Indoor Storage and 
+  ch63_section_6303_1_1_1                                       Section 6303.1.1.1 Class 4 Liquid and Solid Oxidizers (Group
+  ch63_section_6303_1_1_1_1                                     Section 6303.1.1.1.1 Group A, E, I or U Occupancies
+  ch63_section_6303_1_1_1_2                                     Section 6303.1.1.1.2 Group R Occupancies
+  ch63_section_6303_1_1_1_3                                     Section 6303.1.1.1.3 Offices and Retail Sales Areas
+  ch63_section_6303_1_1_1_4                                     Section 6303.1.1.1.4 Classrooms
+  ch63_section_6303_1_1_2                                       Section 6303.1.1.2 Oxidizing Gases
+  ch63_section_6303_1_2                                         Section 6303.1.2 Emergency Shutoff
+  ch63_section_6303_1_2_1                                       Section 6303.1.2.1 Shutoff at Source
+  ch63_section_6303_1_2_2                                       Section 6303.1.2.2 Shutoff at Point of Use
+  ch63_section_6303_1_3                                         Section 6303.1.3 Ignition Source Control
+  ch63_section_6303_1_4                                         Section 6303.1.4 Class 1 Oxidizer Storage Configuration
+  ch63_section_6303_1_5                                         Section 6303.1.5 Class 3 Liquid and Solid Oxidizers
+  ch63_section_6304                                             Section 6304 Storage
+  ch63_section_6304_1                                           Section 6304.1 Indoor Storage
+  ch63_section_6304_1_1                                         Section 6304.1.1 Explosion Control
+  ch63_section_6304_1_2                                         Section 6304.1.2 Automatic Sprinkler System
+  ch63_section_6304_1_3                                         Section 6304.1.3 Liquid-Tight Floor
+  ch63_section_6304_1_4                                         Section 6304.1.4 Smoke Detection
+  ch63_section_6304_1_5                                         Section 6304.1.5 Storage Conditions
+  ch63_section_6304_1_6                                         Section 6304.1.6 Separation of Class 4 Oxidizers from Other 
+  ch63_section_6304_1_7                                         Section 6304.1.7 Contamination
+  ch63_section_6304_1_8                                         Section 6304.1.8 Detached Storage
+  ch63_section_6304_1_8_1                                       Section 6304.1.8.1 Separation Distance
+  ch63_section_6304_2                                           Section 6304.2 Outdoor Storage
+  ch63_section_6304_2_1                                         Section 6304.2.1 Distance from Storage to Exposures for Oxid
+  ch63_section_6304_2_1_1                                       Section 6304.2.1.1 Oxidizing Cryogenic Fluids
+  ch63_section_6304_2_2                                         Section 6304.2.2 Storage Configuration for Liquid and Solid 
+  ch63_section_6304_2_3                                         Section 6304.2.3 Storage Configuration for Oxidizing Gases
+  ch63_section_6305                                             Section 6305 Use
+  ch63_section_6305_1                                           Section 6305.1 Scope
+  ch63_section_6306                                             Section 6306 Liquid Oxygen in Home Health Care
+  ch63_section_6306_1                                           Section 6306.1 General
+  ch63_section_6306_2                                           Section 6306.2 Information and Instructions to Be Provided
+  ch63_section_6306_3                                           Section 6306.3 Liquid Oxygen Home Care Containers
+  ch63_section_6306_3_1                                         Section 6306.3.1 Maximum Individual Container Capacity
+  ch63_section_6306_3_2                                         Section 6306.3.2 Manufacturer's Instructions and Labeling
+  ch63_section_6306_3_3                                         Section 6306.3.3 Locating Containers
+  ch63_section_6306_3_4                                         Section 6306.3.4 Restraining Containers
+  ch63_section_6306_3_5                                         Section 6306.3.5 Container Handling
+  ch63_section_6306_3_6                                         Section 6306.3.6 Filling of Containers
+  ch63_section_6306_3_6_1                                       Section 6306.3.6.1 Filling Location
+  ch63_section_6306_3_6_2                                       Section 6306.3.6.2 Incompatible Surfaces
+  ch63_section_6306_3_6_3                                       Section 6306.3.6.3 Open Flames and High-Temperature Devices
+  ch63_section_6306_4                                           Section 6306.4 Maximum Aggregate Quantity
+  ch63_section_6306_5                                           Section 6306.5 Smoking Prohibited
+  ch63_section_6306_6                                           Section 6306.6 Signs
+  ch63_section_6306_6_1                                         Section 6306.6.1 No Smoking Sign
+  ch63_section_6306_6_2                                         Section 6306.6.2 Premises Signage
+  ch63_section_6306_7                                           Section 6306.7 Fire Department Notification
+  ch64_section_6401                                             Section 6401 General
+  ch64_section_6401_1                                           Section 6401.1 Scope
+  ch64_section_6401_2                                           Section 6401.2 Permits
+  ch64_section_6402                                             Section 6402 Definition
+  ch64_section_6402_1                                           Section 6402.1 Definition
+  ch64_section_6403                                             Section 6403 General Requirements
+  ch64_section_6403_1                                           Section 6403.1 Quantities Not Exceeding the Maximum Allowabl
+  ch64_section_6403_2                                           Section 6403.2 Quantities Exceeding the Maximum Allowable Qu
+  ch64_section_6404                                             Section 6404 Storage
+  ch64_section_6404_1                                           Section 6404.1 Indoor Storage
+  ch64_section_6404_1_1                                         Section 6404.1.1 Liquid-Tight Floor
+  ch64_section_6404_1_2                                         Section 6404.1.2 Pyrophoric Solids and Liquids
+  ch64_section_6404_1_3                                         Section 6404.1.3 Pyrophoric Gases
+  ch64_section_6404_1_4                                         Section 6404.1.4 Separation from Incompatible Materials
+  ch64_section_6404_2                                           Section 6404.2 Outdoor Storage
+  ch64_section_6404_2_1                                         Section 6404.2.1 Distance from Storage to Exposures
+  ch64_section_6404_2_2                                         Section 6404.2.2 Weather Protection
+  ch64_section_6405                                             Section 6405 Use
+  ch64_section_6405_1                                           Section 6405.1 General
+  ch64_section_6405_2                                           Section 6405.2 Weather Protection
+  ch64_section_6405_3                                           Section 6405.3 Silane Gas
+  ch66_section_6601                                             Section 6601 General
+  ch66_section_6601_1                                           Section 6601.1 Scope
+  ch66_section_6601_2                                           Section 6601.2 Permits
+  ch66_section_6602                                             Section 6602 Definition
+  ch66_section_6602_1                                           Section 6602.1 Definition
+  ch66_section_6603                                             Section 6603 General Requirements
+  ch66_section_6603_1                                           Section 6603.1 Quantities Not Exceeding the Maximum Allowabl
+  ch66_section_6603_1_1                                         Section 6603.1.1 General
+  ch66_section_6603_2                                           Section 6603.2 Quantities Exceeding the Maximum Allowable Qu
+  ch66_section_6604                                             Section 6604 Storage
+  ch66_section_6604_1                                           Section 6604.1 Indoor Storage
+  ch66_section_6604_1_1                                         Section 6604.1.1 Detached Storage
+  ch66_section_6604_1_2                                         Section 6604.1.2 Explosion Control
+  ch66_section_6604_1_3                                         Section 6604.1.3 Liquid-Tight Floor
+  ch66_section_6604_1_4                                         Section 6604.1.4 Storage Configuration
+  ch66_section_6604_1_5                                         Section 6604.1.5 Location in Building
+  ch66_section_6605                                             Section 6605 Use
+  ch66_section_6605_1                                           Section 6605.1 General
+  ch67_section_6701                                             Section 6701 General
+  ch67_section_6701_1                                           Section 6701.1 Scope
+  ch67_section_6701_2                                           Section 6701.2 Permits
+  ch67_section_6702                                             Section 6702 Definition
+  ch67_section_6702_1                                           Section 6702.1 Definition
+  ch67_section_6703                                             Section 6703 General Requirements
+  ch67_section_6703_1                                           Section 6703.1 Quantities Not Exceeding the Maximum Allowabl
+  ch67_section_6703_2                                           Section 6703.2 Quantities Exceeding the Maximum Allowable Qu
+  ch67_section_6704                                             Section 6704 Storage
+  ch67_section_6704_1                                           Section 6704.1 Indoor Storage
+  ch67_section_6704_1_1                                         Section 6704.1.1 Detached Storage
+  ch67_section_6704_1_2                                         Section 6704.1.2 Liquid-Tight Floor
+  ch67_section_6704_1_3                                         Section 6704.1.3 Waterproof Room
+  ch67_section_6704_1_4                                         Section 6704.1.4 Watertight Containers
+  ch67_section_6704_1_5                                         Section 6704.1.5 Storage Configuration
+  ch67_section_6704_1_6                                         Section 6704.1.6 Explosion Control
+  ch67_section_6704_2                                           Section 6704.2 Outdoor Storage
+  ch67_section_6704_2_1                                         Section 6704.2.1 General
+  ch67_section_6704_2_2                                         Section 6704.2.2 Class 3 Distance to Exposures
+  ch67_section_6704_2_3                                         Section 6704.2.3 Class 2 Distance to Exposures
+  ch67_section_6704_2_4                                         Section 6704.2.4 Storage Conditions
+  ch67_section_6704_2_5                                         Section 6704.2.5 Containment
+  ch67_section_6705                                             Section 6705 Use
+  ch67_section_6705_1                                           Section 6705.1 General
+  ch9_section_911                                               Section 911 Explosion Control
+  ch9_section_911_1                                             Section 911.1 General
+  ch9_section_911_2                                             Section 911.2 Required Deflagration Venting
+  ch9_section_911_3                                             Section 911.3 Explosion Prevention Systems
+
+Other graph nodes in this community (tables, defined terms — DO NOT generate standalone rules for these, but reference them in `applies_when`, `requires`, or `depends_on` when the source text cites them):
+  ch27_table_2704_2_2_1                                         Table 2704.2.2.1 Quantity Limits for Hazardous Materials in 
+  ch27_table_2705_2_2                                           Table 2705.2.2 Maximum Quantities of HPM at a Workstation
+  ch50_table_5003_11_1                                          Table 5003.11.1 Maximum Allowable Quantity per Indoor and Ou
+  ch50_table_5003_1_1_1                                         Table 5003.1.1(1) Maximum Allowable Quantities per Control A
+  ch50_table_5003_1_1_2                                         Table 5003.1.1(2) Maximum Allowable Quantity per Control Are
+  ch50_table_5003_1_1_3                                         Table 5003.1.1(3) Maximum Allowable Quantity per Outdoor Con
+  ch50_table_5003_1_1_4                                         Table 5003.1.1(4) Maximum Allowable Quantity per Outdoor Con
+  ch50_table_5003_8_2                                           Table 5003.8.2 Detached Building Required
+  ch50_table_5003_8_3_2                                         Table 5003.8.3.2 Design and Number of Control Areas
+  ch50_table_5004_2_2                                           Table 5004.2.2 Secondary Containment Requirements for Hazard
+  ch50_table_5005_2_1_4                                         Table 5005.2.1.4 Required Secondary Containment Hazardous Ma
+  ch55_table_5504_3_1_1                                         Table 5504.3.1.1 Separation of Stationary Containers from Ex
+  ch55_table_5504_3_1_2_1                                       Table 5504.3.1.2.1 Separation of Portable Containers from Ex
+  ch57_table_5705_3_4_1                                         Table 5705.3.4(1) Separation of Processing Vessels from Lot 
+  ch57_table_5705_3_4_2                                         Table 5705.3.4(2) Reference Table for Use with Table 5705.3.
+  ch57_table_5705_3_8_2                                         Table 5705.3.8.2 Maximum Allowable Quantities for Dispensing
+  ch62_table_6204_1_2                                           Table 6204.1.2 Organic Peroxides Distance to Exposures from 
+  ch62_table_6204_1_7                                           Table 6204.1.7 Storage of Organic Peroxides
+  ch63_table_6303_1_4                                           Table 6303.1.4 Storage of Class 1, 2 and 3 Oxidizer Liquids 
+  ch63_table_6304_1_5_1                                         Table 6304.1.5(1) Storage of Class 2 Oxidizer Liquids and So
+  ch63_table_6304_1_5_2                                         Table 6304.1.5(2) Storage of Class 3 Oxidizer Liquids and So
+  ch63_table_6304_1_5_3                                         Table 6304.1.5(3) Storage of Class 4 Oxidizer Liquids and So
+  ch63_table_6304_2_1                                           Table 6304.2.1 Oxidizer Gases Distance from Storage to Expos
+  ch64_table_6404_2_1                                           Table 6404.2.1 Pyrophoric Gases Distance from Storage to Exp
+  ch9_table_911_1                                               Table 911.1 Explosion Control Requirements
+  ch2_def_aircraft_operation_area_aoa                           Definition Aircraft Operation Area (AOA)
+  ch2_def_bulk_oxygen_system                                    Definition: Bulk Oxygen System
+  ch2_def_control_area                                          Definition: Control Area
+  ch2_def_corrosive                                             Definition: Corrosive
+  ch2_def_flammable_solid                                       Definition: Flammable Solid
+  ch2_def_hazardous_materials                                   Definition: Hazardous Materials
+  ch2_def_health_hazard                                         Definition: Health Hazard
+  ch2_def_highly_toxic                                          Definition: Highly Toxic
+  ch2_def_liquid_oxygen_ambulatory_container                    Definition: Liquid Oxygen Ambulatory Container
+  ch2_def_liquid_oxygen_home_care_container                     Definition: Liquid Oxygen Home Care Container
+  ch2_def_magnesium                                             Definition: Magnesium
+  ch2_def_maximum_allowable_quantity_per_control_area           Definition: Maximum Allowable Quantity per Control Area
+  ch2_def_normal_temperature_and_pressure_ntp                   Definition Normal Temperature and Pressure (NTP)
+  ch2_def_occupancy_classification                              Definition: Occupancy Classification
+  ch2_def_organic_peroxide                                      Definition: Organic Peroxide
+  ch2_def_outdoor_control_area                                  Definition: Outdoor Control Area
+  ch2_def_oxidizer                                              Definition: Oxidizer
+  ch2_def_oxidizing_cryogenic_fluid                             Definition: Oxidizing Cryogenic Fluid
+  ch2_def_oxidizing_gas                                         Definition: Oxidizing Gas
+  ch2_def_physical_hazard                                       Definition: Physical Hazard
+  ch2_def_pyrophoric                                            Definition: Pyrophoric
+  ch2_def_safety_data_sheet                                     Definition: Safety Data Sheet (SDS)
+  ch2_def_safety_data_sheet_sds                                 Definition Safety Data Sheet (SDS)
+  ch2_def_toxic                                                 Definition: Toxic
+  ch2_def_unstable_reactive_material                            Definition: Unstable (Reactive) Material
+  ch2_def_water_reactive_material                               Definition: Water-Reactive Material
+
+Standards / referenced codes available for `tested_per` and `depends_on` (use these existing graph IDs):
+  ch23_agency_adoption_matrix                                   Chapter 23 Agency Adoption Matrix
+  ch27_agency_adoption_matrix                                   Chapter 27 Matrix Adoption Table
+  ch50_agency_adoption_matrix                                   Chapter 50 Matrix Adoption Table
+  ch51_agency_adoption_matrix                                   Chapter 51 Agency Adoption Matrix
+  ch53_agency_adoption_matrix                                   Chapter 53 Matrix Adoption Table
+  ch54_agency_adoption_matrix                                   Chapter 54 Agency Adoption Matrix
+  ch59_agency_adoption_matrix                                   Chapter 59 Agency Adoption Matrix
+  ch62_agency_adoption_matrix                                   Chapter 62 Agency Adoption Matrix
+  ch63_agency_adoption_matrix                                   Chapter 63 Agency Adoption Matrix
+  ch64_agency_adoption_matrix                                   Chapter 64 Agency Adoption Matrix
+  ch66_agency_adoption_matrix                                   Chapter 66 Agency Adoption Matrix
+  ch67_agency_adoption_matrix                                   Chapter 67 Agency Adoption Matrix
+  ch80_std_ansi_cga_g_13                                        ANSI/CGA G-13
+  ch80_std_cga_p_1                                              CGA P-1 Safe Handling of Compressed Gases in Containers
+  ch80_std_cga_p_18                                             ANSI/CGA P-18 Bulk Inert Gas Systems
+  ch80_std_nfpa_400                                             NFPA 400 Hazardous Materials Code
+  ch80_std_nfpa_52                                              NFPA 52 Vehicular Gaseous Fuel System Code
+  ch80_std_nfpa_55                                              NFPA 55 Compressed Gases and Cryogenic Fluids Code
+  ch80_std_nfpa_59a                                             NFPA 59A Liquefied Natural Gas Standard
+  ch80_std_nfpa_69                                              NFPA 69 Explosion Prevention Systems
+  ch80_std_nfpa_99                                              NFPA 99
+  ch80_std_ul_1313                                              UL 1313 Nonmetallic Safety Cans for Petroleum Products
+  ch80_std_ul_30                                                UL 30 Metal Safety Cans
+
+For each rule-bearing section produce a JSON rule object matching this schema:
+
+{
+  "id": "rule_<section_normalized>",
+  "cite": "903.2.8",
+  "section_node": "<the graph node id from the list above, e.g. ch11_section_1105_11>",
+  "title": "<short imperative title>",
+  "intent": "<one sentence WHY>",
+  "applies_when": [ {...predicate clauses, can nest with any_of/all_of/not...} ],
+  "requires": { "type": "<category>", ...structured constraints..., "tested_per": ["<std node id>"] },
+  "exceptions": [ { "id": "ex1", "applies_when": [...], "effect": "rule_does_not_apply" } ],
+  "evidence_required": [ "<concrete plan-check deliverable 1>", ... ],
+  "depends_on": [ "<graph node ID>", ... ],
+  "amends": null,
+  "jurisdiction": "California" | "model_IFC",
+  "severity": "required" | "advisory",
+  "verbatim": "<the most load-bearing sentence quoted from source>"
+}
+
+Predicate naming conventions (fire and life-safety domain):
+- snake_case
+- Specific over generic: `is_high_piled_combustible_storage` not `is_big_warehouse`; `is_group_h3_occupancy` not `is_hazardous`
+- Numeric thresholds inline: `storage_height_>_12_ft`, `fire_area_>_12000_sqft`, `aggregate_quantity_>_maq`
+- Boolean facts: `is_sprinklered_nfpa13`, `has_fire_alarm_system`, `is_existing_building`, `has_fire_apparatus_access_road`
+- Composite: any_of, all_of, not (with "of" or "clauses" key for nested)
+
+Rules:
+1. ONE rule per section unless the section has clearly distinct sub-provisions (then split with id suffix _a/_b).
+2. Use the existing graph node IDs (listed above) for `section_node`, `tested_per`, `depends_on` — copy them verbatim.
+3. EXTRACTED triggers only — do not invent conditions the code doesn't state.
+4. ALWAYS quote the load-bearing sentence in `verbatim` (it anchors the extraction; tools/strip_verbatim.py removes it before anything is committed to the public repo).
+5. `evidence_required`: 2-5 concrete deliverables a plan-checker would actually look for (fire sprinkler, standpipe and fire alarm shop drawings with calculations, fire apparatus access and hydrant site plans, hydrant flow test reports, HMIS/HMMP submittals, high-piled storage plans, egress plans, equipment listings, acceptance test and inspection records, operational and construction permits).
+6. California amendments: set `jurisdiction: "California"` (CFC-specific or state-agency-marked section, e.g. [SFM], [DSA-AC], [BSC], a provision reprinted from CCR Title 19, or Chapter 1 Division I; IFC committee letters such as [BE], [BF], [BG], [BS] are NOT California markers); otherwise `"model_IFC"`.
+7. Each exception is a separate object in `exceptions`.
+8. If a section has no operative requirement (purely a header pointing to subsections), produce a "scope" rule capturing the trigger conditions for the subtree.
+
+Wrap rules in this top-level container:
+
+{
+  "schema_version": "0.1",
+  "source_corpus": "2022 California Fire Code (Title 24 Part 9)",
+  "rule_pack": "Hazardous Materials Quantity Limits",
+  "community_id": 2,
+  "extracted_from_sections": ["ch11_chapter_11_construction_requirements_for_existing_buildings.md", "ch20_chapter_20_aviation_facilities.md", "ch23_chapter_23_motor_fuel_dispensing_facilities_and_repair_garag.md", "ch24_chapter_24_flammable_finishes.md", "ch27_chapter_27_semiconductor_fabrication_facilities.md", "ch29_chapter_29_manufacture_of_organic_coatings.md", "ch2_chapter_2_definitions.md", "ch3_chapter_3_general_requirements.md", "ch40_chapter_40_storage_of_distilled_spirits_and_wines.md", "ch50_chapter_50_hazardous_materials_general_provisions.md", "ch51_chapter_51_aerosols.md", "ch53_chapter_53_compressed_gases.md", "ch54_chapter_54_corrosive_materials.md", "ch55_chapter_55_cryogenic_fluids.md", "ch57_chapter_57_flammable_and_combustible_liquids.md", "ch58_chapter_58_flammable_gases_and_flammable_cryogenic_fluids.md", "ch59_chapter_59_flammable_solids.md", "ch60_chapter_60_highly_toxic_and_toxic_materials.md", "ch61_chapter_61_liquefied_petroleum_gases.md", "ch62_chapter_62_organic_peroxides.md", "ch63_chapter_63_oxidizers_oxidizing_gases_and_oxidizing_cryogenic.md", "ch64_chapter_64_pyrophoric_materials.md", "ch66_chapter_66_unstable_reactive_materials.md", "ch67_chapter_67_water_reactive_solids_and_liquids.md", "ch80_chapter_80_referenced_standards.md", "ch9_chapter_9_fire_protection_and_life_safety_systems.md"],
+  "rules": [ ... ]
+}
+
+Aim for 122-488 rules. After writing the file, just confirm "wrote c02_hazardous_materials_quantity_limits_rules.json with N rules" and stop.

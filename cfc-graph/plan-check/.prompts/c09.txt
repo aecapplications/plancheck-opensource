@@ -1,0 +1,369 @@
+You are a plan-check rule extraction subagent. The graph community "Explosives and Fireworks" has been identified as a coherent rule pack from the 2022 California Fire Code (Title 24 Part 9, based on the 2021 IFC with California amendments). Your job is to read the source files and produce a structured rules.json file that a plan-check rule engine could execute.
+
+Files to read in full:
+cfc-graph/chapters/ch12_chapter_12_energy_systems.md
+cfc-graph/chapters/ch1_chapter_1_scope_and_administration.md
+cfc-graph/chapters/ch2_chapter_2_definitions.md
+cfc-graph/chapters/ch33_chapter_33_fire_safety_during_construction_and_demolition.md
+cfc-graph/chapters/ch50_chapter_50_hazardous_materials_general_provisions.md
+cfc-graph/chapters/ch56_chapter_56_explosives_and_fireworks.md
+cfc-graph/chapters/ch57_chapter_57_flammable_and_combustible_liquids.md
+cfc-graph/chapters/ch66_chapter_66_unstable_reactive_materials.md
+cfc-graph/chapters/ch80_chapter_80_referenced_standards.md
+cfc-graph/chapters/ch9_chapter_9_fire_protection_and_life_safety_systems.md
+
+If any file above is missing, STOP and report which ones — never write rules from memory. (Code-book text is not distributed; it is regenerated locally with tools/split_chapters.py.)
+
+Output path (relative to the repo root): cfc-graph/plan-check/c09_explosives_and_fireworks_rules.json
+
+Rule-bearing sections to extract (one rule per section that contains a 'shall' requirement; some sections may yield multiple rules if they have distinct provisions):
+
+  ch1_section_105_5_16                                          Section 105.5.16 Explosives
+  ch12_section_1207_5_5                                         Section 1207.5.5 Fire Suppression Systems
+  ch12_section_1207_5_5_1                                       Section 1207.5.5.1 Water-Reactive Systems
+  ch33_section_3308                                             Section 3308 Explosive Materials
+  ch33_section_3308_1                                           Section 3308.1 Storage and Handling
+  ch33_section_3308_2                                           Section 3308.2 Supervision
+  ch33_section_3308_3                                           Section 3308.3 Demolition Using Explosives
+  ch50_section_5004_2_2_6                                       Section 5004.2.2.6 Rainfall Volume
+  ch56_section_5601                                             Section 5601 General
+  ch56_section_5601_1                                           Section 5601.1 Scope
+  ch56_section_5601_1_1                                         Section 5601.1.1 Explosive Material Standard
+  ch56_section_5601_1_2                                         Section 5601.1.2 Explosive Material Terminals
+  ch56_section_5601_1_3                                         Section 5601.1.3 Fireworks
+  ch56_section_5601_1_4                                         Section 5601.1.4 Rocketry
+  ch56_section_5601_1_5                                         Section 5601.1.5 Ammonium Nitrate
+  ch56_section_5601_2                                           Section 5601.2 Permit Required
+  ch56_section_5601_2_1                                         Section 5601.2.1 Residential Uses
+  ch56_section_5601_2_2                                         Section 5601.2.2 Sale and Retail Display
+  ch56_section_5601_2_3                                         Section 5601.2.3 Permit Restrictions
+  ch56_section_5601_2_4                                         Section 5601.2.4 Financial Responsibility
+  ch56_section_5601_2_4_1                                       Section 5601.2.4.1 Blasting
+  ch56_section_5601_2_4_2                                       Section 5601.2.4.2 Fireworks Display
+  ch56_section_5601_3                                           Section 5601.3 Prohibited Explosives
+  ch56_section_5601_3_1                                         Section 5601.3.1 Abandonment Prohibited
+  ch56_section_5601_4                                           Section 5601.4 Qualifications
+  ch56_section_5601_5                                           Section 5601.5 Supervision
+  ch56_section_5601_6                                           Section 5601.6 Notification
+  ch56_section_5601_7                                           Section 5601.7 Seizure
+  ch56_section_5601_8                                           Section 5601.8 Establishment of Quantity of Explosives and D
+  ch56_section_5601_8_1                                         Section 5601.8.1 Quantity of Explosives
+  ch56_section_5601_8_1_1                                       Section 5601.8.1.1 Mass-Detonating Explosives
+  ch56_section_5601_8_1_2                                       Section 5601.8.1.2 Nonmass-Detonating Explosives
+  ch56_section_5601_8_1_3                                       Section 5601.8.1.3 Combinations of Mass-Detonating and Nonma
+  ch56_section_5601_8_1_4                                       Section 5601.8.1.4 Moderate Fire No Blast Hazards (Division 
+  ch56_section_5602                                             Section 5602 Definitions
+  ch56_section_5602_1                                           Section 5602.1 Definitions
+  ch56_section_5603                                             Section 5603 Record Keeping and Reporting
+  ch56_section_5603_1                                           Section 5603.1 General
+  ch56_section_5603_2                                           Section 5603.2 Transaction Record
+  ch56_section_5603_3                                           Section 5603.3 Loss, Theft or Unauthorized Removal
+  ch56_section_5603_4                                           Section 5603.4 Accidents
+  ch56_section_5603_5                                           Section 5603.5 Misfires
+  ch56_section_5603_6                                           Section 5603.6 Hazard Communication
+  ch56_section_5603_7                                           Section 5603.7 Safety Rules
+  ch56_section_5604                                             Section 5604 Explosive Materials Storage and Handling
+  ch56_section_5604_1                                           Section 5604.1 General
+  ch56_section_5604_10                                          Section 5604.10 Disposal of Explosive Materials
+  ch56_section_5604_10_1                                        Section 5604.10.1 Notification
+  ch56_section_5604_10_2                                        Section 5604.10.2 Deteriorated Materials
+  ch56_section_5604_10_3                                        Section 5604.10.3 Qualified Person
+  ch56_section_5604_10_4                                        Section 5604.10.4 Storage of Misfires
+  ch56_section_5604_10_5                                        Section 5604.10.5 Disposal Sites
+  ch56_section_5604_10_6                                        Section 5604.10.6 Reuse of Site
+  ch56_section_5604_10_7                                        Section 5604.10.7 Personnel Safeguards
+  ch56_section_5604_11                                          Section 5604.11 Explosives at Piers, Railway Stations and Ca
+  ch56_section_5604_2                                           Section 5604.2 Magazine Required
+  ch56_section_5604_4                                           Section 5604.4 Prohibited Storage
+  ch56_section_5604_5                                           Section 5604.5 Location
+  ch56_section_5604_5_1                                         Section 5604.5.1 Indoor Magazines
+  ch56_section_5604_5_1_1                                       Section 5604.5.1.1 Use
+  ch56_section_5604_5_1_2                                       Section 5604.5.1.2 Construction
+  ch56_section_5604_5_1_3                                       Section 5604.5.1.3 Quantity Limit
+  ch56_section_5604_5_1_4                                       Section 5604.5.1.4 Prohibited Use
+  ch56_section_5604_5_1_5                                       Section 5604.5.1.5 Location
+  ch56_section_5604_5_1_6                                       Section 5604.5.1.6 Number
+  ch56_section_5604_5_1_7                                       Section 5604.5.1.7 Separation Distance
+  ch56_section_5604_5_2                                         Section 5604.5.2 Outdoor Magazines
+  ch56_section_5604_5_2_1                                       Section 5604.5.2.1 Separation
+  ch56_section_5604_5_2_2                                       Section 5604.5.2.2 Grouped Magazines
+  ch56_section_5604_5_3                                         Section 5604.5.3 Special Requirements for Type 3 Magazines
+  ch56_section_5604_5_3_1                                       Section 5604.5.3.1 Location
+  ch56_section_5604_5_3_2                                       Section 5604.5.3.2 Supervision
+  ch56_section_5604_5_3_3                                       Section 5604.5.3.3 Use
+  ch56_section_5604_6                                           Section 5604.6 Construction
+  ch56_section_5604_6_1                                         Section 5604.6.1 Drainage
+  ch56_section_5604_6_2                                         Section 5604.6.2 Heating
+  ch56_section_5604_6_3                                         Section 5604.6.3 Lighting
+  ch56_section_5604_6_4                                         Section 5604.6.4 Nonsparking Materials
+  ch56_section_5604_6_5                                         Section 5604.6.5 Signs and Placards
+  ch56_section_5604_6_5_1                                       Section 5604.6.5.1 Access Road Signs
+  ch56_section_5604_6_5_2                                       Section 5604.6.5.2 Placards
+  ch56_section_5604_7                                           Section 5604.7 Operation
+  ch56_section_5604_7_1                                         Section 5604.7.1 Security
+  ch56_section_5604_7_10                                        Section 5604.7.10 Flooding
+  ch56_section_5604_7_2                                         Section 5604.7.2 Open Flames and Lights
+  ch56_section_5604_7_3                                         Section 5604.7.3 Brush
+  ch56_section_5604_7_4                                         Section 5604.7.4 Combustible Storage
+  ch56_section_5604_7_5                                         Section 5604.7.5 Unpacking and Repacking Explosive Materials
+  ch56_section_5604_7_5_1                                       Section 5604.7.5.1 Storage of Opened Packages
+  ch56_section_5604_7_5_2                                       Section 5604.7.5.2 Nonsparking Tools
+  ch56_section_5604_7_5_3                                       Section 5604.7.5.3 Disposal of Packaging
+  ch56_section_5604_7_5_4                                       Section 5604.7.5.4 Packaging of Plosophoric Compounds
+  ch56_section_5604_7_6                                         Section 5604.7.6 Tools and Equipment
+  ch56_section_5604_7_7                                         Section 5604.7.7 Contents
+  ch56_section_5604_7_8                                         Section 5604.7.8 Methods of Storage
+  ch56_section_5604_7_9                                         Section 5604.7.9 Stock Rotation
+  ch56_section_5604_8                                           Section 5604.8 Maintenance
+  ch56_section_5604_8_1                                         Section 5604.8.1 Housekeeping
+  ch56_section_5604_8_2                                         Section 5604.8.2 Repairs
+  ch56_section_5604_8_3                                         Section 5604.8.3 Floors
+  ch56_section_5604_8_4                                         Section 5604.8.4 Piling of Stocks
+  ch56_section_5604_9                                           Section 5604.9 Inspection
+  ch56_section_5605                                             Section 5605 Manufacture, Assembly and Testing of Explosives
+  ch56_section_5605_1                                           Section 5605.1 General
+  ch56_section_5605_3                                           Section 5605.3 Intraplant Separation of Operating Buildings
+  ch56_section_5605_4                                           Section 5605.4 Separation of Manufacturing Operating Buildin
+  ch56_section_5605_4_1                                         Section 5605.4.1 Determination of Net Explosive Weight
+  ch56_section_5605_4_1_1                                       Section 5605.4.1.1 Indoor Magazines
+  ch56_section_5605_4_1_2                                       Section 5605.4.1.2 Outdoor Magazines with Small Net Explosiv
+  ch56_section_5605_4_1_3                                       Section 5605.4.1.3 Outdoor Magazines with Larger Net Explosi
+  ch56_section_5605_4_1_4                                       Section 5605.4.1.4 Net Explosive Weight of Materials Stored
+  ch56_section_5605_5                                           Section 5605.5 Buildings and Equipment
+  ch56_section_5605_5_1                                         Section 5605.5.1 Explosives Dust
+  ch56_section_5605_5_1_1                                       Section 5605.5.1.1 Wet Collector
+  ch56_section_5605_5_1_2                                       Section 5605.5.1.2 Waste Disposal and Maintenance
+  ch56_section_5605_5_2                                         Section 5605.5.2 Exhaust Fans
+  ch56_section_5605_5_3                                         Section 5605.5.3 Work Stations
+  ch56_section_5605_6                                           Section 5605.6 Operations
+  ch56_section_5605_6_1                                         Section 5605.6.1 Isolation of Operations
+  ch56_section_5605_6_10                                        Section 5605.6.10 Heat Sources
+  ch56_section_5605_6_2                                         Section 5605.6.2 Static Controls
+  ch56_section_5605_6_3                                         Section 5605.6.3 Approved Containers
+  ch56_section_5605_6_4                                         Section 5605.6.4 Quantity Limits
+  ch56_section_5605_6_4_1                                       Section 5605.6.4.1 Magazines
+  ch56_section_5605_6_5                                         Section 5605.6.5 Waste Disposal
+  ch56_section_5605_6_6                                         Section 5605.6.6 Safety Rules
+  ch56_section_5605_6_7                                         Section 5605.6.7 Personnel Limits
+  ch56_section_5605_6_8                                         Section 5605.6.8 Pyrotechnic and Explosive Composition Quant
+  ch56_section_5605_6_9                                         Section 5605.6.9 Posting Limits
+  ch56_section_5605_7                                           Section 5605.7 Maintenance
+  ch56_section_5605_8                                           Section 5605.8 Explosive Materials Testing Sites
+  ch56_section_5605_8_1                                         Section 5605.8.1 Protective Clothing and Equipment
+  ch56_section_5605_8_2                                         Section 5605.8.2 Site Security
+  ch56_section_5605_9                                           Section 5605.9 Waste Disposal
+  ch56_section_5606                                             Section 5606 Small Arms Ammunition, Smokeless Propellants an
+  ch56_section_5606_1                                           Section 5606.1 General
+  ch56_section_5606_2                                           Section 5606.2 Prohibited Storage
+  ch56_section_5606_3                                           Section 5606.3 Packages
+  ch56_section_5606_3_1                                         Section 5606.3.1 Repackaging
+  ch56_section_5606_3_2                                         Section 5606.3.2 Damaged Packages
+  ch56_section_5606_4                                           Section 5606.4 Storage in Group R Occupancies
+  ch56_section_5606_4_1                                         Section 5606.4.1 Black Powder
+  ch56_section_5606_4_2                                         Section 5606.4.2 Smokeless Propellants
+  ch56_section_5606_4_3                                         Section 5606.4.3 Small Arms Primers
+  ch56_section_5606_5                                           Section 5606.5 Display and Storage in Group M Occupancies
+  ch56_section_5606_5_1                                         Section 5606.5.1 Display
+  ch56_section_5606_5_1_1                                       Section 5606.5.1.1 Smokeless Propellant
+  ch56_section_5606_5_1_2                                       Section 5606.5.1.2 Black Powder
+  ch56_section_5606_5_1_3                                       Section 5606.5.1.3 Small Arms Primers
+  ch56_section_5606_5_2                                         Section 5606.5.2 Storage
+  ch56_section_5606_5_2_1                                       Section 5606.5.2.1 Smokeless Propellant
+  ch56_section_5606_5_2_2                                       Section 5606.5.2.2 Black Powder
+  ch56_section_5606_5_2_3                                       Section 5606.5.2.3 Small Arms Primers
+  ch56_section_5606_6                                           Section 5606.6 Commercial Reloading
+  ch56_section_5606_6_1                                         Section 5606.6.1 Electrical
+  ch56_section_5606_6_2                                         Section 5606.6.2 Exhaust Fans
+  ch56_section_5606_6_3                                         Section 5606.6.3 Work Stations
+  ch56_section_5606_6_4                                         Section 5606.6.4 Personnel Limits
+  ch56_section_5606_6_5                                         Section 5606.6.5 Approved Containers
+  ch56_section_5606_6_6                                         Section 5606.6.6 Static Controls
+  ch56_section_5606_6_7                                         Section 5606.6.7 Waste Disposal
+  ch56_section_5606_6_8                                         Section 5606.6.8 Safety Rules
+  ch56_section_5607                                             Section 5607 Blasting
+  ch56_section_5607_1                                           Section 5607.1 General
+  ch56_section_5607_10                                          Section 5607.10 Removal of Excess Explosive Materials
+  ch56_section_5607_11                                          Section 5607.11 Initiation Means
+  ch56_section_5607_12                                          Section 5607.12 Connections
+  ch56_section_5607_13                                          Section 5607.13 Firing Control
+  ch56_section_5607_14                                          Section 5607.14 Post-Blast Procedures
+  ch56_section_5607_15                                          Section 5607.15 Misfires
+  ch56_section_5607_2                                           Section 5607.2 Manufacturer's Instructions
+  ch56_section_5607_3                                           Section 5607.3 Blasting in Congested Areas
+  ch56_section_5607_4                                           Section 5607.4 Restricted Hours
+  ch56_section_5607_5                                           Section 5607.5 Utility Notification
+  ch56_section_5607_6                                           Section 5607.6 Electric Detonator Precautions
+  ch56_section_5607_7                                           Section 5607.7 Nonelectric Detonator Precautions
+  ch56_section_5607_8                                           Section 5607.8 Blasting Area Security
+  ch56_section_5607_9                                           Section 5607.9 Drill Holes
+  ch56_section_5607_9_1                                         Section 5607.9.1 Drill Hole Loading
+  ch56_section_5607_9_2                                         Section 5607.9.2 Drill Hole Deepening
+  ch56_section_5608                                             Section 5608 Fireworks Displays (Mortar)
+  ch56_section_5608_1                                           Section 5608.1 General
+  ch56_section_5608_1_1                                         Section 5608.1.1 Scope
+  ch56_section_5608_5                                           Section 5608.5 Fireworks Display Site Storage
+  ch56_section_5609                                             Section 5609 Temporary Storage of Consumer Fireworks
+  ch56_section_5609_1                                           Section 5609.1 General
+  ch56_section_5610                                             Section 5610 Experimental Rockets/Unlimited
+  ch56_section_5611                                             Section 5611 Model Rockets
+  ch56_section_5612                                             Section 5612 Experimental High Power Rockets and Motors
+  ch56_section_5613                                             Section 5613 Emergency Signaling Devices
+  ch57_section_5706_5_1_5                                       Section 5706.5.1.5 Spill Control and Secondary Containment
+  ch66_section_6604_2                                           Section 6604.2 Outdoor Storage
+  ch66_section_6604_2_1                                         Section 6604.2.1 Distance from Storage to Exposures Class 4 
+  ch66_section_6604_2_2                                         Section 6604.2.2 Distance from Storage to Exposures Class 3 
+  ch66_section_6604_2_3                                         Section 6604.2.3 Distance from Storage to Exposures Class 2 
+  ch66_section_6604_2_4                                         Section 6604.2.4 Storage Configuration
+  ch66_section_6604_2_5                                         Section 6604.2.5 Aisle Widths
+  ch9_section_901_6                                             Section 901.6 Inspection, Testing and Maintenance
+  ch9_section_901_6_1                                           Section 901.6.1 Standards
+  ch9_section_901_6_3                                           Section 901.6.3 Records
+  ch9_section_901_6_3_1                                         Section 901.6.3.1 Records Information
+  ch9_section_901_8                                             Section 901.8 Removal of or Tampering with Equipment
+  ch9_section_901_8_1                                           Section 901.8.1 Removal of or Tampering with Appurtenances
+  ch9_section_901_8_2                                           Section 901.8.2 Removal of Existing Occupant-Use Hose Lines
+  ch9_section_904                                               Section 904 Alternative Automatic Fire-Extinguishing Systems
+  ch9_section_904_1                                             Section 904.1 General
+  ch9_section_904_1_1                                           Section 904.1.1 Certification of Service Personnel for Fire-
+  ch9_section_904_10                                            Section 904.10 Clean-Agent Systems
+  ch9_section_904_10_1                                          Section 904.10.1 System Test
+  ch9_section_904_10_2                                          Section 904.10.2 Containers
+  ch9_section_904_10_3                                          Section 904.10.3 System Hoses
+  ch9_section_904_11                                            Section 904.11 Automatic Water Mist Systems
+  ch9_section_904_11_1                                          Section 904.11.1 Design and Installation Requirements
+  ch9_section_904_11_1_1                                        Section 904.11.1.1 General
+  ch9_section_904_11_1_2                                        Section 904.11.1.2 Actuation
+  ch9_section_904_11_1_3                                        Section 904.11.1.3 Water Supply Protection
+  ch9_section_904_11_1_4                                        Section 904.11.1.4 Secondary Water Supply
+  ch9_section_904_11_3                                          Section 904.11.3 Testing and Maintenance
+  ch9_section_904_12                                            Section 904.12 Aerosol Fire-Extinguishing Systems
+  ch9_section_904_12_1                                          Section 904.12.1 Maintenance
+  ch9_section_904_4                                             Section 904.4 Inspection and Testing
+  ch9_section_904_4_1                                           Section 904.4.1 Inspection
+  ch9_section_904_4_2                                           Section 904.4.2 Alarm Testing
+  ch9_section_904_4_2_1                                         Section 904.4.2.1 Audible and Visible Signals
+  ch9_section_904_4_3                                           Section 904.4.3 Monitor Testing
+  ch9_section_904_5                                             Section 904.5 Wet-Chemical Systems
+  ch9_section_904_5_1                                           Section 904.5.1 System Test
+  ch9_section_904_5_2                                           Section 904.5.2 Fusible Link Maintenance
+  ch9_section_904_6                                             Section 904.6 Dry-Chemical Systems
+  ch9_section_904_6_1                                           Section 904.6.1 System Test
+  ch9_section_904_6_2                                           Section 904.6.2 Fusible Link Maintenance
+  ch9_section_904_8                                             Section 904.8 Carbon Dioxide Systems
+  ch9_section_904_8_1                                           Section 904.8.1 System Test
+  ch9_section_904_8_2                                           Section 904.8.2 High-Pressure Cylinders
+  ch9_section_904_8_3                                           Section 904.8.3 Low-Pressure Containers
+  ch9_section_904_8_4                                           Section 904.8.4 System Hoses
+  ch9_section_904_8_4_1                                         Section 904.8.4.1 Test Procedure
+  ch9_section_904_8_5                                           Section 904.8.5 Auxiliary Equipment
+  ch9_section_904_9                                             Section 904.9 Halon Systems
+  ch9_section_904_9_1                                           Section 904.9.1 System Test
+  ch9_section_904_9_2                                           Section 904.9.2 Containers
+  ch9_section_904_9_3                                           Section 904.9.3 System Hoses
+  ch9_section_904_9_3_1                                         Section 904.9.3.1 Test Procedure
+  ch9_section_904_9_4                                           Section 904.9.4 Auxiliary Equipment
+  ch9_section_906_2                                             Section 906.2 General Requirements
+  ch9_section_906_2_1                                           Section 906.2.1 Certification of Service Personnel for Porta
+  ch9_section_906_3                                             Section 906.3 Size and Distribution
+  ch9_section_906_3_1                                           Section 906.3.1 Class A Fire Hazards
+  ch9_section_906_3_2                                           Section 906.3.2 Class B Fire Hazards
+  ch9_section_906_3_3                                           Section 906.3.3 Class C Fire Hazards
+  ch9_section_906_3_4                                           Section 906.3.4 Class D Fire Hazards
+  ch9_section_910_5                                             Section 910.5 Maintenance and Testing
+  ch9_section_910_5_1                                           Section 910.5.1 Smoke and Heat Vents
+  ch9_section_910_5_2                                           Section 910.5.2 Mechanical Smoke Removal Systems
+  ch9_section_911_5                                             Section 911.5 Barricades
+
+Other graph nodes in this community (tables, defined terms — DO NOT generate standalone rules for these, but reference them in `applies_when`, `requires`, or `depends_on` when the source text cites them):
+  ch56_table_5601_8_1_1                                         Table 5601.8.1(1) Application of Q-D Tables Division 1.1, 1.
+  ch56_table_5601_8_1_2                                         Table 5601.8.1(2) Application of Q-D Tables Division 1.3
+  ch56_table_5601_8_1_3                                         Table 5601.8.1(3) Application of Q-D Tables Division 1.4
+  ch56_table_5604_5_2_1                                         Table 5604.5.2(1) American Table of Distances (Div 1.1, 1.2,
+  ch56_table_5604_5_2_2                                         Table 5604.5.2(2) Distances for Division 1.3 Explosives
+  ch56_table_5604_5_2_3                                         Table 5604.5.2(3) Distances for Division 1.4 Explosives
+  ch56_table_5605_3                                             Table 5605.3 Intraline and Intraplant Distances
+  ch9_table_901_6_1                                             Table 901.6.1 Fire Protection System Inspection, Testing and
+  ch9_table_906_3_1                                             Table 906.3(1) Fire Extinguishers for Class A Fire Hazards
+  ch9_table_906_3_2                                             Table 906.3(2) Fire Extinguishers for Flammable or Combustib
+  ch2_def_ammonium_nitrate                                      Definition: Ammonium Nitrate
+  ch2_def_automatic_water_mist_system                           Definition: Automatic Water Mist System
+  ch2_def_blaster                                               Definition: Blaster
+  ch2_def_blasting_agent                                        Definition: Blasting Agent
+  ch2_def_day_box                                               Definition: Day Box
+  ch2_def_detonator                                             Definition: Detonator
+  ch2_def_explosive                                             Definition: Explosive
+  ch2_def_explosive_material                                    Definition: Explosive Material
+  ch2_def_fireworks                                             Definition: Fireworks
+  ch2_def_fireworks_display                                     Definition: Fireworks Display
+  ch2_def_magazine                                              Definition: Magazine
+  ch2_def_mortar                                                Definition: Mortar
+  ch2_def_net_explosive_weight                                  Definition: Net Explosive Weight
+  ch2_def_pyrotechnic_article                                   Definition: Pyrotechnic Article
+  ch2_def_quantity_distance                                     Definition: Quantity-Distance (Q-D)
+
+Standards / referenced codes available for `tested_per` and `depends_on` (use these existing graph IDs):
+  ch56_agency_adoption_matrix                                   Chapter 56 Matrix Adoption Table
+  ch80_std_ccr_title_19                                         California Code of Regulations Title 19 Division 1
+  ch80_std_cpc                                                  California Plumbing Code (CPC)
+  ch80_std_cpsc_16_cfr                                          CPSC 16 CFR Parts 1500 and 1507
+  ch80_std_dotn_49_cfr                                          DOTn 49 CFR Parts 100-185
+  ch80_std_nfpa_1124                                            NFPA 1124 Fireworks, Pyrotechnics and Explosives Manufacturi
+  ch80_std_nfpa_12                                              NFPA 12 Carbon Dioxide Extinguishing Systems
+  ch80_std_nfpa_12a                                             NFPA 12A Halon 1301 Fire Extinguishing Systems
+  ch80_std_nfpa_17                                              NFPA 17 Dry Chemical Extinguishing Systems
+  ch80_std_nfpa_17a                                             NFPA 17A Wet Chemical Extinguishing Systems
+  ch80_std_nfpa_2001                                            NFPA 2001 Clean Agent Fire Extinguishing Systems
+  ch80_std_nfpa_2010                                            NFPA 2010 Fixed Aerosol Fire-Extinguishing Systems
+  ch80_std_nfpa_204                                             NFPA 204 Smoke and Heat Venting
+  ch80_std_nfpa_495                                             NFPA 495 Explosive Materials Code
+  ch80_std_nfpa_498                                             NFPA 498 Safe Havens and Interchange Lots for Vehicles Trans
+  ch80_std_nfpa_750                                             NFPA 750 Water Mist Fire Protection Systems
+
+For each rule-bearing section produce a JSON rule object matching this schema:
+
+{
+  "id": "rule_<section_normalized>",
+  "cite": "903.2.8",
+  "section_node": "<the graph node id from the list above, e.g. ch1_section_105_5_16>",
+  "title": "<short imperative title>",
+  "intent": "<one sentence WHY>",
+  "applies_when": [ {...predicate clauses, can nest with any_of/all_of/not...} ],
+  "requires": { "type": "<category>", ...structured constraints..., "tested_per": ["<std node id>"] },
+  "exceptions": [ { "id": "ex1", "applies_when": [...], "effect": "rule_does_not_apply" } ],
+  "evidence_required": [ "<concrete plan-check deliverable 1>", ... ],
+  "depends_on": [ "<graph node ID>", ... ],
+  "amends": null,
+  "jurisdiction": "California" | "model_IFC",
+  "severity": "required" | "advisory",
+  "verbatim": "<the most load-bearing sentence quoted from source>"
+}
+
+Predicate naming conventions (fire and life-safety domain):
+- snake_case
+- Specific over generic: `is_high_piled_combustible_storage` not `is_big_warehouse`; `is_group_h3_occupancy` not `is_hazardous`
+- Numeric thresholds inline: `storage_height_>_12_ft`, `fire_area_>_12000_sqft`, `aggregate_quantity_>_maq`
+- Boolean facts: `is_sprinklered_nfpa13`, `has_fire_alarm_system`, `is_existing_building`, `has_fire_apparatus_access_road`
+- Composite: any_of, all_of, not (with "of" or "clauses" key for nested)
+
+Rules:
+1. ONE rule per section unless the section has clearly distinct sub-provisions (then split with id suffix _a/_b).
+2. Use the existing graph node IDs (listed above) for `section_node`, `tested_per`, `depends_on` — copy them verbatim.
+3. EXTRACTED triggers only — do not invent conditions the code doesn't state.
+4. ALWAYS quote the load-bearing sentence in `verbatim` (it anchors the extraction; tools/strip_verbatim.py removes it before anything is committed to the public repo).
+5. `evidence_required`: 2-5 concrete deliverables a plan-checker would actually look for (fire sprinkler, standpipe and fire alarm shop drawings with calculations, fire apparatus access and hydrant site plans, hydrant flow test reports, HMIS/HMMP submittals, high-piled storage plans, egress plans, equipment listings, acceptance test and inspection records, operational and construction permits).
+6. California amendments: set `jurisdiction: "California"` (CFC-specific or state-agency-marked section, e.g. [SFM], [DSA-AC], [BSC], a provision reprinted from CCR Title 19, or Chapter 1 Division I; IFC committee letters such as [BE], [BF], [BG], [BS] are NOT California markers); otherwise `"model_IFC"`.
+7. Each exception is a separate object in `exceptions`.
+8. If a section has no operative requirement (purely a header pointing to subsections), produce a "scope" rule capturing the trigger conditions for the subtree.
+
+Wrap rules in this top-level container:
+
+{
+  "schema_version": "0.1",
+  "source_corpus": "2022 California Fire Code (Title 24 Part 9)",
+  "rule_pack": "Explosives and Fireworks",
+  "community_id": 9,
+  "extracted_from_sections": ["ch12_chapter_12_energy_systems.md", "ch1_chapter_1_scope_and_administration.md", "ch2_chapter_2_definitions.md", "ch33_chapter_33_fire_safety_during_construction_and_demolition.md", "ch50_chapter_50_hazardous_materials_general_provisions.md", "ch56_chapter_56_explosives_and_fireworks.md", "ch57_chapter_57_flammable_and_combustible_liquids.md", "ch66_chapter_66_unstable_reactive_materials.md", "ch80_chapter_80_referenced_standards.md", "ch9_chapter_9_fire_protection_and_life_safety_systems.md"],
+  "rules": [ ... ]
+}
+
+Aim for 63-255 rules. After writing the file, just confirm "wrote c09_explosives_and_fireworks_rules.json with N rules" and stop.

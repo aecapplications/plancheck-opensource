@@ -1,0 +1,111 @@
+You are a plan-check rule extraction subagent. The graph community "Firefighter Air Replenishment" has been identified as a coherent rule pack from the 2022 California Fire Code (Title 24 Part 9, based on the 2021 IFC with California amendments). Your job is to read the source files and produce a structured rules.json file that a plan-check rule engine could execute.
+
+Files to read in full:
+cfc-graph/chapters/appl_appendix_l_requirements_for_fire_fighter_air_replenishment_s.md
+cfc-graph/chapters/ch2_chapter_2_definitions.md
+cfc-graph/chapters/ch80_chapter_80_referenced_standards.md
+
+If any file above is missing, STOP and report which ones — never write rules from memory. (Code-book text is not distributed; it is regenerated locally with tools/split_chapters.py.)
+
+Output path (relative to the repo root): cfc-graph/plan-check/c32_firefighter_air_replenishment_rules.json
+
+Rule-bearing sections to extract (one rule per section that contains a 'shall' requirement; some sections may yield multiple rules if they have distinct provisions):
+
+  appl_section_l101                                             Section L101 General
+  appl_section_l101_1                                           Section L101.1 Scope
+  appl_section_l102                                             Section L102 Definitions
+  appl_section_l102_1                                           Section L102.1 Definitions
+  appl_section_l103                                             Section L103 Permits
+  appl_section_l103_1                                           Section L103.1 Permits
+  appl_section_l103_2                                           Section L103.2 Construction Permit
+  appl_section_l103_3                                           Section L103.3 Operational Permit
+  appl_section_l104                                             Section L104 Design and Installation
+  appl_section_l104_1                                           Section L104.1 Design and Installation
+  appl_section_l104_10                                          Section L104.10 Protection of Piping
+  appl_section_l104_11                                          Section L104.11 Compatibility
+  appl_section_l104_12                                          Section L104.12 Security
+  appl_section_l104_13                                          Section L104.13 Fill Stations
+  appl_section_l104_13_1                                        Section L104.13.1 Fill Station Location
+  appl_section_l104_13_2                                        Section L104.13.2 Fill Station Design
+  appl_section_l104_13_3                                        Section L104.13.3 Cylinder Refill Rate
+  appl_section_l104_14                                          Section L104.14 External Mobile Air Connection
+  appl_section_l104_14_1                                        Section L104.14.1 Location
+  appl_section_l104_14_2                                        Section L104.14.2 Protection from Vehicles
+  appl_section_l104_14_3                                        Section L104.14.3 Clear Space Around Connections
+  appl_section_l104_15                                          Section L104.15 Air-Monitoring System
+  appl_section_l104_15_1                                        Section L104.15.1 Alarm Conditions
+  appl_section_l104_15_2                                        Section L104.15.2 Alarm Supervision, Monitoring and Notifica
+  appl_section_l104_15_3                                        Section L104.15.3 Air Quality Status Display
+  appl_section_l104_2_2                                         Section L104.2.2 Air Quality
+  appl_section_l104_3                                           Section L104.3 Design and Operating Pressure
+  appl_section_l104_4                                           Section L104.4 Cylinder Refill Rate
+  appl_section_l104_5                                           Section L104.5 Breathing Air Supply
+  appl_section_l104_5_1                                         Section L104.5.1 Stored Pressure Air Supply
+  appl_section_l104_5_2                                         Section L104.5.2 Retrofit of External Mobile Air Connection
+  appl_section_l104_6                                           Section L104.6 Isolation Valves
+  appl_section_l104_8                                           Section L104.8 Materials and Equipment
+  appl_section_l104_9                                           Section L104.9 Welded Connections
+  appl_section_l105                                             Section L105 Acceptance Tests
+  appl_section_l105_1                                           Section L105.1 Acceptance Tests
+  appl_section_l106                                             Section L106 Inspection, Testing and Maintenance
+  appl_section_l106_1                                           Section L106.1 Periodic Inspection, Testing and Maintenance
+  appl_section_l107                                             Section L107 Referenced Standards
+  appl_section_l107_1                                           Section L107.1 General
+
+Other graph nodes in this community (tables, defined terms — DO NOT generate standalone rules for these, but reference them in `applies_when`, `requires`, or `depends_on` when the source text cites them):
+  appl_table_l107_1                                             Table L107.1 Referenced Standards
+  ch2_def_fire_fighter_air_replenishment_system                 Definition Fire Fighter Air Replenishment System (FARS)
+
+Standards / referenced codes available for `tested_per` and `depends_on` (use these existing graph IDs):
+  appl_agency_adoption_matrix                                   Appendix L Matrix Adoption Table
+  ch80_std_nfpa_1901                                            NFPA 1901 Standard for Automotive Fire Apparatus
+  ch80_std_nfpa_1989                                            NFPA 1989 Breathing Air Quality for Fire Emergency Services 
+
+For each rule-bearing section produce a JSON rule object matching this schema:
+
+{
+  "id": "rule_<section_normalized>",
+  "cite": "903.2.8",
+  "section_node": "<the graph node id from the list above, e.g. appl_section_l101>",
+  "title": "<short imperative title>",
+  "intent": "<one sentence WHY>",
+  "applies_when": [ {...predicate clauses, can nest with any_of/all_of/not...} ],
+  "requires": { "type": "<category>", ...structured constraints..., "tested_per": ["<std node id>"] },
+  "exceptions": [ { "id": "ex1", "applies_when": [...], "effect": "rule_does_not_apply" } ],
+  "evidence_required": [ "<concrete plan-check deliverable 1>", ... ],
+  "depends_on": [ "<graph node ID>", ... ],
+  "amends": null,
+  "jurisdiction": "California" | "model_IFC",
+  "severity": "required" | "advisory",
+  "verbatim": "<the most load-bearing sentence quoted from source>"
+}
+
+Predicate naming conventions (fire and life-safety domain):
+- snake_case
+- Specific over generic: `is_high_piled_combustible_storage` not `is_big_warehouse`; `is_group_h3_occupancy` not `is_hazardous`
+- Numeric thresholds inline: `storage_height_>_12_ft`, `fire_area_>_12000_sqft`, `aggregate_quantity_>_maq`
+- Boolean facts: `is_sprinklered_nfpa13`, `has_fire_alarm_system`, `is_existing_building`, `has_fire_apparatus_access_road`
+- Composite: any_of, all_of, not (with "of" or "clauses" key for nested)
+
+Rules:
+1. ONE rule per section unless the section has clearly distinct sub-provisions (then split with id suffix _a/_b).
+2. Use the existing graph node IDs (listed above) for `section_node`, `tested_per`, `depends_on` — copy them verbatim.
+3. EXTRACTED triggers only — do not invent conditions the code doesn't state.
+4. ALWAYS quote the load-bearing sentence in `verbatim` (it anchors the extraction; tools/strip_verbatim.py removes it before anything is committed to the public repo).
+5. `evidence_required`: 2-5 concrete deliverables a plan-checker would actually look for (fire sprinkler, standpipe and fire alarm shop drawings with calculations, fire apparatus access and hydrant site plans, hydrant flow test reports, HMIS/HMMP submittals, high-piled storage plans, egress plans, equipment listings, acceptance test and inspection records, operational and construction permits).
+6. California amendments: set `jurisdiction: "California"` (CFC-specific or state-agency-marked section, e.g. [SFM], [DSA-AC], [BSC], a provision reprinted from CCR Title 19, or Chapter 1 Division I; IFC committee letters such as [BE], [BF], [BG], [BS] are NOT California markers); otherwise `"model_IFC"`.
+7. Each exception is a separate object in `exceptions`.
+8. If a section has no operative requirement (purely a header pointing to subsections), produce a "scope" rule capturing the trigger conditions for the subtree.
+
+Wrap rules in this top-level container:
+
+{
+  "schema_version": "0.1",
+  "source_corpus": "2022 California Fire Code (Title 24 Part 9)",
+  "rule_pack": "Firefighter Air Replenishment",
+  "community_id": 32,
+  "extracted_from_sections": ["appl_appendix_l_requirements_for_fire_fighter_air_replenishment_s.md", "ch2_chapter_2_definitions.md", "ch80_chapter_80_referenced_standards.md"],
+  "rules": [ ... ]
+}
+
+Aim for 10-40 rules. After writing the file, just confirm "wrote c32_firefighter_air_replenishment_rules.json with N rules" and stop.

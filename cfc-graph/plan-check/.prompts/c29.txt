@@ -1,0 +1,135 @@
+You are a plan-check rule extraction subagent. The graph community "Motor Fuel Dispensing Systems" has been identified as a coherent rule pack from the 2022 California Fire Code (Title 24 Part 9, based on the 2021 IFC with California amendments). Your job is to read the source files and produce a structured rules.json file that a plan-check rule engine could execute.
+
+Files to read in full:
+cfc-graph/chapters/ch23_chapter_23_motor_fuel_dispensing_facilities_and_repair_garag.md
+cfc-graph/chapters/ch2_chapter_2_definitions.md
+cfc-graph/chapters/ch57_chapter_57_flammable_and_combustible_liquids.md
+cfc-graph/chapters/ch80_chapter_80_referenced_standards.md
+
+If any file above is missing, STOP and report which ones — never write rules from memory. (Code-book text is not distributed; it is regenerated locally with tools/split_chapters.py.)
+
+Output path (relative to the repo root): cfc-graph/plan-check/c29_motor_fuel_dispensing_systems_rules.json
+
+Rule-bearing sections to extract (one rule per section that contains a 'shall' requirement; some sections may yield multiple rules if they have distinct provisions):
+
+  ch23_section_2303                                             Section 2303 Location of Dispensing Devices
+  ch23_section_2303_1                                           Section 2303.1 Location of Dispensing Devices
+  ch23_section_2303_1_1                                         Section 2303.1.1 Protection of Dispensing Devices
+  ch23_section_2303_2                                           Section 2303.2 Emergency Disconnect Switches
+  ch23_section_2303_2_1                                         Section 2303.2.1 Height
+  ch23_section_2304                                             Section 2304 Dispensing Operations
+  ch23_section_2304_1                                           Section 2304.1 Supervision of Dispensing
+  ch23_section_2304_2                                           Section 2304.2 Attended Self-Service Motor Fuel-Dispensing F
+  ch23_section_2304_2_1                                         Section 2304.2.1 Special-Type Dispensers
+  ch23_section_2304_2_2                                         Section 2304.2.2 Emergency Controls
+  ch23_section_2304_2_3                                         Section 2304.2.3 Operating Instructions
+  ch23_section_2304_2_4                                         Section 2304.2.4 Obstructions to View
+  ch23_section_2304_2_5                                         Section 2304.2.5 Communications
+  ch23_section_2304_3                                           Section 2304.3 Unattended Self-Service Motor Fuel-Dispensing
+  ch23_section_2304_3_1                                         Section 2304.3.1 General
+  ch23_section_2304_3_2                                         Section 2304.3.2 Dispensers
+  ch23_section_2304_3_3                                         Section 2304.3.3 Emergency Controls
+  ch23_section_2304_3_4                                         Section 2304.3.4 Operating Instructions
+  ch23_section_2304_3_6                                         Section 2304.3.6 Communications
+  ch23_section_2304_3_7                                         Section 2304.3.7 Quantity Limits
+  ch23_section_2304_4                                           Section 2304.4 Dispensing into Portable Containers
+  ch23_section_2304_4_1                                         Section 2304.4.1 Approved Containers Required
+  ch23_section_2304_4_2                                         Section 2304.4.2 Nozzle Operation
+  ch23_section_2304_4_3                                         Section 2304.4.3 Location of Containers Being Filled
+  ch23_section_2305_2                                           Section 2305.2 Equipment Maintenance and Inspection
+  ch23_section_2305_2_1                                         Section 2305.2.1 Inspections
+  ch23_section_2305_2_2                                         Section 2305.2.2 Repairs and Service
+  ch23_section_2305_2_3                                         Section 2305.2.3 Dispensing Devices
+  ch23_section_2305_2_4                                         Section 2305.2.4 Emergency Shutoff Valves
+  ch23_section_2305_2_5                                         Section 2305.2.5 Leak Detectors
+  ch23_section_2306                                             Section 2306 Flammable and Combustible Liquid Motor Fuel-Dis
+  ch23_section_2306_1                                           Section 2306.1 General
+  ch23_section_2306_3                                           Section 2306.3 Security
+  ch23_section_2306_4                                           Section 2306.4 Physical Protection
+  ch23_section_2306_5                                           Section 2306.5 Secondary Containment
+  ch23_section_2306_6                                           Section 2306.6 Piping, Valves, Fittings and Ancillary Equipm
+  ch23_section_2306_6_1                                         Section 2306.6.1 Protection from Damage
+  ch23_section_2306_6_2                                         Section 2306.6.2 Piping and Equipment for Above-Ground Tanks
+  ch23_section_2306_6_2_1                                       Section 2306.6.2.1 Tank Openings
+  ch23_section_2306_6_2_2                                       Section 2306.6.2.2 Fill-Pipe Connections
+  ch23_section_2306_6_2_3                                       Section 2306.6.2.3 Overfill Protection
+  ch23_section_2306_6_2_4                                       Section 2306.6.2.4 Siphon Prevention
+  ch23_section_2306_6_2_5                                       Section 2306.6.2.5 Emergency Relief Venting
+  ch23_section_2306_6_2_6                                       Section 2306.6.2.6 Spill Containers
+  ch23_section_2306_6_3                                         Section 2306.6.3 Piping and Equipment for Underground Tanks
+  ch23_section_2306_7                                           Section 2306.7 Fuel-Dispensing Systems for Flammable or Comb
+  ch23_section_2306_7_1                                         Section 2306.7.1 Listed Equipment
+  ch23_section_2306_7_2                                         Section 2306.7.2 Fixed Pumps Required
+  ch23_section_2306_7_4                                         Section 2306.7.4 Dispenser Emergency Shutoff Valve
+  ch23_section_2306_7_5                                         Section 2306.7.5 Dispenser Hose
+  ch23_section_2306_7_5_1                                       Section 2306.7.5.1 Emergency Breakaway Devices
+  ch23_section_2306_7_6                                         Section 2306.7.6 Fuel Delivery Nozzles
+  ch23_section_2306_7_6_1                                       Section 2306.7.6.1 Special Requirements for Nozzles
+  ch23_section_2306_7_7                                         Section 2306.7.7 Remote Pumping Systems
+  ch23_section_2306_7_7_1                                       Section 2306.7.7.1 Leak Detection
+  ch23_section_2306_7_7_2                                       Section 2306.7.7.2 Location
+  ch23_section_2306_7_8                                         Section 2306.7.8 Gravity and Pressure Dispensing
+  ch23_section_2306_8                                           Section 2306.8 Alcohol-Blended Fuel-Dispensing Operations
+  ch23_section_2306_8_1                                         Section 2306.8.1 Listed Equipment
+  ch23_section_2306_8_2                                         Section 2306.8.2 Compatibility
+  ch23_section_2306_8_3                                         Section 2306.8.3 Change of System Contents
+  ch23_section_2306_8_4                                         Section 2306.8.4 Facility Identification
+  ch23_section_2306_8_5                                         Section 2306.8.5 Marking
+  ch23_section_2306_8_6                                         Section 2306.8.6 Maintenance and Inspection
+  ch23_section_2310_3_4                                         Section 2310.3.4 Portable Containers
+  ch57_section_5704_2_7_5_8                                     Section 5704.2.7.5.8 Tank Fill Connections
+
+Other graph nodes in this community (tables, defined terms — DO NOT generate standalone rules for these, but reference them in `applies_when`, `requires`, or `depends_on` when the source text cites them):
+  ch2_def_alcohol_blended_fuels                                 Definition: Alcohol-Blended Fuels
+
+Standards / referenced codes available for `tested_per` and `depends_on` (use these existing graph IDs):
+  ch80_std_ul_87a                                               UL 87A Power-Operated Dispensing Devices for Flammable Fuels
+
+For each rule-bearing section produce a JSON rule object matching this schema:
+
+{
+  "id": "rule_<section_normalized>",
+  "cite": "903.2.8",
+  "section_node": "<the graph node id from the list above, e.g. ch23_section_2303>",
+  "title": "<short imperative title>",
+  "intent": "<one sentence WHY>",
+  "applies_when": [ {...predicate clauses, can nest with any_of/all_of/not...} ],
+  "requires": { "type": "<category>", ...structured constraints..., "tested_per": ["<std node id>"] },
+  "exceptions": [ { "id": "ex1", "applies_when": [...], "effect": "rule_does_not_apply" } ],
+  "evidence_required": [ "<concrete plan-check deliverable 1>", ... ],
+  "depends_on": [ "<graph node ID>", ... ],
+  "amends": null,
+  "jurisdiction": "California" | "model_IFC",
+  "severity": "required" | "advisory",
+  "verbatim": "<the most load-bearing sentence quoted from source>"
+}
+
+Predicate naming conventions (fire and life-safety domain):
+- snake_case
+- Specific over generic: `is_high_piled_combustible_storage` not `is_big_warehouse`; `is_group_h3_occupancy` not `is_hazardous`
+- Numeric thresholds inline: `storage_height_>_12_ft`, `fire_area_>_12000_sqft`, `aggregate_quantity_>_maq`
+- Boolean facts: `is_sprinklered_nfpa13`, `has_fire_alarm_system`, `is_existing_building`, `has_fire_apparatus_access_road`
+- Composite: any_of, all_of, not (with "of" or "clauses" key for nested)
+
+Rules:
+1. ONE rule per section unless the section has clearly distinct sub-provisions (then split with id suffix _a/_b).
+2. Use the existing graph node IDs (listed above) for `section_node`, `tested_per`, `depends_on` — copy them verbatim.
+3. EXTRACTED triggers only — do not invent conditions the code doesn't state.
+4. ALWAYS quote the load-bearing sentence in `verbatim` (it anchors the extraction; tools/strip_verbatim.py removes it before anything is committed to the public repo).
+5. `evidence_required`: 2-5 concrete deliverables a plan-checker would actually look for (fire sprinkler, standpipe and fire alarm shop drawings with calculations, fire apparatus access and hydrant site plans, hydrant flow test reports, HMIS/HMMP submittals, high-piled storage plans, egress plans, equipment listings, acceptance test and inspection records, operational and construction permits).
+6. California amendments: set `jurisdiction: "California"` (CFC-specific or state-agency-marked section, e.g. [SFM], [DSA-AC], [BSC], a provision reprinted from CCR Title 19, or Chapter 1 Division I; IFC committee letters such as [BE], [BF], [BG], [BS] are NOT California markers); otherwise `"model_IFC"`.
+7. Each exception is a separate object in `exceptions`.
+8. If a section has no operative requirement (purely a header pointing to subsections), produce a "scope" rule capturing the trigger conditions for the subtree.
+
+Wrap rules in this top-level container:
+
+{
+  "schema_version": "0.1",
+  "source_corpus": "2022 California Fire Code (Title 24 Part 9)",
+  "rule_pack": "Motor Fuel Dispensing Systems",
+  "community_id": 29,
+  "extracted_from_sections": ["ch23_chapter_23_motor_fuel_dispensing_facilities_and_repair_garag.md", "ch2_chapter_2_definitions.md", "ch57_chapter_57_flammable_and_combustible_liquids.md", "ch80_chapter_80_referenced_standards.md"],
+  "rules": [ ... ]
+}
+
+Aim for 16-66 rules. After writing the file, just confirm "wrote c29_motor_fuel_dispensing_systems_rules.json with N rules" and stop.

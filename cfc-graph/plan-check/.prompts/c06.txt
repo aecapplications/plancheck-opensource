@@ -1,0 +1,422 @@
+You are a plan-check rule extraction subagent. The graph community "Permits and Flammable Finishes" has been identified as a coherent rule pack from the 2022 California Fire Code (Title 24 Part 9, based on the 2021 IFC with California amendments). Your job is to read the source files and produce a structured rules.json file that a plan-check rule engine could execute.
+
+Files to read in full:
+cfc-graph/chapters/ch11_chapter_11_construction_requirements_for_existing_buildings.md
+cfc-graph/chapters/ch1_chapter_1_scope_and_administration.md
+cfc-graph/chapters/ch24_chapter_24_flammable_finishes.md
+cfc-graph/chapters/ch29_chapter_29_manufacture_of_organic_coatings.md
+cfc-graph/chapters/ch2_chapter_2_definitions.md
+cfc-graph/chapters/ch30_chapter_30_industrial_ovens.md
+cfc-graph/chapters/ch32_chapter_32_high_piled_combustible_storage.md
+cfc-graph/chapters/ch37_chapter_37_combustible_fibers.md
+cfc-graph/chapters/ch39_chapter_39_processing_and_extraction_facilities.md
+cfc-graph/chapters/ch4_chapter_4_emergency_planning_and_preparedness.md
+cfc-graph/chapters/ch50_chapter_50_hazardous_materials_general_provisions.md
+cfc-graph/chapters/ch57_chapter_57_flammable_and_combustible_liquids.md
+cfc-graph/chapters/ch59_chapter_59_flammable_solids.md
+cfc-graph/chapters/ch5_chapter_5_fire_service_features.md
+cfc-graph/chapters/ch80_chapter_80_referenced_standards.md
+cfc-graph/chapters/ch9_chapter_9_fire_protection_and_life_safety_systems.md
+
+If any file above is missing, STOP and report which ones — never write rules from memory. (Code-book text is not distributed; it is regenerated locally with tools/split_chapters.py.)
+
+Output path (relative to the repo root): cfc-graph/plan-check/c06_permits_and_flammable_finishes_rules.json
+
+Rule-bearing sections to extract (one rule per section that contains a 'shall' requirement; some sections may yield multiple rules if they have distinct provisions):
+
+  ch1_section_105                                               Section 105 Permits
+  ch1_section_105_1                                             Section 105.1 General
+  ch1_section_105_1_1                                           Section 105.1.1 Permits required
+  ch1_section_105_1_2                                           Section 105.1.2 Types of permits
+  ch1_section_105_1_3                                           Section 105.1.3 Multiple permits for the same location
+  ch1_section_105_1_4                                           Section 105.1.4 Emergency repairs
+  ch1_section_105_1_6                                           Section 105.1.6 Annual permit
+  ch1_section_105_1_6_1                                         Section 105.1.6.1 Annual permit records
+  ch1_section_105_3                                             Section 105.3 Conditions of a permit
+  ch1_section_105_3_1                                           Section 105.3.1 Expiration
+  ch1_section_105_3_1_1                                         Section 105.3.1.1 Expiration (BSC)
+  ch1_section_105_3_2                                           Section 105.3.2 Extensions
+  ch1_section_105_3_3                                           Section 105.3.3 Occupancy prohibited before approval
+  ch1_section_105_3_5                                           Section 105.3.5 Posting the permit
+  ch1_section_105_3_6                                           Section 105.3.6 Compliance with code
+  ch1_section_105_3_7                                           Section 105.3.7 Information on the permit
+  ch1_section_105_3_8                                           Section 105.3.8 Validity of permit
+  ch1_section_105_4                                             Section 105.4 Revocation
+  ch1_section_105_5                                             Section 105.5 Required Operational Permits
+  ch1_section_105_5_10                                          Section 105.5.10 Covered and open mall buildings
+  ch1_section_105_5_11                                          Section 105.5.11 Cryogenic fluids
+  ch1_section_105_5_12                                          Section 105.5.12 Cutting and welding
+  ch1_section_105_5_13                                          Section 105.5.13 Dry cleaning
+  ch1_section_105_5_17                                          Section 105.5.17 Fire hydrants and valves
+  ch1_section_105_5_18                                          Section 105.5.18 Flammable and combustible liquids
+  ch1_section_105_5_19                                          Section 105.5.19 Floor finishing
+  ch1_section_105_5_2                                           Section 105.5.2 Aerosol products, aerosol cooking spray prod
+  ch1_section_105_5_20                                          Section 105.5.20 Fruit and crop ripening
+  ch1_section_105_5_21                                          Section 105.5.21 Fumigation and insecticidal fogging
+  ch1_section_105_5_22                                          Section 105.5.22 Hazardous materials
+  ch1_section_105_5_23                                          Section 105.5.23 HPM facilities
+  ch1_section_105_5_24                                          Section 105.5.24 High-piled storage
+  ch1_section_105_5_26                                          Section 105.5.26 Industrial ovens
+  ch1_section_105_5_27                                          Section 105.5.27 Lumber yards and woodworking plants
+  ch1_section_105_5_28                                          Section 105.5.28 Liquid- or gas-fueled vehicles or equipment
+  ch1_section_105_5_29                                          Section 105.5.29 LP-gas
+  ch1_section_105_5_3                                           Section 105.5.3 Amusement buildings
+  ch1_section_105_5_30                                          Section 105.5.30 Magnesium
+  ch1_section_105_5_31                                          Section 105.5.31 Miscellaneous combustible storage
+  ch1_section_105_5_32                                          Section 105.5.32 Mobile fueling of hydrogen-fueled vehicles
+  ch1_section_105_5_33                                          Section 105.5.33 Motor fuel-dispensing facilities
+  ch1_section_105_5_34                                          Section 105.5.34 Open burning
+  ch1_section_105_5_35                                          Section 105.5.35 Open flames and torches
+  ch1_section_105_5_36                                          Section 105.5.36 Open flames and candles
+  ch1_section_105_5_37                                          Section 105.5.37 Organic coatings
+  ch1_section_105_5_38                                          Section 105.5.38 Outdoor assembly event
+  ch1_section_105_5_39                                          Section 105.5.39 Places of assembly
+  ch1_section_105_5_4                                           Section 105.5.4 Aviation facilities
+  ch1_section_105_5_40                                          Section 105.5.40 Plant extraction systems
+  ch1_section_105_5_41                                          Section 105.5.41 Private fire hydrants
+  ch1_section_105_5_42                                          Section 105.5.42 Pyrotechnic special effects material
+  ch1_section_105_5_43                                          Section 105.5.43 Pyroxylin plastics
+  ch1_section_105_5_45                                          Section 105.5.45 Repair garages and motor fuel-dispensing fa
+  ch1_section_105_5_46                                          Section 105.5.46 Rooftop heliports
+  ch1_section_105_5_47                                          Section 105.5.47 Spraying or dipping
+  ch1_section_105_5_48                                          Section 105.5.48 Storage of scrap tires and tire byproducts
+  ch1_section_105_5_49                                          Section 105.5.49 Temporary membrane structures and tents
+  ch1_section_105_5_5                                           Section 105.5.5 Carnivals and fairs
+  ch1_section_105_5_50                                          Section 105.5.50 Tire-rebuilding plants
+  ch1_section_105_5_51                                          Section 105.5.51 Waste handling
+  ch1_section_105_5_52                                          Section 105.5.52 Wood products
+  ch1_section_105_5_6                                           Section 105.5.6 Cellulose nitrate film
+  ch1_section_105_5_7                                           Section 105.5.7 Combustible dust-producing operations
+  ch1_section_105_5_8                                           Section 105.5.8 Combustible fibers
+  ch1_section_105_5_9                                           Section 105.5.9 Compressed gases
+  ch1_section_105_6                                             Section 105.6 Required Construction Permits
+  ch1_section_105_6_1                                           Section 105.6.1 Automatic fire-extinguishing systems
+  ch1_section_105_6_11                                          Section 105.6.11 Gates and barricades across fire apparatus 
+  ch1_section_105_6_12                                          Section 105.6.12 Hazardous materials
+  ch1_section_105_6_13                                          Section 105.6.13 High-piled combustible storage
+  ch1_section_105_6_14                                          Section 105.6.14 Industrial ovens
+  ch1_section_105_6_15                                          Section 105.6.15 LP-gas
+  ch1_section_105_6_16                                          Section 105.6.16 Motor vehicle repair rooms and booths
+  ch1_section_105_6_17                                          Section 105.6.17 Plant extraction systems
+  ch1_section_105_6_18                                          Section 105.6.18 Private fire hydrants
+  ch1_section_105_6_19                                          Section 105.6.19 Smoke control or smoke exhaust systems
+  ch1_section_105_6_2                                           Section 105.6.2 Compressed gases
+  ch1_section_105_6_20                                          Section 105.6.20 Solar photovoltaic power systems
+  ch1_section_105_6_21                                          Section 105.6.21 Special event structure
+  ch1_section_105_6_22                                          Section 105.6.22 Spraying or dipping
+  ch1_section_105_6_23                                          Section 105.6.23 Standpipe systems
+  ch1_section_105_6_24                                          Section 105.6.24 Temporary membrane structures and tents
+  ch1_section_105_6_3                                           Section 105.6.3 Cryogenic fluids
+  ch1_section_105_6_6                                           Section 105.6.6 Fire alarm and detection systems and related
+  ch1_section_105_6_7                                           Section 105.6.7 Fire pumps and related equipment
+  ch1_section_105_6_8                                           Section 105.6.8 Flammable and combustible liquids
+  ch11_section_1101                                             Section 1101 General
+  ch11_section_1101_2                                           Section 1101.2 Intent
+  ch11_section_1101_3                                           Section 1101.3 Permits
+  ch11_section_1101_4                                           Section 1101.4 Owner Notification
+  ch11_section_1101_4_1                                         Section 1101.4.1 Construction Documents
+  ch11_section_1101_4_2                                         Section 1101.4.2 Completion of Work
+  ch11_section_1101_4_3                                         Section 1101.4.3 Extension of Time
+  ch24_section_2401                                             Section 2401 General
+  ch24_section_2401_1                                           Section 2401.1 Scope
+  ch24_section_2401_2                                           Section 2401.2 Nonapplicability
+  ch24_section_2401_3                                           Section 2401.3 Permits
+  ch24_section_2402                                             Section 2402 Definitions
+  ch24_section_2402_1                                           Section 2402.1 Definitions
+  ch24_section_2403                                             Section 2403 Protection of Operations
+  ch24_section_2403_1                                           Section 2403.1 General
+  ch24_section_2403_2                                           Section 2403.2 Sources of Ignition
+  ch24_section_2403_2_1                                         Section 2403.2.1 Electrical Wiring and Equipment
+  ch24_section_2403_2_1_1                                       Section 2403.2.1.1 Flammable Vapor Areas
+  ch24_section_2403_2_1_2                                       Section 2403.2.1.2 Areas Subject to Deposits of Residues
+  ch24_section_2403_2_1_3                                       Section 2403.2.1.3 Areas Adjacent to Spray Booths
+  ch24_section_2403_2_1_4                                       Section 2403.2.1.4 Areas Subject to Overspray Deposits
+  ch24_section_2403_2_2                                         Section 2403.2.2 Open Flames and Sparks
+  ch24_section_2403_2_3                                         Section 2403.2.3 Hot Surfaces
+  ch24_section_2403_2_4                                         Section 2403.2.4 Equipment Enclosures
+  ch24_section_2403_2_5                                         Section 2403.2.5 Grounding
+  ch24_section_2403_2_6                                         Section 2403.2.6 Smoking Prohibited
+  ch24_section_2403_2_7                                         Section 2403.2.7 Welding Warning Signs
+  ch24_section_2403_2_8                                         Section 2403.2.8 Powered Industrial Trucks
+  ch24_section_2403_3                                           Section 2403.3 Storage, Use and Handling of Flammable and Co
+  ch24_section_2403_3_1                                         Section 2403.3.1 Use
+  ch24_section_2403_3_2                                         Section 2403.3.2 Valves
+  ch24_section_2403_3_3                                         Section 2403.3.3 Pumped Liquid Supplies
+  ch24_section_2403_3_4                                         Section 2403.3.4 Liquid Transfer
+  ch24_section_2403_3_6                                         Section 2403.3.6 Class II and III Liquids
+  ch24_section_2403_4                                           Section 2403.4 Operations and Maintenance
+  ch24_section_2403_4_1                                         Section 2403.4.1 Tools
+  ch24_section_2403_4_2                                         Section 2403.4.2 Residue
+  ch24_section_2403_4_3                                         Section 2403.4.3 Waste Cans
+  ch24_section_2403_4_4                                         Section 2403.4.4 Solvent Recycling
+  ch24_section_2404                                             Section 2404 Spray Finishing
+  ch24_section_2404_1                                           Section 2404.1 General
+  ch24_section_2404_2                                           Section 2404.2 Location of Spray-Finishing Operations
+  ch24_section_2404_3                                           Section 2404.3 Design and Construction
+  ch24_section_2404_3_1                                         Section 2404.3.1 Spray Rooms
+  ch24_section_2404_3_2                                         Section 2404.3.2 Floor
+  ch24_section_2404_3_3                                         Section 2404.3.3 Spray Booths
+  ch24_section_2404_3_3_1                                       Section 2404.3.3.1 Construction
+  ch24_section_2404_3_3_2                                       Section 2404.3.3.2 Surfaces
+  ch24_section_2404_3_3_3                                       Section 2404.3.3.3 Floor
+  ch24_section_2404_3_3_4                                       Section 2404.3.3.4 Means of Egress
+  ch24_section_2404_3_3_5                                       Section 2404.3.3.5 Clear Space
+  ch24_section_2404_3_3_6                                       Section 2404.3.3.6 Size
+  ch24_section_2404_3_4                                         Section 2404.3.4 Spraying Spaces
+  ch24_section_2404_3_4_1                                       Section 2404.3.4.1 Floor
+  ch24_section_2404_4                                           Section 2404.4 Fire Protection
+  ch24_section_2404_4_1                                         Section 2404.4.1 Fire Extinguishers
+  ch24_section_2404_5                                           Section 2404.5 Housekeeping, Maintenance and Storage of Haza
+  ch24_section_2404_5_1                                         Section 2404.5.1 Different Coatings
+  ch24_section_2404_5_2                                         Section 2404.5.2 Protection of Sprinklers
+  ch24_section_2404_6                                           Section 2404.6 Sources of Ignition
+  ch24_section_2404_6_1                                         Section 2404.6.1 Drying Operations
+  ch24_section_2404_6_1_1                                       Section 2404.6.1.1 Spraying Procedure
+  ch24_section_2404_6_1_2                                       Section 2404.6.1.2 Drying Apparatus
+  ch24_section_2404_6_1_2_1                                     Section 2404.6.1.2.1 Interlocks
+  ch24_section_2404_6_1_2_2                                     Section 2404.6.1.2.2 Portable Infrared Apparatus
+  ch24_section_2404_6_2                                         Section 2404.6.2 Illumination
+  ch24_section_2404_6_2_1                                       Section 2404.6.2.1 Glass Panels
+  ch24_section_2404_6_2_2                                       Section 2404.6.2.2 Exterior Luminaires
+  ch24_section_2404_6_2_3                                       Section 2404.6.2.3 Integral Luminaires
+  ch24_section_2404_6_2_4                                       Section 2404.6.2.4 Portable Electric Lamps
+  ch24_section_2404_7                                           Section 2404.7 Ventilation
+  ch24_section_2404_7_1                                         Section 2404.7.1 Operation
+  ch24_section_2404_7_2                                         Section 2404.7.2 Recirculation
+  ch24_section_2404_7_3                                         Section 2404.7.3 Air Velocity
+  ch24_section_2404_7_3_1                                       Section 2404.7.3.1 Open-Face or Open-Front Spray Booth
+  ch24_section_2404_7_3_2                                       Section 2404.7.3.2 Enclosed Spray Booth or Spray Room with O
+  ch24_section_2404_7_4                                         Section 2404.7.4 Ventilation Obstruction
+  ch24_section_2404_7_5                                         Section 2404.7.5 Independent Ducts
+  ch24_section_2404_7_6                                         Section 2404.7.6 Termination Point
+  ch24_section_2404_7_7                                         Section 2404.7.7 Fan Motors and Belts
+  ch24_section_2404_7_8                                         Section 2404.7.8 Filters
+  ch24_section_2404_7_8_1                                       Section 2404.7.8.1 Supports
+  ch24_section_2404_7_8_2                                       Section 2404.7.8.2 Attachment
+  ch24_section_2404_7_8_3                                       Section 2404.7.8.3 Maintaining Air Velocity
+  ch24_section_2404_7_8_4                                       Section 2404.7.8.4 Filter Rolls
+  ch24_section_2404_7_8_5                                       Section 2404.7.8.5 Filter Disposal
+  ch24_section_2404_7_8_6                                       Section 2404.7.8.6 Spontaneous Ignition
+  ch24_section_2404_7_8_7                                       Section 2404.7.8.7 Waterwash Spray Booths
+  ch24_section_2404_9                                           Section 2404.9 Limited Spraying Spaces
+  ch24_section_2404_9_1                                         Section 2404.9.1 Job Size
+  ch24_section_2404_9_2                                         Section 2404.9.2 Frequency
+  ch24_section_2404_9_3                                         Section 2404.9.3 Ventilation
+  ch24_section_2404_9_4                                         Section 2404.9.4 Electrical Wiring
+  ch24_section_2405                                             Section 2405 Dipping Operations
+  ch24_section_2405_1                                           Section 2405.1 General
+  ch24_section_2405_10                                          Section 2405.10 Flow-Coating Operations
+  ch24_section_2405_10_1                                        Section 2405.10.1 Paint Supply
+  ch24_section_2405_11                                          Section 2405.11 Roll-Coating Operations
+  ch24_section_2405_2                                           Section 2405.2 Location of Dip-Tank Operations
+  ch24_section_2405_3                                           Section 2405.3 Construction of Dip Tanks
+  ch24_section_2405_3_1                                         Section 2405.3.1 Overflow
+  ch24_section_2405_3_2                                         Section 2405.3.2 Bottom Drains
+  ch24_section_2405_3_3                                         Section 2405.3.3 Dipping Liquid Temperature Control
+  ch24_section_2405_3_4                                         Section 2405.3.4 Dip-Tank Covers
+  ch24_section_2405_3_4_1                                       Section 2405.3.4.1 Construction
+  ch24_section_2405_3_4_2                                       Section 2405.3.4.2 Supports
+  ch24_section_2405_3_4_3                                       Section 2405.3.4.3 Closed Covers
+  ch24_section_2405_4                                           Section 2405.4 Fire Protection
+  ch24_section_2405_4_1                                         Section 2405.4.1 Fixed Fire-Extinguishing Equipment
+  ch24_section_2405_4_1_1                                       Section 2405.4.1.1 Fire-Extinguishing System
+  ch24_section_2405_4_2                                         Section 2405.4.2 Portable Fire Extinguishers
+  ch24_section_2405_5                                           Section 2405.5 Housekeeping, Maintenance and Storage of Haza
+  ch24_section_2405_6                                           Section 2405.6 Sources of Ignition
+  ch24_section_2405_8                                           Section 2405.8 Conveyor Interlock
+  ch24_section_2405_9                                           Section 2405.9 Hardening and Tempering Tanks
+  ch24_section_2405_9_1                                         Section 2405.9.1 Location
+  ch24_section_2405_9_2                                         Section 2405.9.2 Hoods
+  ch24_section_2405_9_3                                         Section 2405.9.3 Alarms
+  ch24_section_2405_9_4                                         Section 2405.9.4 Fire Protection
+  ch24_section_2405_9_5                                         Section 2405.9.5 Use of Air Pressure
+  ch24_section_2406                                             Section 2406 Powder Coating
+  ch24_section_2406_1                                           Section 2406.1 General
+  ch24_section_2406_2                                           Section 2406.2 Location
+  ch24_section_2406_3                                           Section 2406.3 Construction of Powder Coating Rooms and Boot
+  ch24_section_2406_5                                           Section 2406.5 Operation and Maintenance
+  ch24_section_2406_5_1                                         Section 2406.5.1 Cleaning
+  ch24_section_2406_6                                           Section 2406.6 Sources of Ignition
+  ch24_section_2406_6_1                                         Section 2406.6.1 Drying, Curing and Fusion Equipment
+  ch24_section_2406_6_2                                         Section 2406.6.2 Spark-Producing Metals
+  ch24_section_2406_6_3                                         Section 2406.6.3 Preheated Parts
+  ch24_section_2406_6_4                                         Section 2406.6.4 Grounding and Bonding
+  ch24_section_2406_7                                           Section 2406.7 Ventilation
+  ch24_section_2407                                             Section 2407 Electrostatic Apparatus
+  ch24_section_2407_1                                           Section 2407.1 General
+  ch24_section_2407_2                                           Section 2407.2 Location and Clear Space
+  ch24_section_2407_3                                           Section 2407.3 Construction of Equipment
+  ch24_section_2407_3_1                                         Section 2407.3.1 Barriers
+  ch24_section_2407_5                                           Section 2407.5 Housekeeping, Maintenance and Storage of Haza
+  ch24_section_2407_5_1                                         Section 2407.5.1 Maintenance
+  ch24_section_2407_5_2                                         Section 2407.5.2 Signs
+  ch24_section_2407_7                                           Section 2407.7 Ventilation
+  ch24_section_2407_8                                           Section 2407.8 Emergency Shutdown
+  ch24_section_2407_9                                           Section 2407.9 Ventilation Interlock
+  ch24_section_2408                                             Section 2408 Organic Peroxides and Dual-Component Coatings
+  ch24_section_2408_1                                           Section 2408.1 General
+  ch24_section_2408_2                                           Section 2408.2 Use of Organic Peroxide Coatings
+  ch24_section_2408_3                                           Section 2408.3 Equipment
+  ch24_section_2408_3_1                                         Section 2408.3.1 Pressure Tanks
+  ch24_section_2408_4                                           Section 2408.4 Housekeeping, Maintenance, Storage and Use of
+  ch24_section_2408_4_1                                         Section 2408.4.1 Contamination Prevention
+  ch24_section_2408_4_2                                         Section 2408.4.2 Spilled Material
+  ch24_section_2408_4_3                                         Section 2408.4.3 Residue Control
+  ch24_section_2408_4_4                                         Section 2408.4.4 Handling
+  ch24_section_2408_4_5                                         Section 2408.4.5 Mixing
+  ch24_section_2408_4_6                                         Section 2408.4.6 Personnel Qualifications
+  ch24_section_2408_5                                           Section 2408.5 Sources of Ignition
+  ch24_section_2409                                             Section 2409 Indoor Manufacturing of Reinforced Plastics
+  ch24_section_2409_1                                           Section 2409.1 General
+  ch24_section_2409_2                                           Section 2409.2 Resin Application Equipment
+  ch24_section_2409_3                                           Section 2409.3 Fire Protection
+  ch24_section_2409_4                                           Section 2409.4 Housekeeping, Maintenance, Storage and Use of
+  ch24_section_2409_4_1                                         Section 2409.4.1 Handling of Excess Catalyzed Resin
+  ch24_section_2409_4_2                                         Section 2409.4.2 Control of Overchop
+  ch24_section_2409_4_2_1                                       Section 2409.4.2.1 Disposal
+  ch24_section_2409_4_3                                         Section 2409.4.3 Storage and Use of Hazardous Materials
+  ch24_section_2409_5                                           Section 2409.5 Sources of Ignition in Resin Application Area
+  ch24_section_2409_6                                           Section 2409.6 Ventilation
+  ch24_section_2409_6_1                                         Section 2409.6.1 Local Ventilation
+  ch24_section_2410                                             Section 2410 Floor Surfacing and Finishing Operations
+  ch24_section_2410_1                                           Section 2410.1 Scope
+  ch24_section_2410_2                                           Section 2410.2 Mechanical System Operation
+  ch24_section_2410_3                                           Section 2410.3 Business Operation
+  ch24_section_2410_4                                           Section 2410.4 Ignition Sources
+  ch24_section_2410_5                                           Section 2410.5 Ventilation
+  ch29_section_2901                                             Section 2901 General
+  ch29_section_2901_1                                           Section 2901.1 Scope
+  ch29_section_2901_2                                           Section 2901.2 Permits
+  ch30_section_3001                                             Section 3001 General
+  ch30_section_3001_2                                           Section 3001.2 Permits
+  ch30_section_3002                                             Section 3002 Definitions
+  ch30_section_3002_1                                           Section 3002.1 Definitions
+  ch30_section_3005                                             Section 3005 Interlocks
+  ch30_section_3005_1                                           Section 3005.1 Shut Down
+  ch30_section_3006                                             Section 3006 Fire Protection
+  ch30_section_3006_1                                           Section 3006.1 Required Protection
+  ch30_section_3006_2                                           Section 3006.2 Fixed Fire-Extinguishing Systems
+  ch30_section_3007                                             Section 3007 Operation and Maintenance
+  ch30_section_3007_1                                           Section 3007.1 Furnace System Information
+  ch30_section_3007_2                                           Section 3007.2 Oven Nameplate
+  ch30_section_3007_3                                           Section 3007.3 Training
+  ch30_section_3007_4                                           Section 3007.4 Equipment Maintenance
+  ch32_section_3201                                             Section 3201 General
+  ch32_section_3201_1                                           Section 3201.1 Scope
+  ch32_section_3201_2                                           Section 3201.2 Permits
+  ch32_section_3201_4                                           Section 3201.4 Fire Safety and Evacuation Plan
+  ch37_section_3701                                             Section 3701 General
+  ch37_section_3701_1                                           Section 3701.1 Scope
+  ch37_section_3701_2                                           Section 3701.2 Applicability
+  ch37_section_3701_3                                           Section 3701.3 Permits
+  ch37_section_3702                                             Section 3702 Definitions
+  ch37_section_3703                                             Section 3703 General Precautions
+  ch37_section_3703_1                                           Section 3703.1 Use of Combustible Receptacles
+  ch37_section_3703_2                                           Section 3703.2 Vegetation
+  ch37_section_3703_3                                           Section 3703.3 Clearances
+  ch37_section_3703_4                                           Section 3703.4 Agricultural Products
+  ch37_section_3703_5                                           Section 3703.5 Dust Collection
+  ch37_section_3705                                             Section 3705 Baled Storage
+  ch37_section_3705_1                                           Section 3705.1 Bale Size and Separation
+  ch37_section_3705_2                                           Section 3705.2 Special Baling Conditions
+  ch39_section_3901                                             Section 3901 General
+  ch39_section_3901_1                                           Section 3901.1 Scope
+  ch39_section_3901_2                                           Section 3901.2 Existing Buildings or Facilities
+  ch39_section_3901_3                                           Section 3901.3 Permits
+  ch4_section_407_1                                             Section 407.1 General
+  ch50_section_5001_5                                           Section 5001.5 Permits
+  ch5_section_501                                               Section 501 General
+  ch5_section_501_1                                             Section 501.1 Scope
+  ch5_section_501_2                                             Section 501.2 Permits
+  ch57_section_5701_4                                           Section 5701.4 Permits
+  ch59_section_5901                                             Section 5901 General
+  ch59_section_5901_1                                           Section 5901.1 Scope
+  ch59_section_5901_2                                           Section 5901.2 Permits
+  ch9_section_901                                               Section 901 General
+  ch9_section_901_1                                             Section 901.1 Scope
+  ch9_section_901_10                                            Section 901.10 Recall of Fire Protection Components
+  ch9_section_901_2                                             Section 901.2 Construction Documents
+  ch9_section_901_2_1                                           Section 901.2.1 Statement of Compliance
+  ch9_section_901_3                                             Section 901.3 Permits
+  ch9_section_901_5                                             Section 901.5 Administration of Installation Acceptance Test
+  ch9_section_901_5_1                                           Section 901.5.1 Occupancy
+  ch9_section_901_9                                             Section 901.9 Termination of Monitoring Service
+  ch9_section_903_5                                             Section 903.5 Testing and Maintenance
+  ch9_section_907_6_6_3                                         Section 907.6.6.3 Termination of Monitoring Service
+
+Other graph nodes in this community (tables, defined terms — DO NOT generate standalone rules for these, but reference them in `applies_when`, `requires`, or `depends_on` when the source text cites them):
+  ch1_table_105_5_11                                            Table 105.5.11 Permit Amounts for Cryogenic Fluids
+  ch1_table_105_5_22                                            Table 105.5.22 Permit Amounts for Hazardous Materials
+  ch1_table_105_5_9                                             Table 105.5.9 Permit Amounts for Compressed Gases
+  ch2_def_detearing                                             Definition: Detearing
+  ch2_def_dip_tank                                              Definition: Dip Tank
+  ch2_def_electrostatic_fluidized_bed                           Definition: Electrostatic Fluidized Bed
+  ch2_def_flammable_finishes                                    Definition: Flammable Finishes
+  ch2_def_fluidized_bed                                         Definition: Fluidized Bed
+  ch2_def_furnace_class_a                                       Definition: Furnace Class A
+  ch2_def_furnace_class_b                                       Definition: Furnace Class B
+  ch2_def_furnace_class_c                                       Definition: Furnace Class C
+  ch2_def_furnace_class_d                                       Definition: Furnace Class D
+  ch2_def_limited_spraying_space                                Definition: Limited Spraying Space
+  ch2_def_resin_application_area                                Definition: Resin Application Area
+  ch2_def_roll_coating                                          Definition: Roll Coating
+  ch2_def_spray_booth                                           Definition: Spray Booth
+  ch2_def_spray_room                                            Definition: Spray Room
+  ch2_def_spraying_space                                        Definition: Spraying Space
+
+Standards / referenced codes available for `tested_per` and `depends_on` (use these existing graph IDs):
+  ch24_agency_adoption_matrix                                   Chapter 24 Matrix Adoption Table
+  ch30_agency_adoption_matrix                                   Chapter 30 Agency Adoption Matrix
+  ch37_agency_adoption_matrix                                   Chapter 37 Agency Adoption Matrix
+  ch80_std_nfpa_33                                              NFPA 33 Spray Application Using Flammable or Combustible Mat
+  ch80_std_nfpa_34                                              NFPA 34 Dipping, Coating and Printing Processes Using Flamma
+  ch80_std_ul_900                                               UL 900 Air Filter Units
+
+For each rule-bearing section produce a JSON rule object matching this schema:
+
+{
+  "id": "rule_<section_normalized>",
+  "cite": "903.2.8",
+  "section_node": "<the graph node id from the list above, e.g. ch1_section_105>",
+  "title": "<short imperative title>",
+  "intent": "<one sentence WHY>",
+  "applies_when": [ {...predicate clauses, can nest with any_of/all_of/not...} ],
+  "requires": { "type": "<category>", ...structured constraints..., "tested_per": ["<std node id>"] },
+  "exceptions": [ { "id": "ex1", "applies_when": [...], "effect": "rule_does_not_apply" } ],
+  "evidence_required": [ "<concrete plan-check deliverable 1>", ... ],
+  "depends_on": [ "<graph node ID>", ... ],
+  "amends": null,
+  "jurisdiction": "California" | "model_IFC",
+  "severity": "required" | "advisory",
+  "verbatim": "<the most load-bearing sentence quoted from source>"
+}
+
+Predicate naming conventions (fire and life-safety domain):
+- snake_case
+- Specific over generic: `is_high_piled_combustible_storage` not `is_big_warehouse`; `is_group_h3_occupancy` not `is_hazardous`
+- Numeric thresholds inline: `storage_height_>_12_ft`, `fire_area_>_12000_sqft`, `aggregate_quantity_>_maq`
+- Boolean facts: `is_sprinklered_nfpa13`, `has_fire_alarm_system`, `is_existing_building`, `has_fire_apparatus_access_road`
+- Composite: any_of, all_of, not (with "of" or "clauses" key for nested)
+
+Rules:
+1. ONE rule per section unless the section has clearly distinct sub-provisions (then split with id suffix _a/_b).
+2. Use the existing graph node IDs (listed above) for `section_node`, `tested_per`, `depends_on` — copy them verbatim.
+3. EXTRACTED triggers only — do not invent conditions the code doesn't state.
+4. ALWAYS quote the load-bearing sentence in `verbatim` (it anchors the extraction; tools/strip_verbatim.py removes it before anything is committed to the public repo).
+5. `evidence_required`: 2-5 concrete deliverables a plan-checker would actually look for (fire sprinkler, standpipe and fire alarm shop drawings with calculations, fire apparatus access and hydrant site plans, hydrant flow test reports, HMIS/HMMP submittals, high-piled storage plans, egress plans, equipment listings, acceptance test and inspection records, operational and construction permits).
+6. California amendments: set `jurisdiction: "California"` (CFC-specific or state-agency-marked section, e.g. [SFM], [DSA-AC], [BSC], a provision reprinted from CCR Title 19, or Chapter 1 Division I; IFC committee letters such as [BE], [BF], [BG], [BS] are NOT California markers); otherwise `"model_IFC"`.
+7. Each exception is a separate object in `exceptions`.
+8. If a section has no operative requirement (purely a header pointing to subsections), produce a "scope" rule capturing the trigger conditions for the subtree.
+
+Wrap rules in this top-level container:
+
+{
+  "schema_version": "0.1",
+  "source_corpus": "2022 California Fire Code (Title 24 Part 9)",
+  "rule_pack": "Permits and Flammable Finishes",
+  "community_id": 6,
+  "extracted_from_sections": ["ch11_chapter_11_construction_requirements_for_existing_buildings.md", "ch1_chapter_1_scope_and_administration.md", "ch24_chapter_24_flammable_finishes.md", "ch29_chapter_29_manufacture_of_organic_coatings.md", "ch2_chapter_2_definitions.md", "ch30_chapter_30_industrial_ovens.md", "ch32_chapter_32_high_piled_combustible_storage.md", "ch37_chapter_37_combustible_fibers.md", "ch39_chapter_39_processing_and_extraction_facilities.md", "ch4_chapter_4_emergency_planning_and_preparedness.md", "ch50_chapter_50_hazardous_materials_general_provisions.md", "ch57_chapter_57_flammable_and_combustible_liquids.md", "ch59_chapter_59_flammable_solids.md", "ch5_chapter_5_fire_service_features.md", "ch80_chapter_80_referenced_standards.md", "ch9_chapter_9_fire_protection_and_life_safety_systems.md"],
+  "rules": [ ... ]
+}
+
+Aim for 79-319 rules. After writing the file, just confirm "wrote c06_permits_and_flammable_finishes_rules.json with N rules" and stop.

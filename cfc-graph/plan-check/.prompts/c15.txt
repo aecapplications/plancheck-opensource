@@ -1,0 +1,259 @@
+You are a plan-check rule extraction subagent. The graph community "Fire Access Roads and Lumber Yards" has been identified as a coherent rule pack from the 2022 California Fire Code (Title 24 Part 9, based on the 2021 IFC with California amendments). Your job is to read the source files and produce a structured rules.json file that a plan-check rule engine could execute.
+
+Files to read in full:
+cfc-graph/chapters/appb_appendix_b_fire_flow_requirements_for_buildings.md
+cfc-graph/chapters/appbb_appendix_bb_fire_flow_requirements_for_buildings.md
+cfc-graph/chapters/appcc_appendix_cc_fire_hydrant_locations_and_distribution.md
+cfc-graph/chapters/appd_appendix_d_fire_apparatus_access_roads.md
+cfc-graph/chapters/ch28_chapter_28_lumber_yards_and_agro_industrial_solid_biomass_an.md
+cfc-graph/chapters/ch2_chapter_2_definitions.md
+cfc-graph/chapters/ch31_chapter_31_tents_temporary_special_event_structures_and_othe.md
+cfc-graph/chapters/ch32_chapter_32_high_piled_combustible_storage.md
+cfc-graph/chapters/ch34_chapter_34_tire_rebuilding_and_tire_storage.md
+cfc-graph/chapters/ch36_chapter_36_marinas.md
+cfc-graph/chapters/ch5_chapter_5_fire_service_features.md
+cfc-graph/chapters/ch80_chapter_80_referenced_standards.md
+cfc-graph/chapters/ch9_chapter_9_fire_protection_and_life_safety_systems.md
+
+If any file above is missing, STOP and report which ones — never write rules from memory. (Code-book text is not distributed; it is regenerated locally with tools/split_chapters.py.)
+
+Output path (relative to the repo root): cfc-graph/plan-check/c15_fire_access_roads_and_lumber_yards_rules.json
+
+Rule-bearing sections to extract (one rule per section that contains a 'shall' requirement; some sections may yield multiple rules if they have distinct provisions):
+
+  ch28_section_2801                                             Section 2801 General
+  ch28_section_2801_1                                           Section 2801.1 Scope
+  ch28_section_2801_2                                           Section 2801.2 Permit
+  ch28_section_2802                                             Section 2802 Definitions
+  ch28_section_2803                                             Section 2803 General Requirements
+  ch28_section_2803_1                                           Section 2803.1 Open Yards
+  ch28_section_2803_2                                           Section 2803.2 Dust Control
+  ch28_section_2803_2_1                                         Section 2803.2.1 Explosion Venting
+  ch28_section_2803_4                                           Section 2803.4 Electrical Equipment
+  ch28_section_2803_5                                           Section 2803.5 Control of Ignition Sources
+  ch28_section_2803_5_2                                         Section 2803.5.2 Static Electricity
+  ch28_section_2803_5_3                                         Section 2803.5.3 Smoking
+  ch28_section_2803_6                                           Section 2803.6 Fire Apparatus Access Roads
+  ch28_section_2803_7                                           Section 2803.7 Access Plan
+  ch28_section_2805                                             Section 2805 Plywood, Veneer and Composite Board Mills
+  ch28_section_2805_1                                           Section 2805.1 General
+  ch28_section_2805_2                                           Section 2805.2 Dryer Protection
+  ch28_section_2806                                             Section 2806 Log Storage Areas
+  ch28_section_2806_1                                           Section 2806.1 General
+  ch28_section_2806_3                                           Section 2806.3 Pile Stability
+  ch28_section_2807                                             Section 2807 Storage of Wood Chips and Hogged Materials Asso
+  ch28_section_2807_1                                           Section 2807.1 General
+  ch28_section_2807_3                                           Section 2807.3 Pile Fire Protection
+  ch28_section_2807_4                                           Section 2807.4 Material-Handling Equipment
+  ch28_section_2807_5                                           Section 2807.5 Emergency Plan
+  ch28_section_2808                                             Section 2808 Storage and Processing of Wood Chips, Hogged Ma
+  ch28_section_2808_1                                           Section 2808.1 General
+  ch28_section_2808_10                                          Section 2808.10 Emergency Plan
+  ch28_section_2808_2                                           Section 2808.2 Storage Site
+  ch28_section_2808_3                                           Section 2808.3 Size of Piles
+  ch28_section_2808_3_1                                         Section 2808.3.1 Increase in Pile or Stack Size
+  ch28_section_2808_4                                           Section 2808.4 Pile Separation
+  ch28_section_2808_5                                           Section 2808.5 Combustible Waste
+  ch28_section_2808_7                                           Section 2808.7 Pile Fire Protection
+  ch28_section_2808_8                                           Section 2808.8 Fire Extinguishers
+  ch28_section_2808_9                                           Section 2808.9 Material-Handling Equipment
+  ch28_section_2809                                             Section 2809 Exterior Storage of Finished Lumber and Solid B
+  ch28_section_2809_1                                           Section 2809.1 General
+  ch28_section_2809_2                                           Section 2809.2 Size of Piles
+  ch28_section_2809_3                                           Section 2809.3 Fire Apparatus Access Roads
+  ch28_section_2809_4                                           Section 2809.4 Security
+  ch28_section_2809_5                                           Section 2809.5 Fire Protection
+  ch31_section_3103_8                                           Section 3103.8 Access, Location and Parking
+  ch31_section_3103_8_1                                         Section 3103.8.1 Access
+  ch31_section_3103_8_2                                         Section 3103.8.2 Location
+  ch31_section_3103_8_3                                         Section 3103.8.3 Location of Structures in Excess of 15,000 
+  ch31_section_3103_8_4                                         Section 3103.8.4 Membrane Structures on Buildings
+  ch31_section_3103_8_5                                         Section 3103.8.5 Connecting Corridors
+  ch31_section_3103_8_6                                         Section 3103.8.6 Fire Break
+  ch32_section_3206_6                                           Section 3206.6 Building Access
+  ch34_section_3408                                             Section 3408 Fire Protection
+  ch34_section_3408_1                                           Section 3408.1 Water Supply
+  ch34_section_3408_2                                           Section 3408.2 Fire Extinguishers
+  ch36_section_3601                                             Section 3601 Scope
+  ch36_section_3601_1                                           Section 3601.1 Scope
+  ch36_section_3601_2                                           Section 3601.2 Plans and Approvals
+  ch36_section_3602                                             Section 3602 Definitions
+  ch36_section_3603                                             Section 3603 General Precautions
+  ch36_section_3603_1                                           Section 3603.1 Combustible Debris
+  ch36_section_3603_2                                           Section 3603.2 Sources of Ignition
+  ch36_section_3603_3                                           Section 3603.3 Flammable or Combustible Liquid Spills
+  ch36_section_3603_4                                           Section 3603.4 Rubbish Containers
+  ch36_section_3603_5                                           Section 3603.5 Electrical Equipment
+  ch36_section_3603_6                                           Section 3603.6 Berthing and Storage
+  ch36_section_3603_7                                           Section 3603.7 Slip Identification
+  ch36_section_3604                                             Section 3604 Fire Protection Equipment
+  ch36_section_3604_1                                           Section 3604.1 General
+  ch36_section_3604_2                                           Section 3604.2 Standpipes
+  ch36_section_3604_2_1                                         Section 3604.2.1 Identification of Standpipe Outlets
+  ch36_section_3604_3                                           Section 3604.3 Access and Water Supply
+  ch36_section_3604_5                                           Section 3604.5 Communications
+  ch36_section_3604_6                                           Section 3604.6 Emergency Operations Staging Areas
+  ch36_section_3605                                             Section 3605 Marine Motor Fuel-Dispensing Facilities
+  ch36_section_3605_1                                           Section 3605.1 Fuel Dispensing
+  ch5_section_503                                               Section 503 Fire Apparatus Access Roads
+  ch5_section_503_2                                             Section 503.2 Specifications
+  ch5_section_503_2_1                                           Section 503.2.1 Dimensions
+  ch5_section_503_2_2                                           Section 503.2.2 Authority
+  ch5_section_503_2_3                                           Section 503.2.3 Surface
+  ch5_section_503_2_4                                           Section 503.2.4 Turning Radius
+  ch5_section_503_2_5                                           Section 503.2.5 Dead Ends
+  ch5_section_503_2_6                                           Section 503.2.6 Bridges and Elevated Surfaces
+  ch5_section_503_2_7                                           Section 503.2.7 Grade
+  ch5_section_503_2_8                                           Section 503.2.8 Angles of Approach and Departure
+  ch5_section_503_4                                             Section 503.4 Obstruction of Fire Apparatus Access Roads
+  ch5_section_503_4_1                                           Section 503.4.1 Traffic Calming Devices
+  ch5_section_503_5                                             Section 503.5 Required Gates or Barricades
+  ch5_section_503_5_1                                           Section 503.5.1 Secured Gates and Barricades
+  ch5_section_503_5_2                                           Section 503.5.2 Fences and Gates
+  ch5_section_503_6                                             Section 503.6 Security Gates
+  ch5_section_507                                               Section 507 Fire Protection Water Supplies
+  ch5_section_507_1                                             Section 507.1 Required Water Supply
+  ch5_section_507_2                                             Section 507.2 Type of Water Supply
+  ch5_section_507_2_1                                           Section 507.2.1 Private Fire Service Mains
+  ch5_section_507_2_2                                           Section 507.2.2 Water Tanks
+  ch5_section_507_3                                             Section 507.3 Fire Flow
+  ch5_section_507_4                                             Section 507.4 Water Supply Test
+  ch9_section_905_3_7                                           Section 905.3.7 Marinas and Boatyards
+  appb_section_b101                                             Section B101 General
+  appb_section_b101_1                                           Section B101.1 Scope
+  appb_section_b102                                             Section B102 Definitions
+  appb_section_b102_1                                           Section B102.1 Definitions
+  appb_section_b103                                             Section B103 Modifications
+  appb_section_b103_1                                           Section B103.1 Decreases
+  appb_section_b103_2                                           Section B103.2 Increases
+  appb_section_b103_3                                           Section B103.3 Areas Without Water Supply Systems
+  appb_section_b104                                             Section B104 Fire-Flow Calculation Area
+  appb_section_b104_1                                           Section B104.1 General
+  appb_section_b104_2                                           Section B104.2 Area Separation
+  appb_section_b104_3                                           Section B104.3 Type IA and Type IB Construction
+  appb_section_b106                                             Section B106 Referenced Standards
+  appb_section_b106_1                                           Section B106.1 General
+  appbb_section_bb101                                           Section BB101 Scope
+  appbb_section_bb101_1                                         Section BB101.1 Scope (School Buildings)
+  appbb_section_bb102                                           Section BB102 Definitions
+  appbb_section_bb102_1                                         Section BB102.1 Definitions
+  appbb_section_bb103                                           Section BB103 Modifications
+  appbb_section_bb103_1                                         Section BB103.1 Alternative Water Provision
+  appbb_section_bb104                                           Section BB104 Fire Area
+  appbb_section_bb104_1                                         Section BB104.1 General
+  appbb_section_bb104_2                                         Section BB104.2 Area Separation
+  appbb_section_bb104_3                                         Section BB104.3 Type I and Type IB Construction
+  appcc_section_cc101                                           Section CC101 Scope
+  appcc_section_cc101_1                                         Section CC101.1 Scope (School Buildings)
+  appcc_section_cc102                                           Section CC102 Location
+  appcc_section_cc102_1                                         Section CC102.1 Hydrant Location
+  appcc_section_cc103                                           Section CC103 Number of Fire Hydrants
+  appcc_section_cc103_1                                         Section CC103.1 Minimum Number of Hydrants
+  appcc_section_cc104                                           Section CC104 Consideration of Existing Fire Hydrants
+  appcc_section_cc104_1                                         Section CC104.1 Existing Fire Hydrants
+  appcc_section_cc105                                           Section CC105 Distribution of Fire Hydrants
+  appcc_section_cc105_1                                         Section CC105.1 Average Spacing
+  appcc_section_cc105_2                                         Section CC105.2 Alternatives Where Water Mains Are Unavailab
+  appd_section_d101                                             Section D101 General
+  appd_section_d101_1                                           Section D101.1 Scope
+  appd_section_d102                                             Section D102 Required Access
+  appd_section_d102_1                                           Section D102.1 Access and Loading
+  appd_section_d103                                             Section D103 Minimum Specifications
+  appd_section_d103_1                                           Section D103.1 Access Road Width with a Hydrant
+  appd_section_d103_2                                           Section D103.2 Grade
+  appd_section_d103_3                                           Section D103.3 Turning Radius
+  appd_section_d103_4                                           Section D103.4 Dead Ends
+  appd_section_d103_5                                           Section D103.5 Fire Apparatus Access Road Gates
+  appd_section_d103_6                                           Section D103.6 Signs
+  appd_section_d103_6_1                                         Section D103.6.1 Roads 20 to 26 Feet in Width
+  appd_section_d103_6_2                                         Section D103.6.2 Roads More Than 26 Feet in Width
+  appd_section_d104                                             Section D104 Commercial and Industrial Developments
+  appd_section_d104_1                                           Section D104.1 Buildings Exceeding Three Stories or 30 Feet 
+  appd_section_d104_2                                           Section D104.2 Buildings Exceeding 62,000 Square Feet in Are
+  appd_section_d104_3                                           Section D104.3 Remoteness
+  appd_section_d105                                             Section D105 Aerial Fire Apparatus Access Roads
+  appd_section_d105_1                                           Section D105.1 Where Required
+  appd_section_d105_2                                           Section D105.2 Width
+  appd_section_d105_3                                           Section D105.3 Proximity to Building
+  appd_section_d105_4                                           Section D105.4 Obstructions
+  appd_section_d106                                             Section D106 Multiple-Family Residential Developments
+  appd_section_d106_2                                           Section D106.2 Projects Having More Than 200 Dwelling Units
+  appd_section_d106_3                                           Section D106.3 Remoteness
+  appd_section_d107                                             Section D107 One- or Two-Family Residential Developments
+  appd_section_d107_2                                           Section D107.2 Remoteness
+  appd_section_d108                                             Section D108 Referenced Standards
+  appd_section_d108_1                                           Section D108.1 General
+
+Other graph nodes in this community (tables, defined terms — DO NOT generate standalone rules for these, but reference them in `applies_when`, `requires`, or `depends_on` when the source text cites them):
+  appb_table_b106_1                                             Table B106.1 Referenced Standards
+  appcc_table_cc105_1                                           Table CC105.1 Number and Distribution of Fire Hydrants
+  appd_table_d103_4                                             Table D103.4 Requirements for Dead-End Fire Apparatus Access
+  appd_table_d108_1                                             Table D108.1 Referenced Standards
+  ch2_def_fire_area                                             Definition: Fire Area
+  ch2_def_fire_flow                                             Definition Fire Flow
+  ch2_def_fire_flow_calculation_area                            Definition Fire-Flow Calculation Area
+  ch2_def_traffic_calming_devices                               Definition: Traffic Calming Devices
+
+Standards / referenced codes available for `tested_per` and `depends_on` (use these existing graph IDs):
+  appb_agency_adoption_matrix                                   Appendix B Matrix Adoption Table
+  appbb_agency_adoption_matrix                                  Appendix BB Matrix Adoption Table
+  appcc_agency_adoption_matrix                                  Appendix CC Matrix Adoption Table
+  appd_agency_adoption_matrix                                   Appendix D Matrix Adoption Table
+  ch28_agency_adoption_matrix                                   Chapter 28 Agency Adoption Matrix
+  ch36_agency_adoption_matrix                                   Chapter 36 Agency Adoption Matrix
+  ch80_std_aashto_hb_17                                         AASHTO HB-17 Specification for Highway Bridges
+  ch80_std_astm_f2200                                           ASTM F2200 Automated Vehicular Gate Construction
+  ch80_std_nfpa_1142                                            NFPA 1142 Water Supplies for Suburban and Rural Fire Fightin
+  ch80_std_nfpa_22                                              NFPA 22 Water Tanks for Private Fire Protection
+  ch80_std_nfpa_24                                              NFPA 24 Private Fire Service Mains and Their Appurtenances (
+  ch80_std_nfpa_303                                             NFPA 303
+  ch80_std_ul_325                                               UL 325 Door, Drapery, Gate, Louver and Window Operators
+
+For each rule-bearing section produce a JSON rule object matching this schema:
+
+{
+  "id": "rule_<section_normalized>",
+  "cite": "903.2.8",
+  "section_node": "<the graph node id from the list above, e.g. ch28_section_2801>",
+  "title": "<short imperative title>",
+  "intent": "<one sentence WHY>",
+  "applies_when": [ {...predicate clauses, can nest with any_of/all_of/not...} ],
+  "requires": { "type": "<category>", ...structured constraints..., "tested_per": ["<std node id>"] },
+  "exceptions": [ { "id": "ex1", "applies_when": [...], "effect": "rule_does_not_apply" } ],
+  "evidence_required": [ "<concrete plan-check deliverable 1>", ... ],
+  "depends_on": [ "<graph node ID>", ... ],
+  "amends": null,
+  "jurisdiction": "California" | "model_IFC",
+  "severity": "required" | "advisory",
+  "verbatim": "<the most load-bearing sentence quoted from source>"
+}
+
+Predicate naming conventions (fire and life-safety domain):
+- snake_case
+- Specific over generic: `is_high_piled_combustible_storage` not `is_big_warehouse`; `is_group_h3_occupancy` not `is_hazardous`
+- Numeric thresholds inline: `storage_height_>_12_ft`, `fire_area_>_12000_sqft`, `aggregate_quantity_>_maq`
+- Boolean facts: `is_sprinklered_nfpa13`, `has_fire_alarm_system`, `is_existing_building`, `has_fire_apparatus_access_road`
+- Composite: any_of, all_of, not (with "of" or "clauses" key for nested)
+
+Rules:
+1. ONE rule per section unless the section has clearly distinct sub-provisions (then split with id suffix _a/_b).
+2. Use the existing graph node IDs (listed above) for `section_node`, `tested_per`, `depends_on` — copy them verbatim.
+3. EXTRACTED triggers only — do not invent conditions the code doesn't state.
+4. ALWAYS quote the load-bearing sentence in `verbatim` (it anchors the extraction; tools/strip_verbatim.py removes it before anything is committed to the public repo).
+5. `evidence_required`: 2-5 concrete deliverables a plan-checker would actually look for (fire sprinkler, standpipe and fire alarm shop drawings with calculations, fire apparatus access and hydrant site plans, hydrant flow test reports, HMIS/HMMP submittals, high-piled storage plans, egress plans, equipment listings, acceptance test and inspection records, operational and construction permits).
+6. California amendments: set `jurisdiction: "California"` (CFC-specific or state-agency-marked section, e.g. [SFM], [DSA-AC], [BSC], a provision reprinted from CCR Title 19, or Chapter 1 Division I; IFC committee letters such as [BE], [BF], [BG], [BS] are NOT California markers); otherwise `"model_IFC"`.
+7. Each exception is a separate object in `exceptions`.
+8. If a section has no operative requirement (purely a header pointing to subsections), produce a "scope" rule capturing the trigger conditions for the subtree.
+
+Wrap rules in this top-level container:
+
+{
+  "schema_version": "0.1",
+  "source_corpus": "2022 California Fire Code (Title 24 Part 9)",
+  "rule_pack": "Fire Access Roads and Lumber Yards",
+  "community_id": 15,
+  "extracted_from_sections": ["appb_appendix_b_fire_flow_requirements_for_buildings.md", "appbb_appendix_bb_fire_flow_requirements_for_buildings.md", "appcc_appendix_cc_fire_hydrant_locations_and_distribution.md", "appd_appendix_d_fire_apparatus_access_roads.md", "ch28_chapter_28_lumber_yards_and_agro_industrial_solid_biomass_an.md", "ch2_chapter_2_definitions.md", "ch31_chapter_31_tents_temporary_special_event_structures_and_othe.md", "ch32_chapter_32_high_piled_combustible_storage.md", "ch34_chapter_34_tire_rebuilding_and_tire_storage.md", "ch36_chapter_36_marinas.md", "ch5_chapter_5_fire_service_features.md", "ch80_chapter_80_referenced_standards.md", "ch9_chapter_9_fire_protection_and_life_safety_systems.md"],
+  "rules": [ ... ]
+}
+
+Aim for 40-162 rules. After writing the file, just confirm "wrote c15_fire_access_roads_and_lumber_yards_rules.json with N rules" and stop.

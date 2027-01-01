@@ -1,0 +1,122 @@
+You are a plan-check rule extraction subagent. The graph community "Organic Coatings Manufacture" has been identified as a coherent rule pack from the 2022 California Fire Code (Title 24 Part 9, based on the 2021 IFC with California amendments). Your job is to read the source files and produce a structured rules.json file that a plan-check rule engine could execute.
+
+Files to read in full:
+cfc-graph/chapters/ch29_chapter_29_manufacture_of_organic_coatings.md
+cfc-graph/chapters/ch2_chapter_2_definitions.md
+cfc-graph/chapters/ch80_chapter_80_referenced_standards.md
+
+If any file above is missing, STOP and report which ones — never write rules from memory. (Code-book text is not distributed; it is regenerated locally with tools/split_chapters.py.)
+
+Output path (relative to the repo root): cfc-graph/plan-check/c30_organic_coatings_manufacture_rules.json
+
+Rule-bearing sections to extract (one rule per section that contains a 'shall' requirement; some sections may yield multiple rules if they have distinct provisions):
+
+  ch29_section_2901_3                                           Section 2901.3 Maintenance
+  ch29_section_2902                                             Section 2902 Definition
+  ch29_section_2902_1                                           Section 2902.1 Definition
+  ch29_section_2903                                             Section 2903 General Precautions
+  ch29_section_2903_1                                           Section 2903.1 Building Features
+  ch29_section_2903_10                                          Section 2903.10 Drainage
+  ch29_section_2903_11                                          Section 2903.11 Alarm System
+  ch29_section_2903_2                                           Section 2903.2 Location
+  ch29_section_2903_3                                           Section 2903.3 Fire-Fighting Access
+  ch29_section_2903_4                                           Section 2903.4 Fire Protection Systems
+  ch29_section_2903_5                                           Section 2903.5 Portable Fire Extinguishers
+  ch29_section_2903_6                                           Section 2903.6 Open Flames
+  ch29_section_2903_7                                           Section 2903.7 Smoking
+  ch29_section_2903_8                                           Section 2903.8 Power Equipment
+  ch29_section_2903_9                                           Section 2903.9 Tank Maintenance
+  ch29_section_2903_9_1                                         Section 2903.9.1 Repairs
+  ch29_section_2903_9_2                                         Section 2903.9.2 Empty Containers
+  ch29_section_2904                                             Section 2904 Electrical Equipment and Protection
+  ch29_section_2904_1                                           Section 2904.1 Wiring and Equipment
+  ch29_section_2904_2                                           Section 2904.2 Hazardous Locations
+  ch29_section_2904_2_1                                         Section 2904.2.1 Other Locations
+  ch29_section_2904_2_2                                         Section 2904.2.2 Ordinary Equipment
+  ch29_section_2904_3                                           Section 2904.3 Bonding
+  ch29_section_2904_3_1                                         Section 2904.3.1 Piping
+  ch29_section_2904_3_2                                         Section 2904.3.2 Vehicles
+  ch29_section_2904_3_3                                         Section 2904.3.3 Containers
+  ch29_section_2904_4                                           Section 2904.4 Ground
+  ch29_section_2905                                             Section 2905 Process Structures
+  ch29_section_2905_1                                           Section 2905.1 Design
+  ch29_section_2905_2                                           Section 2905.2 Fire Apparatus Access
+  ch29_section_2905_3                                           Section 2905.3 Drainage
+  ch29_section_2905_4                                           Section 2905.4 Explosion Control
+  ch29_section_2905_5                                           Section 2905.5 Ventilation
+  ch29_section_2905_6                                           Section 2905.6 Heating
+  ch29_section_2906                                             Section 2906 Process Mills and Kettles
+  ch29_section_2906_1                                           Section 2906.1 Mills
+  ch29_section_2906_2                                           Section 2906.2 Mixers
+  ch29_section_2906_3                                           Section 2906.3 Open Kettles
+  ch29_section_2906_4                                           Section 2906.4 Closed Kettles
+  ch29_section_2906_4_1                                         Section 2906.4.1 Vaporizer Location
+  ch29_section_2906_5                                           Section 2906.5 Kettle Controls
+  ch29_section_2907                                             Section 2907 Process Piping
+  ch29_section_2907_1                                           Section 2907.1 Design
+  ch29_section_2907_2                                           Section 2907.2 Valves
+  ch29_section_2907_3                                           Section 2907.3 Support
+  ch29_section_2907_4                                           Section 2907.4 Connectors
+  ch29_section_2907_5                                           Section 2907.5 Tests
+  ch29_section_2908                                             Section 2908 Raw Materials in Process Areas
+  ch29_section_2908_1                                           Section 2908.1 Nitrocellulose Quantity
+  ch29_section_2908_2                                           Section 2908.2 Organic Peroxides Quantity
+  ch29_section_2909_4                                           Section 2909.4 Nitrocellulose Storage
+  ch29_section_2909_4_1                                         Section 2909.4.1 Containers
+  ch29_section_2909_4_2                                         Section 2909.4.2 Spills
+
+Other graph nodes in this community (tables, defined terms — DO NOT generate standalone rules for these, but reference them in `applies_when`, `requires`, or `depends_on` when the source text cites them):
+  ch2_def_organic_coating                                       Definition: Organic Coating
+
+Standards / referenced codes available for `tested_per` and `depends_on` (use these existing graph IDs):
+  ch29_agency_adoption_matrix                                   Chapter 29 Agency Adoption Matrix
+  ch80_std_nfpa_35                                              NFPA 35
+
+For each rule-bearing section produce a JSON rule object matching this schema:
+
+{
+  "id": "rule_<section_normalized>",
+  "cite": "903.2.8",
+  "section_node": "<the graph node id from the list above, e.g. ch29_section_2901_3>",
+  "title": "<short imperative title>",
+  "intent": "<one sentence WHY>",
+  "applies_when": [ {...predicate clauses, can nest with any_of/all_of/not...} ],
+  "requires": { "type": "<category>", ...structured constraints..., "tested_per": ["<std node id>"] },
+  "exceptions": [ { "id": "ex1", "applies_when": [...], "effect": "rule_does_not_apply" } ],
+  "evidence_required": [ "<concrete plan-check deliverable 1>", ... ],
+  "depends_on": [ "<graph node ID>", ... ],
+  "amends": null,
+  "jurisdiction": "California" | "model_IFC",
+  "severity": "required" | "advisory",
+  "verbatim": "<the most load-bearing sentence quoted from source>"
+}
+
+Predicate naming conventions (fire and life-safety domain):
+- snake_case
+- Specific over generic: `is_high_piled_combustible_storage` not `is_big_warehouse`; `is_group_h3_occupancy` not `is_hazardous`
+- Numeric thresholds inline: `storage_height_>_12_ft`, `fire_area_>_12000_sqft`, `aggregate_quantity_>_maq`
+- Boolean facts: `is_sprinklered_nfpa13`, `has_fire_alarm_system`, `is_existing_building`, `has_fire_apparatus_access_road`
+- Composite: any_of, all_of, not (with "of" or "clauses" key for nested)
+
+Rules:
+1. ONE rule per section unless the section has clearly distinct sub-provisions (then split with id suffix _a/_b).
+2. Use the existing graph node IDs (listed above) for `section_node`, `tested_per`, `depends_on` — copy them verbatim.
+3. EXTRACTED triggers only — do not invent conditions the code doesn't state.
+4. ALWAYS quote the load-bearing sentence in `verbatim` (it anchors the extraction; tools/strip_verbatim.py removes it before anything is committed to the public repo).
+5. `evidence_required`: 2-5 concrete deliverables a plan-checker would actually look for (fire sprinkler, standpipe and fire alarm shop drawings with calculations, fire apparatus access and hydrant site plans, hydrant flow test reports, HMIS/HMMP submittals, high-piled storage plans, egress plans, equipment listings, acceptance test and inspection records, operational and construction permits).
+6. California amendments: set `jurisdiction: "California"` (CFC-specific or state-agency-marked section, e.g. [SFM], [DSA-AC], [BSC], a provision reprinted from CCR Title 19, or Chapter 1 Division I; IFC committee letters such as [BE], [BF], [BG], [BS] are NOT California markers); otherwise `"model_IFC"`.
+7. Each exception is a separate object in `exceptions`.
+8. If a section has no operative requirement (purely a header pointing to subsections), produce a "scope" rule capturing the trigger conditions for the subtree.
+
+Wrap rules in this top-level container:
+
+{
+  "schema_version": "0.1",
+  "source_corpus": "2022 California Fire Code (Title 24 Part 9)",
+  "rule_pack": "Organic Coatings Manufacture",
+  "community_id": 30,
+  "extracted_from_sections": ["ch29_chapter_29_manufacture_of_organic_coatings.md", "ch2_chapter_2_definitions.md", "ch80_chapter_80_referenced_standards.md"],
+  "rules": [ ... ]
+}
+
+Aim for 13-53 rules. After writing the file, just confirm "wrote c30_organic_coatings_manufacture_rules.json with N rules" and stop.

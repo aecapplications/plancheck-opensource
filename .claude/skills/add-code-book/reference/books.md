@@ -49,10 +49,36 @@ matrix adoption table to the end of the previous chapter, and runs Appendix
 P through the index. Its graph was built on that layout, so leave it unless
 CBC is re-graphified.
 
-## CFC — 2022 California Fire Code (Title 24 Part 9) (not started)
+## CFC — 2022 California Fire Code (Title 24 Part 9)
 
 - Based on the 2021 IFC, it uses the same numbering family as CBC
-  (`903.2.8`), so copy `_CBC_META` with `model_jurisdiction: "model_IFC"`.
+  (`903.2.8`). Prompts come from `make_dispatch.py` (`_CFC_META`), which
+  adds `term_id_re` so `ch2_def_*` nodes aren't treated as sections.
+- Node ids carry a kind marker: `ch9_section_903_3_1_1`,
+  `appb_section_b105_1`, `ch50_table_5003_1_1_1` (Table 5003.1.1(1)),
+  `ch80_std_nfpa_13`, `ch2_def_<term>`. The `chain.py` choices follow from
+  that:
+  - `_section_core()` returns the number after `_section_` and `''` for any
+    other kind, so a table or standard never matches the section that shares
+    its number.
+  - `keep_relations` is `references` and `contains`. `uses` links to
+    definitions, and the similarity relations aren't dependencies.
+  - `is_terminal()` looks for the `table`, `figure` and `std` markers, plus
+    the statutes Ch. 49 cites (`prc`, `gc`, `ccr`).
+- CBC can't reuse this unchanged: most of its ids use other forms
+  (`sec_716_2_1_4`, `table_…`, `std_…` without a chapter prefix).
+- `fixup_ids.py` keeps the graph's hyperedges when it adds nodes; cec's and
+  crc's copies drop them. It only creates ids whose number fits the chapter,
+  but those can still be nonexistent sections, so review
+  `.fixup/unresolved.json`.
+- "Section N of the California Building Code" means CBC, not the CFC section
+  with the same number. Check this in extracted packs.
+- **Many prompts are too large for one session.** 24 of the 41 exceed
+  about 200k input tokens or 134 sections (CEC's largest pack); the biggest
+  has 566 sections across 26 files. Split those by chapter before extracting
+  them. c21, c22, c24, c26 and c28–c40 are a workable size as they are.
+- Appendices that the State Fire Marshal hasn't adopted are still in the
+  packs. They apply only where adopted locally, and the prompts don't say so.
 - Chapter manifest bookmark level: 2. Run `init --chapters-only`: it keeps
   71 chapters and appendices, folds the 71 matrix adoption tables, and
   drops 5 RESERVED entries. Its level-1 PART dividers point two pages past
@@ -62,7 +88,8 @@ CBC is re-graphified.
   other books, so splitting is optional.
 - Plan sets include fire sprinkler, fire alarm, and fire access sheets.
   Expect to extend `SheetType` in step 8.
-- Rough total: graphify $25–60 plus about 40 packs of extraction.
+- Rough extraction size: about 85–110 packs once the large ones are split,
+  not one per prompt.
 
 ## CALGreen — Title 24 Part 11 (not started)
 

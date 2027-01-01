@@ -1,0 +1,110 @@
+You are a plan-check rule extraction subagent. The graph community "Hazardous Materials Management Plans" has been identified as a coherent rule pack from the 2022 California Fire Code (Title 24 Part 9, based on the 2021 IFC with California amendments). Your job is to read the source files and produce a structured rules.json file that a plan-check rule engine could execute.
+
+Files to read in full:
+cfc-graph/chapters/apph_appendix_h_hazardous_materials_management_plans_and_hazardou.md
+cfc-graph/chapters/ch4_chapter_4_emergency_planning_and_preparedness.md
+cfc-graph/chapters/ch50_chapter_50_hazardous_materials_general_provisions.md
+
+If any file above is missing, STOP and report which ones — never write rules from memory. (Code-book text is not distributed; it is regenerated locally with tools/split_chapters.py.)
+
+Output path (relative to the repo root): cfc-graph/plan-check/c33_hazardous_materials_management_plans_rules.json
+
+Rule-bearing sections to extract (one rule per section that contains a 'shall' requirement; some sections may yield multiple rules if they have distinct provisions):
+
+  ch4_section_407_5                                             Section 407.5 Hazardous Materials Inventory Statement
+  ch50_section_5001_3_3                                         Section 5001.3.3 Performance requirements
+  ch50_section_5001_3_3_1                                       Section 5001.3.3.1 Properties of hazardous materials
+  ch50_section_5001_3_3_10                                      Section 5001.3.3.10 Ventilation
+  ch50_section_5001_3_3_11                                      Section 5001.3.3.11 Process hazard analyses
+  ch50_section_5001_3_3_12                                      Section 5001.3.3.12 Prestartup safety review
+  ch50_section_5001_3_3_13                                      Section 5001.3.3.13 Operating and emergency procedures
+  ch50_section_5001_3_3_14                                      Section 5001.3.3.14 Management of change
+  ch50_section_5001_3_3_15                                      Section 5001.3.3.15 Emergency plan
+  ch50_section_5001_3_3_16                                      Section 5001.3.3.16 Accident procedures
+  ch50_section_5001_3_3_17                                      Section 5001.3.3.17 Consequence analysis
+  ch50_section_5001_3_3_18                                      Section 5001.3.3.18 Safety audits
+  ch50_section_5001_3_3_2                                       Section 5001.3.3.2 Reliability of equipment and operations
+  ch50_section_5001_3_3_3                                       Section 5001.3.3.3 Prevention of unintentional reaction or r
+  ch50_section_5001_3_3_4                                       Section 5001.3.3.4 Spill mitigation
+  ch50_section_5001_3_3_5                                       Section 5001.3.3.5 Ignition hazards
+  ch50_section_5001_3_3_6                                       Section 5001.3.3.6 Protection of hazardous materials
+  ch50_section_5001_3_3_7                                       Section 5001.3.3.7 Exposure hazards
+  ch50_section_5001_3_3_8                                       Section 5001.3.3.8 Detection of gas or vapor release
+  ch50_section_5001_3_3_9                                       Section 5001.3.3.9 Reliable power source
+  ch50_section_5001_5_1                                         Section 5001.5.1 Hazardous Materials Management Plan (HMMP)
+  ch50_section_5001_5_2                                         Section 5001.5.2 Hazardous Materials Inventory Statement (HM
+  apph_section_h1                                               Section H1 Scope
+  apph_section_h1_1                                             Section H1.1 Scope
+  apph_section_h2                                               Section H2 Hazardous Materials Inventory Statements (HMIS)
+  apph_section_h2_1                                             Section H2.1 When Required
+  apph_section_h2_2                                             Section H2.2 Changes to HMIS
+  apph_section_h3                                               Section H3 Hazardous Materials Management Plan (HMMP)
+  apph_section_h3_1                                             Section H3.1 General
+  apph_section_h3_2                                             Section H3.2 Information Required
+  apph_section_h3_2_1                                           Section H3.2.1 General Information
+  apph_section_h3_2_2                                           Section H3.2.2 General Site Plan
+  apph_section_h3_2_3                                           Section H3.2.3 Building Floor Plan
+  apph_section_h3_2_4                                           Section H3.2.4 Hazardous Materials Handling
+  apph_section_h3_2_5                                           Section H3.2.5 Chemical Capability and Separation
+  apph_section_h3_2_6                                           Section H3.2.6 Monitoring Program
+  apph_section_h3_2_7                                           Section H3.2.7 Inspection and Record Keeping
+  apph_section_h3_2_8                                           Section H3.2.8 Employee Training
+  apph_section_h3_2_9                                           Section H3.2.9 Emergency Response
+  apph_section_h3_3                                             Section H3.3 HMMP Short Form (Minimal Storage Site)
+  apph_section_h4                                               Section H4 Maintenance of Records
+  apph_section_h4_1                                             Section H4.1 Record Retention
+
+Other graph nodes in this community (tables, defined terms — DO NOT generate standalone rules for these, but reference them in `applies_when`, `requires`, or `depends_on` when the source text cites them):
+  (none)
+
+Standards / referenced codes available for `tested_per` and `depends_on` (use these existing graph IDs):
+  apph_agency_adoption_matrix                                   Appendix H Matrix Adoption Table
+
+For each rule-bearing section produce a JSON rule object matching this schema:
+
+{
+  "id": "rule_<section_normalized>",
+  "cite": "903.2.8",
+  "section_node": "<the graph node id from the list above, e.g. ch4_section_407_5>",
+  "title": "<short imperative title>",
+  "intent": "<one sentence WHY>",
+  "applies_when": [ {...predicate clauses, can nest with any_of/all_of/not...} ],
+  "requires": { "type": "<category>", ...structured constraints..., "tested_per": ["<std node id>"] },
+  "exceptions": [ { "id": "ex1", "applies_when": [...], "effect": "rule_does_not_apply" } ],
+  "evidence_required": [ "<concrete plan-check deliverable 1>", ... ],
+  "depends_on": [ "<graph node ID>", ... ],
+  "amends": null,
+  "jurisdiction": "California" | "model_IFC",
+  "severity": "required" | "advisory",
+  "verbatim": "<the most load-bearing sentence quoted from source>"
+}
+
+Predicate naming conventions (fire and life-safety domain):
+- snake_case
+- Specific over generic: `is_high_piled_combustible_storage` not `is_big_warehouse`; `is_group_h3_occupancy` not `is_hazardous`
+- Numeric thresholds inline: `storage_height_>_12_ft`, `fire_area_>_12000_sqft`, `aggregate_quantity_>_maq`
+- Boolean facts: `is_sprinklered_nfpa13`, `has_fire_alarm_system`, `is_existing_building`, `has_fire_apparatus_access_road`
+- Composite: any_of, all_of, not (with "of" or "clauses" key for nested)
+
+Rules:
+1. ONE rule per section unless the section has clearly distinct sub-provisions (then split with id suffix _a/_b).
+2. Use the existing graph node IDs (listed above) for `section_node`, `tested_per`, `depends_on` — copy them verbatim.
+3. EXTRACTED triggers only — do not invent conditions the code doesn't state.
+4. ALWAYS quote the load-bearing sentence in `verbatim` (it anchors the extraction; tools/strip_verbatim.py removes it before anything is committed to the public repo).
+5. `evidence_required`: 2-5 concrete deliverables a plan-checker would actually look for (fire sprinkler, standpipe and fire alarm shop drawings with calculations, fire apparatus access and hydrant site plans, hydrant flow test reports, HMIS/HMMP submittals, high-piled storage plans, egress plans, equipment listings, acceptance test and inspection records, operational and construction permits).
+6. California amendments: set `jurisdiction: "California"` (CFC-specific or state-agency-marked section, e.g. [SFM], [DSA-AC], [BSC], a provision reprinted from CCR Title 19, or Chapter 1 Division I; IFC committee letters such as [BE], [BF], [BG], [BS] are NOT California markers); otherwise `"model_IFC"`.
+7. Each exception is a separate object in `exceptions`.
+8. If a section has no operative requirement (purely a header pointing to subsections), produce a "scope" rule capturing the trigger conditions for the subtree.
+
+Wrap rules in this top-level container:
+
+{
+  "schema_version": "0.1",
+  "source_corpus": "2022 California Fire Code (Title 24 Part 9)",
+  "rule_pack": "Hazardous Materials Management Plans",
+  "community_id": 33,
+  "extracted_from_sections": ["apph_appendix_h_hazardous_materials_management_plans_and_hazardou.md", "ch4_chapter_4_emergency_planning_and_preparedness.md", "ch50_chapter_50_hazardous_materials_general_provisions.md"],
+  "rules": [ ... ]
+}
+
+Aim for 10-42 rules. After writing the file, just confirm "wrote c33_hazardous_materials_management_plans_rules.json with N rules" and stop.

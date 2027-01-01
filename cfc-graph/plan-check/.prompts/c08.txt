@@ -1,0 +1,401 @@
+You are a plan-check rule extraction subagent. The graph community "Toxic Gases and Semiconductor Fabs" has been identified as a coherent rule pack from the 2022 California Fire Code (Title 24 Part 9, based on the 2021 IFC with California amendments). Your job is to read the source files and produce a structured rules.json file that a plan-check rule engine could execute.
+
+Files to read in full:
+cfc-graph/chapters/ch1_chapter_1_scope_and_administration.md
+cfc-graph/chapters/ch27_chapter_27_semiconductor_fabrication_facilities.md
+cfc-graph/chapters/ch2_chapter_2_definitions.md
+cfc-graph/chapters/ch35_chapter_35_welding_and_other_hot_work.md
+cfc-graph/chapters/ch50_chapter_50_hazardous_materials_general_provisions.md
+cfc-graph/chapters/ch53_chapter_53_compressed_gases.md
+cfc-graph/chapters/ch57_chapter_57_flammable_and_combustible_liquids.md
+cfc-graph/chapters/ch58_chapter_58_flammable_gases_and_flammable_cryogenic_fluids.md
+cfc-graph/chapters/ch60_chapter_60_highly_toxic_and_toxic_materials.md
+cfc-graph/chapters/ch62_chapter_62_organic_peroxides.md
+cfc-graph/chapters/ch66_chapter_66_unstable_reactive_materials.md
+cfc-graph/chapters/ch80_chapter_80_referenced_standards.md
+cfc-graph/chapters/ch9_chapter_9_fire_protection_and_life_safety_systems.md
+
+If any file above is missing, STOP and report which ones — never write rules from memory. (Code-book text is not distributed; it is regenerated locally with tools/split_chapters.py.)
+
+Output path (relative to the repo root): cfc-graph/plan-check/c08_toxic_gases_and_semiconductor_fabs_rules.json
+
+Rule-bearing sections to extract (one rule per section that contains a 'shall' requirement; some sections may yield multiple rules if they have distinct provisions):
+
+  ch1_section_105_6_10                                          Section 105.6.10 Gas Detection Systems Permit
+  ch1_section_109                                               Section 109 Maintenance
+  ch1_section_109_1                                             Section 109.1 Maintenance of safeguards
+  ch1_section_109_2                                             Section 109.2 Testing and operation
+  ch1_section_109_2_1                                           Section 109.2.1 Reinspection and testing
+  ch1_section_109_3                                             Section 109.3 Records
+  ch1_section_109_4                                             Section 109.4 Supervision
+  ch1_section_109_5                                             Section 109.5 Rendering equipment inoperable
+  ch1_section_109_6                                             Section 109.6 Overcrowding
+  ch27_section_2701_4                                           Section 2701.4 Existing Buildings and Existing Fabrication A
+  ch27_section_2703                                             Section 2703 General Safety Provisions
+  ch27_section_2703_1                                           Section 2703.1 Emergency Control Station
+  ch27_section_2703_1_1                                         Section 2703.1.1 Location
+  ch27_section_2703_1_2                                         Section 2703.1.2 Staffing
+  ch27_section_2703_1_3                                         Section 2703.1.3 Signals
+  ch27_section_2703_11                                          Section 2703.11 Manual Fire Alarm System
+  ch27_section_2703_12                                          Section 2703.12 Emergency Alarms
+  ch27_section_2703_12_1                                        Section 2703.12.1 Where Required
+  ch27_section_2703_12_1_1                                      Section 2703.12.1.1 Service Corridors
+  ch27_section_2703_12_1_2                                      Section 2703.12.1.2 Corridors and Interior Exit Stairways an
+  ch27_section_2703_12_1_3                                      Section 2703.12.1.3 Liquid Storage Rooms, HPM Rooms and Gas 
+  ch27_section_2703_12_2                                        Section 2703.12.2 Alarm-Initiating Devices
+  ch27_section_2703_12_3                                        Section 2703.12.3 Alarm Signals
+  ch27_section_2703_13                                          Section 2703.13 Gas Detection Systems
+  ch27_section_2703_13_1                                        Section 2703.13.1 Where Required
+  ch27_section_2703_13_1_1                                      Section 2703.13.1.1 Fabrication Areas
+  ch27_section_2703_13_1_2                                      Section 2703.13.1.2 HPM Rooms
+  ch27_section_2703_13_1_3                                      Section 2703.13.1.3 Gas Cabinets, Exhausted Enclosures and G
+  ch27_section_2703_13_1_4                                      Section 2703.13.1.4 Corridors
+  ch27_section_2703_13_2                                        Section 2703.13.2 Gas Detection System Operation
+  ch27_section_2703_13_2_1                                      Section 2703.13.2.1 Alarms
+  ch27_section_2703_13_2_2                                      Section 2703.13.2.2 Shut Off of Gas Supply
+  ch27_section_2703_14                                          Section 2703.14 Exhaust Ventilation Systems for HPM
+  ch27_section_2703_14_1                                        Section 2703.14.1 Where Required
+  ch27_section_2703_14_2                                        Section 2703.14.2 Penetrations
+  ch27_section_2703_14_3                                        Section 2703.14.3 Treatment Systems
+  ch27_section_2703_15                                          Section 2703.15 Semiconductor Fabrication Emergency Power
+  ch27_section_2703_15_1                                        Section 2703.15.1 Required Electrical Systems
+  ch27_section_2703_15_2                                        Section 2703.15.2 Exhaust Ventilation Systems
+  ch27_section_2703_16                                          Section 2703.16 Sub-Atmospheric Pressure Gas Systems
+  ch27_section_2703_2                                           Section 2703.2 Systems, Equipment and Processes
+  ch27_section_2703_2_1                                         Section 2703.2.1 Application
+  ch27_section_2703_2_2                                         Section 2703.2.2 General Requirements
+  ch27_section_2703_2_3                                         Section 2703.2.3 Additional Requirements for HPM Supply Pipi
+  ch27_section_2703_2_3_2                                       Section 2703.2.3.2 Health-Hazard Ranking 3 or 4 HPM
+  ch27_section_2703_3                                           Section 2703.3 Construction Requirements
+  ch27_section_2703_3_1                                         Section 2703.3.1 Fabrication Areas
+  ch27_section_2703_3_2                                         Section 2703.3.2 Pass-Throughs in Exit Access Corridors
+  ch27_section_2703_3_3                                         Section 2703.3.3 Liquid Storage Rooms
+  ch27_section_2703_3_4                                         Section 2703.3.4 HPM Rooms
+  ch27_section_2703_3_5                                         Section 2703.3.5 Gas Cabinets
+  ch27_section_2703_3_6                                         Section 2703.3.6 Exhausted Enclosures
+  ch27_section_2703_3_7                                         Section 2703.3.7 Gas Rooms
+  ch27_section_2703_3_8                                         Section 2703.3.8 Service Corridors
+  ch27_section_2703_3_9                                         Section 2703.3.9 Cabinets Containing Pyrophoric Liquids or W
+  ch27_section_2703_5                                           Section 2703.5 Maintenance of Equipment, Machinery and Proce
+  ch27_section_2703_6                                           Section 2703.6 Security of Areas
+  ch27_section_2703_8                                           Section 2703.8 Corridors and Enclosures for Stairways and Ra
+  ch27_section_2703_9                                           Section 2703.9 Service Corridors
+  ch27_section_2704_2_1                                         Section 2704.2.1 Location of HPM Storage in Fabrication Area
+  ch27_section_2705                                             Section 2705 Use and Handling
+  ch27_section_2705_1                                           Section 2705.1 General
+  ch27_section_2705_2                                           Section 2705.2 Fabrication Areas
+  ch27_section_2705_2_1                                         Section 2705.2.1 Location of HPM in Use in Fabrication Areas
+  ch27_section_2705_2_3                                         Section 2705.2.3 Workstations
+  ch27_section_2705_2_3_1                                       Section 2705.2.3.1 Construction
+  ch27_section_2705_2_3_3                                       Section 2705.2.3.3 Drainage and Containment for HPM Liquids
+  ch27_section_2705_2_3_4                                       Section 2705.2.3.4 Pyrophoric Solids, Liquids and Class 3 Wa
+  ch27_section_2705_3                                           Section 2705.3 Transportation and Handling
+  ch27_section_2705_3_1                                         Section 2705.3.1 Corridors and Enclosures for Stairways and 
+  ch27_section_2705_3_2                                         Section 2705.3.2 Transport in Corridors and Enclosures for S
+  ch27_section_2705_3_2_1                                       Section 2705.3.2.1 Fabrication Area Alterations
+  ch27_section_2705_3_2_2                                       Section 2705.3.2.2 HPM Transport in Corridors and Enclosures
+  ch27_section_2705_3_4                                         Section 2705.3.4 Carts and Trucks
+  ch27_section_2705_3_4_1                                       Section 2705.3.4.1 Identification
+  ch35_section_3505                                             Section 3505 Gas Welding and Cutting
+  ch35_section_3505_1                                           Section 3505.1 General
+  ch35_section_3505_2                                           Section 3505.2 Cylinder and Container Storage, Handling and 
+  ch35_section_3505_2_1                                         Section 3505.2.1 Cylinders Connected for Use
+  ch35_section_3505_2_1_1                                       Section 3505.2.1.1 Individual Cart Separation
+  ch35_section_3505_3                                           Section 3505.3 Precautions
+  ch35_section_3505_4                                           Section 3505.4 Acetylene Gas
+  ch35_section_3505_5                                           Section 3505.5 Remote Locations
+  ch35_section_3505_6                                           Section 3505.6 Cylinders Shutoff
+  ch35_section_3505_7                                           Section 3505.7 Prohibited Operation
+  ch35_section_3505_8                                           Section 3505.8 Tests
+  ch50_section_5003_10                                          Section 5003.10 Handling and transportation
+  ch50_section_5003_10_1                                        Section 5003.10.1 Valve protection
+  ch50_section_5003_10_2                                        Section 5003.10.2 Carts and trucks required
+  ch50_section_5003_10_2_1                                      Section 5003.10.2.1 On the 11th story and above
+  ch50_section_5003_10_3                                        Section 5003.10.3 Carts and trucks
+  ch50_section_5003_10_3_1                                      Section 5003.10.3.1 Design
+  ch50_section_5003_10_3_2                                      Section 5003.10.3.2 Speed-control devices
+  ch50_section_5003_10_3_3                                      Section 5003.10.3.3 Construction
+  ch50_section_5003_10_3_4                                      Section 5003.10.3.4 Spill control
+  ch50_section_5003_10_3_5                                      Section 5003.10.3.5 Attendance
+  ch50_section_5003_10_3_6                                      Section 5003.10.3.6 Incompatible materials
+  ch50_section_5003_10_4                                        Section 5003.10.4 Elevators utilized to transport hazardous 
+  ch50_section_5003_10_4_1                                      Section 5003.10.4.1 Elevator passengers during hazardous mat
+  ch50_section_5003_10_4_1_1                                    Section 5003.10.4.1.1 Elevator Occupants During Cryogenic or
+  ch50_section_5003_10_4_2                                      Section 5003.10.4.2 Elevator liquid container capacity
+  ch50_section_5003_10_4_3                                      Section 5003.10.4.3 Elevator toxic gas container limit
+  ch50_section_5003_10_4_4                                      Section 5003.10.4.4 Preventing elevator summoning with cryog
+  ch50_section_5003_10_5                                        Section 5003.10.5 Elevators or conveyance systems for quanti
+  ch50_section_5003_10_5_1                                      Section 5003.10.5.1 Hoistway enclosures
+  ch50_section_5003_10_5_2                                      Section 5003.10.5.2 Elevator passengers
+  ch50_section_5003_10_5_2_1                                    Section 5003.10.5.2.1 Elevator Occupants During Cryogenic or
+  ch50_section_5003_10_5_3                                      Section 5003.10.5.3 Spill containment for transported liquid
+  ch50_section_5003_10_5_5                                      Section 5003.10.5.5 Elevator signage
+  ch50_section_5003_10_5_6                                      Section 5003.10.5.6 Trained personnel restriction
+  ch50_section_5003_10_5_7                                      Section 5003.10.5.7 Preventing elevator summoning
+  ch50_section_5003_10_6                                        Section 5003.10.6 Posted sequence of operation
+  ch50_section_5003_10_6_1                                      Section 5003.10.6.1 Posting approved sequence
+  ch50_section_5003_10_6_2                                      Section 5003.10.6.2 Maintaining and testing sequence of oper
+  ch50_section_5003_11_3                                        Section 5003.11.3 Storage and display
+  ch50_section_5003_11_3_1                                      Section 5003.11.3.1 Density
+  ch50_section_5003_11_3_10                                     Section 5003.11.3.10 Signs
+  ch50_section_5003_11_3_11                                     Section 5003.11.3.11 Storage plan
+  ch50_section_5003_11_3_2                                      Section 5003.11.3.2 Storage and display height
+  ch50_section_5003_11_3_3                                      Section 5003.11.3.3 Container location
+  ch50_section_5003_11_3_4                                      Section 5003.11.3.4 Racks and shelves
+  ch50_section_5003_11_3_5                                      Section 5003.11.3.5 Container type
+  ch50_section_5003_11_3_6                                      Section 5003.11.3.6 Container size
+  ch50_section_5003_11_3_7                                      Section 5003.11.3.7 Incompatible materials
+  ch50_section_5003_11_3_9                                      Section 5003.11.3.9 Aisles
+  ch50_section_5003_2                                           Section 5003.2 Systems, equipment and processes
+  ch50_section_5003_2_1                                         Section 5003.2.1 Design and construction of containers, cyli
+  ch50_section_5003_2_3                                         Section 5003.2.3 Equipment, machinery and alarms
+  ch50_section_5003_2_5                                         Section 5003.2.5 Empty containers and tanks
+  ch50_section_5003_2_6                                         Section 5003.2.6 Maintenance
+  ch50_section_5003_2_6_1                                       Section 5003.2.6.1 Tanks out of service for 90 days
+  ch50_section_5003_2_6_1_1                                     Section 5003.2.6.1.1 Return to Service
+  ch50_section_5003_2_6_2                                       Section 5003.2.6.2 Defective containers and tanks
+  ch50_section_5003_2_7                                         Section 5003.2.7 Liquid-level limit control
+  ch50_section_5003_2_8                                         Section 5003.2.8 Seismic protection
+  ch50_section_5003_2_9                                         Section 5003.2.9 Testing
+  ch50_section_5003_2_9_1                                       Section 5003.2.9.1 Equipment, devices and systems requiring 
+  ch50_section_5003_2_9_2                                       Section 5003.2.9.2 Testing frequency
+  ch50_section_5003_8                                           Section 5003.8 Construction requirements
+  ch50_section_5003_8_1                                         Section 5003.8.1 Buildings
+  ch50_section_5003_8_4                                         Section 5003.8.4 Gas rooms
+  ch50_section_5003_8_4_1                                       Section 5003.8.4.1 Construction
+  ch50_section_5003_8_4_2                                       Section 5003.8.4.2 Ventilation system
+  ch50_section_5003_8_5                                         Section 5003.8.5 Exhausted enclosures
+  ch50_section_5003_8_5_1                                       Section 5003.8.5.1 Construction
+  ch50_section_5003_8_5_2                                       Section 5003.8.5.2 Ventilation
+  ch50_section_5003_8_5_3                                       Section 5003.8.5.3 Fire-extinguishing system
+  ch50_section_5003_8_6                                         Section 5003.8.6 Gas cabinets
+  ch50_section_5003_8_6_1                                       Section 5003.8.6.1 Construction
+  ch50_section_5003_8_6_2                                       Section 5003.8.6.2 Ventilation
+  ch50_section_5003_8_6_3                                       Section 5003.8.6.3 Maximum number of cylinders per gas cabin
+  ch50_section_5003_8_7                                         Section 5003.8.7 Hazardous materials storage cabinets
+  ch50_section_5003_8_7_1                                       Section 5003.8.7.1 Construction
+  ch50_section_5003_8_7_2                                       Section 5003.8.7.2 Warning markings
+  ch50_section_5003_9                                           Section 5003.9 General safety precautions
+  ch50_section_5003_9_1                                         Section 5003.9.1 Personnel training and written procedures
+  ch50_section_5003_9_1_1                                       Section 5003.9.1.1 Fire department liaison
+  ch50_section_5003_9_2                                         Section 5003.9.2 Security
+  ch50_section_5003_9_3                                         Section 5003.9.3 Protection from vehicles
+  ch50_section_5003_9_5                                         Section 5003.9.5 Static accumulation
+  ch50_section_5003_9_6                                         Section 5003.9.6 Protection from light
+  ch50_section_5003_9_7                                         Section 5003.9.7 Shock padding
+  ch50_section_5003_9_8                                         Section 5003.9.8 Incompatible Materials Separation
+  ch50_section_5003_9_9                                         Section 5003.9.9 Shelf storage
+  ch50_section_5004_10                                          Section 5004.10 Monitoring and supervisory systems
+  ch50_section_5004_8                                           Section 5004.8 Limit controls
+  ch50_section_5004_8_1                                         Section 5004.8.1 Temperature control
+  ch50_section_5004_8_2                                         Section 5004.8.2 Pressure control
+  ch50_section_5004_9                                           Section 5004.9 Emergency alarms
+  ch50_section_5005_1                                           Section 5005.1 General
+  ch50_section_5005_1_1                                         Section 5005.1.1 Separation of incompatible materials
+  ch50_section_5005_1_11                                        Section 5005.1.11 Design
+  ch50_section_5005_1_2                                         Section 5005.1.2 Noncombustible floor
+  ch50_section_5005_1_4                                         Section 5005.1.4 Limit controls for use
+  ch50_section_5005_1_4_1                                       Section 5005.1.4.1 High-liquid-level control
+  ch50_section_5005_1_4_2                                       Section 5005.1.4.2 Low-liquid-level control
+  ch50_section_5005_1_4_3                                       Section 5005.1.4.3 Temperature control
+  ch50_section_5005_1_4_4                                       Section 5005.1.4.4 Pressure control
+  ch50_section_5005_1_5                                         Section 5005.1.5 Hazardous Materials Emergency Power
+  ch50_section_5005_1_5_1                                       Section 5005.1.5.1 Exempt applications
+  ch50_section_5005_1_6                                         Section 5005.1.6 Monitoring and supervision for use
+  ch50_section_5005_1_7                                         Section 5005.1.7 Lighting
+  ch50_section_5005_1_8                                         Section 5005.1.8 Fire protection systems
+  ch50_section_5005_4                                           Section 5005.4 Handling
+  ch50_section_5005_4_1                                         Section 5005.4.1 Quantities exceeding the maximum allowable 
+  ch50_section_5005_4_2                                         Section 5005.4.2 Quantities not exceeding the maximum allowa
+  ch50_section_5005_4_4                                         Section 5005.4.4 Emergency alarms for use
+  ch53_section_5303_7                                           Section 5303.7 Separation from Hazardous Conditions
+  ch53_section_5303_7_1                                         Section 5303.7.1 Incompatible Materials
+  ch53_section_5303_7_10                                        Section 5303.7.10 Gas Cabinets
+  ch53_section_5303_7_11_1                                      Section 5303.7.11.1 Individual Tube Trailers Containing Inco
+  ch53_section_5303_7_2                                         Section 5303.7.2 Combustible Waste, Vegetation and Similar M
+  ch53_section_5303_7_3                                         Section 5303.7.3 Ledges, Platforms and Elevators
+  ch53_section_5303_7_4                                         Section 5303.7.4 Temperature Extremes
+  ch53_section_5303_7_5                                         Section 5303.7.5 Falling Objects
+  ch53_section_5303_7_6                                         Section 5303.7.6 Heating
+  ch53_section_5303_7_7                                         Section 5303.7.7 Sources of Ignition
+  ch53_section_5303_7_8                                         Section 5303.7.8 Exposure to Chemicals
+  ch53_section_5303_7_9                                         Section 5303.7.9 Exhausted Enclosures
+  ch53_section_5305_10                                          Section 5305.10 Handling
+  ch53_section_5305_10_1                                        Section 5305.10.1 Carts and Trucks
+  ch53_section_5305_10_2                                        Section 5305.10.2 Lifting Devices
+  ch57_section_5704_3_2_1                                       Section 5704.3.2.1 Design and Construction of Storage Cabine
+  ch57_section_5704_3_2_1_1                                     Section 5704.3.2.1.1 Materials
+  ch57_section_5704_3_2_1_2                                     Section 5704.3.2.1.2 Labeling
+  ch57_section_5704_3_2_1_3                                     Section 5704.3.2.1.3 Doors
+  ch57_section_5704_3_2_1_4                                     Section 5704.3.2.1.4 Bottom
+  ch57_section_5704_3_3                                         Section 5704.3.3 Indoor Storage
+  ch57_section_5704_3_3_1                                       Section 5704.3.3.1 Portable Fire Extinguishers
+  ch57_section_5704_3_3_10                                      Section 5704.3.3.10 Containers in Piles
+  ch57_section_5704_3_3_2                                       Section 5704.3.3.2 Incompatible Materials
+  ch57_section_5704_3_3_3                                       Section 5704.3.3.3 Clear Means of Egress
+  ch57_section_5704_3_3_4                                       Section 5704.3.3.4 Empty Containers or Portable Tank Storage
+  ch57_section_5704_3_3_5                                       Section 5704.3.3.5 Shelf Storage
+  ch57_section_5704_3_3_5_1                                     Section 5704.3.3.5.1 Use of Wood
+  ch57_section_5704_3_3_5_2                                     Section 5704.3.3.5.2 Displacement Protection
+  ch57_section_5704_3_3_5_3                                     Section 5704.3.3.5.3 Orderly Storage
+  ch57_section_5704_3_3_6                                       Section 5704.3.3.6 Rack Storage
+  ch57_section_5704_3_3_7                                       Section 5704.3.3.7 Pile or Palletized Storage
+  ch57_section_5704_3_3_8                                       Section 5704.3.3.8 Limited Combustible Storage
+  ch57_section_5704_3_3_9                                       Section 5704.3.3.9 Idle Combustible Pallets
+  ch57_section_5707_3                                           Section 5707.3 Required Documents
+  ch57_section_5707_3_1                                         Section 5707.3.1 Safety and Emergency Response Plan
+  ch57_section_5707_3_2                                         Section 5707.3.2 Training Records
+  ch57_section_5707_3_3                                         Section 5707.3.3 Site Plan
+  ch58_section_5808_5                                           Section 5808.5 Gas Detection System
+  ch58_section_5808_5_1                                         Section 5808.5.1 System Activation
+  ch58_section_5808_5_2                                         Section 5808.5.2 Failure of the Gas Detection System
+  ch60_section_6002                                             Section 6002 Definitions
+  ch60_section_6002_1                                           Section 6002.1 Definitions
+  ch60_section_6004                                             Section 6004 Highly Toxic and Toxic Compressed Gases
+  ch60_section_6004_1                                           Section 6004.1 General
+  ch60_section_6004_1_1                                         Section 6004.1.1 Special Limitations for Indoor Storage and 
+  ch60_section_6004_1_1_1                                       Section 6004.1.1.1 Group A, E, I or U Occupancies
+  ch60_section_6004_1_1_2                                       Section 6004.1.1.2 Group R Occupancies
+  ch60_section_6004_1_1_3                                       Section 6004.1.1.3 Offices, Retail Sales and Classrooms
+  ch60_section_6004_1_2                                         Section 6004.1.2 Gas cabinets for highly toxic and toxic gas
+  ch60_section_6004_1_3                                         Section 6004.1.3 Exhausted enclosures for highly toxic and t
+  ch60_section_6004_2                                           Section 6004.2 Indoor Storage and Use
+  ch60_section_6004_2_1                                         Section 6004.2.1 Applicability
+  ch60_section_6004_2_1_1                                       Section 6004.2.1.1 Quantities Not Exceeding MAQ per Control 
+  ch60_section_6004_2_1_2                                       Section 6004.2.1.2 Quantities Exceeding MAQ per Control Area
+  ch60_section_6004_2_1_3                                       Section 6004.2.1.3 Ozone Gas Generators
+  ch60_section_6004_2_2                                         Section 6004.2.2 General Indoor Requirements
+  ch60_section_6004_2_2_1                                       Section 6004.2.2.1 Cylinder and Tank Location
+  ch60_section_6004_2_2_10                                      Section 6004.2.2.10 Gas detection and emergency shutoff for 
+  ch60_section_6004_2_2_10_1                                    Section 6004.2.2.10.1 Alarms
+  ch60_section_6004_2_2_10_2                                    Section 6004.2.2.10.2 Shut Off of Gas Supply
+  ch60_section_6004_2_2_10_3                                    Section 6004.2.2.10.3 Valve Closure
+  ch60_section_6004_2_2_2                                       Section 6004.2.2.2 Ventilated Areas
+  ch60_section_6004_2_2_3                                       Section 6004.2.2.3 Leaking Cylinders and Tanks
+  ch60_section_6004_2_2_3_1                                     Section 6004.2.2.3.1 Location
+  ch60_section_6004_2_2_4                                       Section 6004.2.2.4 Local Exhaust for Portable Tanks
+  ch60_section_6004_2_2_5                                       Section 6004.2.2.5 Piping and Controls Stationary Tanks
+  ch60_section_6004_2_2_6                                       Section 6004.2.2.6 Gas room ventilation for highly toxic and
+  ch60_section_6004_2_2_7                                       Section 6004.2.2.7 Gas Detection System
+  ch60_section_6004_2_2_7_1                                     Section 6004.2.2.7.1 Design
+  ch60_section_6004_2_2_7_2                                     Section 6004.2.2.7.2 Performance
+  ch60_section_6004_2_2_7_3                                     Section 6004.2.2.7.3 Sizing
+  ch60_section_6004_2_2_7_4                                     Section 6004.2.2.7.4 Stationary Tanks
+  ch60_section_6004_2_2_7_5                                     Section 6004.2.2.7.5 Portable Tanks and Cylinders
+  ch60_section_6004_2_2_9                                       Section 6004.2.2.9 Automatic Fire Detection System Highly To
+  ch60_section_6004_3                                           Section 6004.3 Outdoor Storage and Use
+  ch60_section_6004_3_2                                         Section 6004.3.2 General Outdoor Requirements
+  ch60_section_6004_3_2_1                                       Section 6004.3.2.1 Location
+  ch60_section_6004_3_2_1_1                                     Section 6004.3.2.1.1 Distance Limitation to Exposures
+  ch60_section_6004_3_2_1_2                                     Section 6004.3.2.1.2 Openings in Exposed Buildings
+  ch60_section_6004_3_2_1_3                                     Section 6004.3.2.1.3 Air Intakes
+  ch60_section_6004_3_2_2                                       Section 6004.3.2.2 Leaking Cylinders and Tanks
+  ch60_section_6004_3_2_3                                       Section 6004.3.2.3 Local Exhaust for Portable Tanks
+  ch60_section_6004_3_2_4                                       Section 6004.3.2.4 Piping and Controls Stationary Tanks
+  ch60_section_6004_3_3                                         Section 6004.3.3 Outdoor Storage Weather Protection for Port
+  ch60_section_6004_3_4                                         Section 6004.3.4 Outdoor Use of Cylinders, Containers and Po
+  ch60_section_6004_3_4_1                                       Section 6004.3.4.1 Treatment Systems
+  ch60_section_6004_3_4_3                                       Section 6004.3.4.3 Gas Detection System
+  ch60_section_6005                                             Section 6005 Ozone Gas Generators
+  ch60_section_6005_1                                           Section 6005.1 Scope
+  ch60_section_6005_2                                           Section 6005.2 Design
+  ch60_section_6005_4                                           Section 6005.4 Piping, Valves and Fittings
+  ch60_section_6005_4_1                                         Section 6005.4.1 Piping
+  ch60_section_6005_4_2                                         Section 6005.4.2 Materials
+  ch60_section_6005_4_3                                         Section 6005.4.3 Identification
+  ch60_section_6005_5                                           Section 6005.5 Automatic Shutdown
+  ch60_section_6005_6                                           Section 6005.6 Manual Shutdown
+  ch62_section_6203_1_1                                         Section 6203.1.1 Special Limitations for Indoor Storage and 
+  ch62_section_6203_1_1_1                                       Section 6203.1.1.1 Group A, E, I or U Occupancies
+  ch62_section_6203_1_1_2                                       Section 6203.1.1.2 Group R Occupancies
+  ch62_section_6203_1_1_3                                       Section 6203.1.1.3 Group B, F, M or S Occupancies
+  ch62_section_6203_1_1_4                                       Section 6203.1.1.4 Classrooms
+  ch66_section_6603_1_2                                         Section 6603.1.2 Limitations for Indoor Storage and Use by O
+  ch66_section_6603_1_2_1                                       Section 6603.1.2.1 Group A, E, I or U Occupancies
+  ch66_section_6603_1_2_2                                       Section 6603.1.2.2 Group R Occupancies
+  ch66_section_6603_1_2_3                                       Section 6603.1.2.3 Group M Occupancies
+  ch66_section_6603_1_2_4                                       Section 6603.1.2.4 Offices
+  ch66_section_6603_1_2_5                                       Section 6603.1.2.5 Classrooms
+  ch9_section_908_2                                             Section 908.2 Group H-5 Occupancy
+  ch9_section_916                                               Section 916 Gas Detection Systems
+  ch9_section_916_1                                             Section 916.1 Gas Detection Systems
+  ch9_section_916_10                                            Section 916.10 Fire Alarm System Connections
+  ch9_section_916_11                                            Section 916.11 Inspection, Testing and Sensor Calibration
+  ch9_section_916_2                                             Section 916.2 Permits
+  ch9_section_916_2_1                                           Section 916.2.1 Construction Documents
+  ch9_section_916_3                                             Section 916.3 Equipment
+  ch9_section_916_4                                             Section 916.4 Power Connections
+  ch9_section_916_6                                             Section 916.6 Sensor Locations
+  ch9_section_916_7                                             Section 916.7 Gas Sampling
+  ch9_section_916_8                                             Section 916.8 System Activation
+  ch9_section_916_9                                             Section 916.9 Signage
+
+Other graph nodes in this community (tables, defined terms — DO NOT generate standalone rules for these, but reference them in `applies_when`, `requires`, or `depends_on` when the source text cites them):
+  ch60_table_6004_2_2_7_5                                       Table 6004.2.2.7.5 Rate of Release for Cylinders and Portabl
+  ch2_def_containment_system                                    Definition: Containment System
+  ch2_def_containment_vessel                                    Definition: Containment Vessel
+  ch2_def_emergency_control_station                             Definition: Emergency Control Station
+  ch2_def_excess_flow_valve                                     Definition: Excess Flow Valve
+  ch2_def_gas_detection_system                                  Definition: Gas Detection System
+  ch2_def_hpm                                                   Definition HPM
+  ch2_def_ozone_gas_generator                                   Definition: Ozone-Gas Generator
+  ch2_def_permissible_exposure_limit                            Definition: Permissible Exposure Limit (PEL)
+  ch2_def_physiological_warning_threshold                       Definition: Physiological Warning Threshold
+  ch2_def_reduced_flow_valve                                    Definition: Reduced Flow Valve
+
+Standards / referenced codes available for `tested_per` and `depends_on` (use these existing graph IDs):
+  ch60_agency_adoption_matrix                                   Chapter 60 Agency Adoption Matrix
+  ch80_std_cga_v_1                                              CGA V-1 Gas Cylinder Valve Outlet and Inlet Connections
+  ch80_std_dotn_49_cfr_178                                      49 CFR Part 178 Specifications for Packagings
+  ch80_std_nema_250                                             NEMA 250 Enclosures for Electrical Equipment
+  ch80_std_nfpa_318                                             NFPA 318 Protection of Semiconductor Fabrication Facilities
+  ch80_std_ul_1275                                              UL 1275 Flammable Liquid Storage Cabinets
+
+For each rule-bearing section produce a JSON rule object matching this schema:
+
+{
+  "id": "rule_<section_normalized>",
+  "cite": "903.2.8",
+  "section_node": "<the graph node id from the list above, e.g. ch1_section_105_6_10>",
+  "title": "<short imperative title>",
+  "intent": "<one sentence WHY>",
+  "applies_when": [ {...predicate clauses, can nest with any_of/all_of/not...} ],
+  "requires": { "type": "<category>", ...structured constraints..., "tested_per": ["<std node id>"] },
+  "exceptions": [ { "id": "ex1", "applies_when": [...], "effect": "rule_does_not_apply" } ],
+  "evidence_required": [ "<concrete plan-check deliverable 1>", ... ],
+  "depends_on": [ "<graph node ID>", ... ],
+  "amends": null,
+  "jurisdiction": "California" | "model_IFC",
+  "severity": "required" | "advisory",
+  "verbatim": "<the most load-bearing sentence quoted from source>"
+}
+
+Predicate naming conventions (fire and life-safety domain):
+- snake_case
+- Specific over generic: `is_high_piled_combustible_storage` not `is_big_warehouse`; `is_group_h3_occupancy` not `is_hazardous`
+- Numeric thresholds inline: `storage_height_>_12_ft`, `fire_area_>_12000_sqft`, `aggregate_quantity_>_maq`
+- Boolean facts: `is_sprinklered_nfpa13`, `has_fire_alarm_system`, `is_existing_building`, `has_fire_apparatus_access_road`
+- Composite: any_of, all_of, not (with "of" or "clauses" key for nested)
+
+Rules:
+1. ONE rule per section unless the section has clearly distinct sub-provisions (then split with id suffix _a/_b).
+2. Use the existing graph node IDs (listed above) for `section_node`, `tested_per`, `depends_on` — copy them verbatim.
+3. EXTRACTED triggers only — do not invent conditions the code doesn't state.
+4. ALWAYS quote the load-bearing sentence in `verbatim` (it anchors the extraction; tools/strip_verbatim.py removes it before anything is committed to the public repo).
+5. `evidence_required`: 2-5 concrete deliverables a plan-checker would actually look for (fire sprinkler, standpipe and fire alarm shop drawings with calculations, fire apparatus access and hydrant site plans, hydrant flow test reports, HMIS/HMMP submittals, high-piled storage plans, egress plans, equipment listings, acceptance test and inspection records, operational and construction permits).
+6. California amendments: set `jurisdiction: "California"` (CFC-specific or state-agency-marked section, e.g. [SFM], [DSA-AC], [BSC], a provision reprinted from CCR Title 19, or Chapter 1 Division I; IFC committee letters such as [BE], [BF], [BG], [BS] are NOT California markers); otherwise `"model_IFC"`.
+7. Each exception is a separate object in `exceptions`.
+8. If a section has no operative requirement (purely a header pointing to subsections), produce a "scope" rule capturing the trigger conditions for the subtree.
+
+Wrap rules in this top-level container:
+
+{
+  "schema_version": "0.1",
+  "source_corpus": "2022 California Fire Code (Title 24 Part 9)",
+  "rule_pack": "Toxic Gases and Semiconductor Fabs",
+  "community_id": 8,
+  "extracted_from_sections": ["ch1_chapter_1_scope_and_administration.md", "ch27_chapter_27_semiconductor_fabrication_facilities.md", "ch2_chapter_2_definitions.md", "ch35_chapter_35_welding_and_other_hot_work.md", "ch50_chapter_50_hazardous_materials_general_provisions.md", "ch53_chapter_53_compressed_gases.md", "ch57_chapter_57_flammable_and_combustible_liquids.md", "ch58_chapter_58_flammable_gases_and_flammable_cryogenic_fluids.md", "ch60_chapter_60_highly_toxic_and_toxic_materials.md", "ch62_chapter_62_organic_peroxides.md", "ch66_chapter_66_unstable_reactive_materials.md", "ch80_chapter_80_referenced_standards.md", "ch9_chapter_9_fire_protection_and_life_safety_systems.md"],
+  "rules": [ ... ]
+}
+
+Aim for 77-308 rules. After writing the file, just confirm "wrote c08_toxic_gases_and_semiconductor_fabs_rules.json with N rules" and stop.

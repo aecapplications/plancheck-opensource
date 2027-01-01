@@ -1,0 +1,262 @@
+You are a plan-check rule extraction subagent. The graph community "LP-Gas and Smoking" has been identified as a coherent rule pack from the 2022 California Fire Code (Title 24 Part 9, based on the 2021 IFC with California amendments). Your job is to read the source files and produce a structured rules.json file that a plan-check rule engine could execute.
+
+Files to read in full:
+cfc-graph/chapters/appn_appendix_n_indoor_trade_shows_and_exhibitions.md
+cfc-graph/chapters/ch23_chapter_23_motor_fuel_dispensing_facilities_and_repair_garag.md
+cfc-graph/chapters/ch2_chapter_2_definitions.md
+cfc-graph/chapters/ch31_chapter_31_tents_temporary_special_event_structures_and_othe.md
+cfc-graph/chapters/ch33_chapter_33_fire_safety_during_construction_and_demolition.md
+cfc-graph/chapters/ch37_chapter_37_combustible_fibers.md
+cfc-graph/chapters/ch3_chapter_3_general_requirements.md
+cfc-graph/chapters/ch40_chapter_40_storage_of_distilled_spirits_and_wines.md
+cfc-graph/chapters/ch61_chapter_61_liquefied_petroleum_gases.md
+cfc-graph/chapters/ch6_chapter_6_building_services_and_systems.md
+cfc-graph/chapters/ch80_chapter_80_referenced_standards.md
+
+If any file above is missing, STOP and report which ones — never write rules from memory. (Code-book text is not distributed; it is regenerated locally with tools/split_chapters.py.)
+
+Output path (relative to the repo root): cfc-graph/plan-check/c17_lp_gas_and_smoking_rules.json
+
+Rule-bearing sections to extract (one rule per section that contains a 'shall' requirement; some sections may yield multiple rules if they have distinct provisions):
+
+  ch23_section_2304_3_5                                         Section 2304.3.5 Emergency Procedures
+  ch23_section_2305                                             Section 2305 Operational Requirements
+  ch23_section_2305_1                                           Section 2305.1 Tank Filling Operations for Class I, II or II
+  ch23_section_2305_1_1                                         Section 2305.1.1 Delivery Vehicle Location
+  ch23_section_2305_1_2                                         Section 2305.1.2 Tank Capacity Calculation
+  ch23_section_2305_1_3                                         Section 2305.1.3 Tank Fill Connections
+  ch23_section_2305_3                                           Section 2305.3 Spill Control
+  ch23_section_2305_4                                           Section 2305.4 Sources of Ignition
+  ch23_section_2305_5                                           Section 2305.5 Fire Extinguishers
+  ch23_section_2305_6                                           Section 2305.6 Warning Signs
+  ch23_section_2305_7                                           Section 2305.7 Control of Brush and Debris
+  ch23_section_2307                                             Section 2307 Liquefied Petroleum Gas Motor Fuel-Dispensing F
+  ch23_section_2307_1                                           Section 2307.1 General
+  ch23_section_2307_2                                           Section 2307.2 Approvals
+  ch23_section_2307_2_1                                         Section 2307.2.1 Approved Equipment
+  ch23_section_2307_2_2                                         Section 2307.2.2 Listed Equipment
+  ch23_section_2307_3                                           Section 2307.3 Attendants
+  ch23_section_2307_4                                           Section 2307.4 Location of Dispensing Operations and Equipme
+  ch23_section_2307_5                                           Section 2307.5 Additional Requirements for LP-Gas Dispensers
+  ch23_section_2307_6                                           Section 2307.6 Installation of LP-Gas Dispensing Devices and
+  ch23_section_2307_6_1                                         Section 2307.6.1 Product Control Valves
+  ch23_section_2307_6_2                                         Section 2307.6.2 Hoses
+  ch23_section_2307_6_3                                         Section 2307.6.3 Emergency Breakaway Devices
+  ch23_section_2307_6_4                                         Section 2307.6.4 Vehicle Impact Protection
+  ch23_section_2307_7                                           Section 2307.7 Public Fueling of Motor Vehicles
+  ch23_section_2307_8                                           Section 2307.8 Overfilling
+  ch23_section_2308_4                                           Section 2308.4 Private Fueling of Motor Vehicles
+  ch23_section_2308_8                                           Section 2308.8 Discharge of CNG from Motor Vehicle Fuel Stor
+  ch23_section_2308_8_1                                         Section 2308.8.1 Methods of Discharge
+  ch23_section_2308_8_1_1                                       Section 2308.8.1.1 Closed Transfer System
+  ch23_section_2308_8_1_2                                       Section 2308.8.1.2 Atmospheric Venting
+  ch23_section_2308_8_1_2_1                                     Section 2308.8.1.2.1 Plans and Specifications
+  ch23_section_2308_8_1_2_2                                     Section 2308.8.1.2.2 Cylinder Stability
+  ch23_section_2308_8_1_2_3                                     Section 2308.8.1.2.3 Separation
+  ch23_section_2308_8_1_2_4                                     Section 2308.8.1.2.4 Grounding and Bonding
+  ch23_section_2308_8_1_2_5                                     Section 2308.8.1.2.5 Vent Tube
+  ch23_section_2308_8_1_2_6                                     Section 2308.8.1.2.6 Signage
+  ch23_section_2310                                             Section 2310 Marine Motor Fuel-Dispensing Facilities
+  ch23_section_2310_2                                           Section 2310.2 Storage and Handling
+  ch23_section_2310_2_1                                         Section 2310.2.1 Class I, II or IIIA Liquid Storage
+  ch23_section_2310_2_2                                         Section 2310.2.2 Class II or IIIA Liquid Storage and Dispens
+  ch23_section_2310_3                                           Section 2310.3 Dispensing
+  ch23_section_2310_3_1                                         Section 2310.3.1 General
+  ch23_section_2310_3_2                                         Section 2310.3.2 Supervision
+  ch23_section_2310_3_3                                         Section 2310.3.3 Hoses and Nozzles
+  ch23_section_2310_3_5                                         Section 2310.3.5 Liquefied Petroleum Gas
+  ch23_section_2310_4                                           Section 2310.4 Fueling of Marine Vehicles at Other Than Appr
+  ch23_section_2310_4_1                                         Section 2310.4.1 Class I Liquid Fuels
+  ch23_section_2310_4_2                                         Section 2310.4.2 Class II or III Liquid Fuels
+  ch23_section_2310_5                                           Section 2310.5 Fire Prevention Regulations
+  ch23_section_2310_5_1                                         Section 2310.5.1 Housekeeping
+  ch23_section_2310_5_2                                         Section 2310.5.2 Spills
+  ch23_section_2310_5_3                                         Section 2310.5.3 Rubbish Containers
+  ch23_section_2310_5_4                                         Section 2310.5.4 Marine Vessels and Craft
+  ch23_section_2310_5_5                                         Section 2310.5.5 Sources of Ignition
+  ch23_section_2310_5_5_1                                       Section 2310.5.5.1 Smoking
+  ch23_section_2310_5_6                                         Section 2310.5.6 Preparation of Tanks for Fueling
+  ch23_section_2310_5_7                                         Section 2310.5.7 Warning Signs
+  ch23_section_2310_6                                           Section 2310.6 Fire Protection
+  ch23_section_2310_6_1                                         Section 2310.6.1 Standpipe Hose Stations
+  ch23_section_2310_6_2                                         Section 2310.6.2 Obstruction of Fire Protection Equipment
+  ch23_section_2310_6_3                                         Section 2310.6.3 Access
+  ch23_section_2310_6_4                                         Section 2310.6.4 Portable Fire Extinguishers
+  ch3_section_310                                               Section 310 Smoking
+  ch3_section_310_1                                             Section 310.1 General
+  ch3_section_310_2                                             Section 310.2 Prohibited Areas
+  ch3_section_310_4                                             Section 310.4 Removal of Signs Prohibited
+  ch3_section_310_5                                             Section 310.5 Compliance with No Smoking Signs
+  ch3_section_310_6                                             Section 310.6 Ash Trays
+  ch3_section_310_7                                             Section 310.7 Burning Objects
+  ch3_section_310_8                                             Section 310.8 Hazardous Environmental Conditions
+  ch31_section_3106_4_5                                         Section 3106.4.5 Smoking
+  ch31_section_3107_13                                          Section 3107.13 LP-gas
+  ch31_section_3107_13_1                                        Section 3107.13.1 General
+  ch31_section_3107_13_2                                        Section 3107.13.2 Location of Containers
+  ch31_section_3107_13_3                                        Section 3107.13.3 Protection and Security
+  ch31_section_3107_3                                           Section 3107.3 Smoking
+  ch33_section_3304                                             Section 3304 Temporary Heating Equipment
+  ch33_section_3304_1                                           Section 3304.1 Listed
+  ch33_section_3304_2                                           Section 3304.2 Oil-Fired Heaters
+  ch33_section_3304_3                                           Section 3304.3 LP-Gas Heaters
+  ch33_section_3304_4                                           Section 3304.4 Refueling
+  ch33_section_3304_5                                           Section 3304.5 Installation
+  ch33_section_3304_6                                           Section 3304.6 Supervision
+  ch37_section_3703_7                                           Section 3703.7 Sources of Ignition
+  ch37_section_3703_7_1                                         Section 3703.7.1 Smoking
+  ch37_section_3703_7_2                                         Section 3703.7.2 Open Flames
+  ch40_section_4003_3_1                                         Section 4003.3.1 Smoking
+  ch6_section_605_5                                             Section 605.5 Portable Unvented Heaters
+  ch6_section_605_5_1                                           Section 605.5.1 Prohibited Locations
+  ch6_section_605_5_2                                           Section 605.5.2 Portable Outdoor Gas-Fired Heating Appliance
+  ch6_section_605_5_2_1                                         Section 605.5.2.1 Location
+  ch6_section_605_5_2_1_1                                       Section 605.5.2.1.1 Prohibited Locations
+  ch6_section_605_5_2_1_2                                       Section 605.5.2.1.2 Clearance to Buildings
+  ch6_section_605_5_2_1_3                                       Section 605.5.2.1.3 Clearance to Combustible Materials
+  ch6_section_605_5_2_1_4                                       Section 605.5.2.1.4 Proximity to Exits
+  ch6_section_605_5_2_2                                         Section 605.5.2.2 Use and Operation
+  ch6_section_605_5_2_2_1                                       Section 605.5.2.2.1 Listing and Approval
+  ch6_section_605_5_2_2_2                                       Section 605.5.2.2.2 Use and Maintenance
+  ch6_section_605_5_2_2_3                                       Section 605.5.2.2.3 Tip-Over Switch
+  ch6_section_605_5_2_2_4                                       Section 605.5.2.2.4 Guard Against Contact
+  ch6_section_605_5_2_3                                         Section 605.5.2.3 Gas Containers
+  ch6_section_605_5_2_3_1                                       Section 605.5.2.3.1 Approved Containers
+  ch6_section_605_5_2_3_2                                       Section 605.5.2.3.2 Container Replacement
+  ch6_section_605_5_2_3_3                                       Section 605.5.2.3.3 Container Capacity
+  ch6_section_605_5_2_3_4                                       Section 605.5.2.3.4 Indoor Storage Prohibited
+  ch61_section_6101                                             Section 6101 General
+  ch61_section_6101_1                                           Section 6101.1 Scope
+  ch61_section_6101_2                                           Section 6101.2 Permits
+  ch61_section_6101_3                                           Section 6101.3 Construction Documents
+  ch61_section_6102                                             Section 6102 Definitions
+  ch61_section_6102_1                                           Section 6102.1 Definitions
+  ch61_section_6103_2                                           Section 6103.2 Use of LP-Gas Containers in Buildings
+  ch61_section_6103_2_1                                         Section 6103.2.1 Portable Containers
+  ch61_section_6103_2_1_1                                       Section 6103.2.1.1 Use in Basement, Pit or Similar Location
+  ch61_section_6103_2_1_2                                       Section 6103.2.1.2 Construction and Temporary Heating
+  ch61_section_6103_2_1_3                                       Section 6103.2.1.3 Group F Occupancies
+  ch61_section_6103_2_1_4                                       Section 6103.2.1.4 Research and Experimentation
+  ch61_section_6103_2_1_5                                       Section 6103.2.1.5 Demonstration Uses
+  ch61_section_6103_2_1_6                                       Section 6103.2.1.6 Use with Self-Contained Torch Assemblies
+  ch61_section_6103_2_2                                         Section 6103.2.2 Industrial Vehicles and Floor Maintenance M
+  ch61_section_6104                                             Section 6104 Location of LP-Gas Containers
+  ch61_section_6104_1                                           Section 6104.1 General
+  ch61_section_6104_2                                           Section 6104.2 Maximum Capacity Within Established Limits
+  ch61_section_6104_3                                           Section 6104.3 Container Location
+  ch61_section_6104_3_1                                         Section 6104.3.1 Installation on Roof Prohibited
+  ch61_section_6104_3_2                                         Section 6104.3.2 Special Hazards
+  ch61_section_6104_4                                           Section 6104.4 Multiple LP-Gas Container Installations
+  ch61_section_6105                                             Section 6105 Prohibited Use of LP-Gas
+  ch61_section_6105_1                                           Section 6105.1 Nonapproved Equipment
+  ch61_section_6105_2                                           Section 6105.2 Release to the Atmosphere
+  ch61_section_6106                                             Section 6106 Dispensing and Overfilling
+  ch61_section_6106_1                                           Section 6106.1 Attendants
+  ch61_section_6106_2                                           Section 6106.2 Overfilling
+  ch61_section_6106_3                                           Section 6106.3 Dispensing Locations
+  ch61_section_6107                                             Section 6107 Safety Precautions and Devices
+  ch61_section_6107_1                                           Section 6107.1 Safety Devices
+  ch61_section_6107_2                                           Section 6107.2 Smoking and Other Sources of Ignition
+  ch61_section_6107_3                                           Section 6107.3 Clearance to Combustibles
+  ch61_section_6107_4                                           Section 6107.4 Protecting Containers from Vehicles
+  ch61_section_6108                                             Section 6108 Fire Protection
+  ch61_section_6108_1                                           Section 6108.1 General
+  ch61_section_6108_2                                           Section 6108.2 Portable Fire Extinguishers
+  ch61_section_6109                                             Section 6109 Storage of Portable LP-Gas Containers Awaiting 
+  ch61_section_6109_1                                           Section 6109.1 General
+  ch61_section_6109_10                                          Section 6109.10 Storage Within Buildings Not Open to the Pub
+  ch61_section_6109_10_1                                        Section 6109.10.1 Quantities on Equipment and Vehicles
+  ch61_section_6109_11                                          Section 6109.11 Storage Within Rooms Used for Gas Manufactur
+  ch61_section_6109_11_1                                        Section 6109.11.1 Quantity Limits
+  ch61_section_6109_11_2                                        Section 6109.11.2 Construction
+  ch61_section_6109_12                                          Section 6109.12 Location of Storage Outside of Buildings
+  ch61_section_6109_13                                          Section 6109.13 Protection of Containers
+  ch61_section_6109_14                                          Section 6109.14 Alternative Location and Protection of Stora
+  ch61_section_6109_15                                          Section 6109.15 LP-Gas Cylinder Exchange for Resale
+  ch61_section_6109_15_1                                        Section 6109.15.1 Automated Cylinder Exchange Stations
+  ch61_section_6109_2                                           Section 6109.2 Exposure Hazards
+  ch61_section_6109_3                                           Section 6109.3 Position
+  ch61_section_6109_4                                           Section 6109.4 Separation from Means of Egress
+  ch61_section_6109_5                                           Section 6109.5 Quantity
+  ch61_section_6109_6                                           Section 6109.6 Storage on Roofs
+  ch61_section_6109_7                                           Section 6109.7 Storage in Basement, Pit or Similar Location
+  ch61_section_6109_8                                           Section 6109.8 Protection of Valves on LP-Gas Containers in 
+  ch61_section_6109_9                                           Section 6109.9 Storage of Portable LP-Gas Containers
+  ch61_section_6110                                             Section 6110 LP-Gas Containers Not in Service
+  ch61_section_6110_1                                           Section 6110.1 Removed from Service
+  ch61_section_6110_2                                           Section 6110.2 Removal from Site
+  ch61_section_6111                                             Section 6111 Parking and Garaging of LP-Gas Tank Vehicles
+  ch61_section_6111_1                                           Section 6111.1 General
+  ch61_section_6111_2                                           Section 6111.2 Unattended Parking
+  ch61_section_6111_2_1                                         Section 6111.2.1 Near Residential, Educational and Instituti
+  ch61_section_6111_2_2                                         Section 6111.2.2 Durations Exceeding 1 Hour
+  ch61_section_6111_3                                           Section 6111.3 Garaging
+  appn_section_n107_5                                           Section N107.5 LP-Gas Containers
+  appn_section_n107_5_1                                         Section N107.5.1 LP-Gas Containers Exceeding 12 Pounds of Wa
+  appn_section_n107_5_2                                         Section N107.5.2 More Than One LP-Gas Container in the Same 
+  appn_section_n107_5_3                                         Section N107.5.3 Equipment for LP-Gas Containers
+  appn_section_n107_5_4                                         Section N107.5.4 Securing of LP-Gas Containers
+  appn_section_n107_5_5                                         Section N107.5.5 Spare LP-Gas Containers
+
+Other graph nodes in this community (tables, defined terms — DO NOT generate standalone rules for these, but reference them in `applies_when`, `requires`, or `depends_on` when the source text cites them):
+  ch23_table_2308_8_1_2_3                                       Table 2308.8.1.2.3 Separation Distance for Atmospheric Venti
+  ch61_table_6104_3                                             Table 6104.3 Location of LP-Gas Containers
+  ch61_table_6109_12                                            Table 6109.12 Separation from Exposures of LP-Gas Containers
+  ch2_def_liquefied_petroleum_gas                               Definition: Liquefied Petroleum Gas (LP-gas)
+  ch2_def_lp_gas_container                                      Definition: LP-Gas Container
+
+Standards / referenced codes available for `tested_per` and `depends_on` (use these existing graph IDs):
+  ch61_agency_adoption_matrix                                   Chapter 61 Agency Adoption Matrix
+  ch80_std_ansi_z83_26                                          ANSI Z83.26/CSA 2.37
+  ch80_std_nfpa_58                                              NFPA 58 Liquefied Petroleum Gas Code
+  ch80_std_nfpa_99b                                             NFPA 99B Hypobaric Facilities
+  ch80_std_ul_647                                               UL 647 Unvented Kerosene-Fired Room Heaters
+
+For each rule-bearing section produce a JSON rule object matching this schema:
+
+{
+  "id": "rule_<section_normalized>",
+  "cite": "903.2.8",
+  "section_node": "<the graph node id from the list above, e.g. ch23_section_2304_3_5>",
+  "title": "<short imperative title>",
+  "intent": "<one sentence WHY>",
+  "applies_when": [ {...predicate clauses, can nest with any_of/all_of/not...} ],
+  "requires": { "type": "<category>", ...structured constraints..., "tested_per": ["<std node id>"] },
+  "exceptions": [ { "id": "ex1", "applies_when": [...], "effect": "rule_does_not_apply" } ],
+  "evidence_required": [ "<concrete plan-check deliverable 1>", ... ],
+  "depends_on": [ "<graph node ID>", ... ],
+  "amends": null,
+  "jurisdiction": "California" | "model_IFC",
+  "severity": "required" | "advisory",
+  "verbatim": "<the most load-bearing sentence quoted from source>"
+}
+
+Predicate naming conventions (fire and life-safety domain):
+- snake_case
+- Specific over generic: `is_high_piled_combustible_storage` not `is_big_warehouse`; `is_group_h3_occupancy` not `is_hazardous`
+- Numeric thresholds inline: `storage_height_>_12_ft`, `fire_area_>_12000_sqft`, `aggregate_quantity_>_maq`
+- Boolean facts: `is_sprinklered_nfpa13`, `has_fire_alarm_system`, `is_existing_building`, `has_fire_apparatus_access_road`
+- Composite: any_of, all_of, not (with "of" or "clauses" key for nested)
+
+Rules:
+1. ONE rule per section unless the section has clearly distinct sub-provisions (then split with id suffix _a/_b).
+2. Use the existing graph node IDs (listed above) for `section_node`, `tested_per`, `depends_on` — copy them verbatim.
+3. EXTRACTED triggers only — do not invent conditions the code doesn't state.
+4. ALWAYS quote the load-bearing sentence in `verbatim` (it anchors the extraction; tools/strip_verbatim.py removes it before anything is committed to the public repo).
+5. `evidence_required`: 2-5 concrete deliverables a plan-checker would actually look for (fire sprinkler, standpipe and fire alarm shop drawings with calculations, fire apparatus access and hydrant site plans, hydrant flow test reports, HMIS/HMMP submittals, high-piled storage plans, egress plans, equipment listings, acceptance test and inspection records, operational and construction permits).
+6. California amendments: set `jurisdiction: "California"` (CFC-specific or state-agency-marked section, e.g. [SFM], [DSA-AC], [BSC], a provision reprinted from CCR Title 19, or Chapter 1 Division I; IFC committee letters such as [BE], [BF], [BG], [BS] are NOT California markers); otherwise `"model_IFC"`.
+7. Each exception is a separate object in `exceptions`.
+8. If a section has no operative requirement (purely a header pointing to subsections), produce a "scope" rule capturing the trigger conditions for the subtree.
+
+Wrap rules in this top-level container:
+
+{
+  "schema_version": "0.1",
+  "source_corpus": "2022 California Fire Code (Title 24 Part 9)",
+  "rule_pack": "LP-Gas and Smoking",
+  "community_id": 17,
+  "extracted_from_sections": ["appn_appendix_n_indoor_trade_shows_and_exhibitions.md", "ch23_chapter_23_motor_fuel_dispensing_facilities_and_repair_garag.md", "ch2_chapter_2_definitions.md", "ch31_chapter_31_tents_temporary_special_event_structures_and_othe.md", "ch33_chapter_33_fire_safety_during_construction_and_demolition.md", "ch37_chapter_37_combustible_fibers.md", "ch3_chapter_3_general_requirements.md", "ch40_chapter_40_storage_of_distilled_spirits_and_wines.md", "ch61_chapter_61_liquefied_petroleum_gases.md", "ch6_chapter_6_building_services_and_systems.md", "ch80_chapter_80_referenced_standards.md"],
+  "rules": [ ... ]
+}
+
+Aim for 44-178 rules. After writing the file, just confirm "wrote c17_lp_gas_and_smoking_rules.json with N rules" and stop.
