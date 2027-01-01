@@ -192,10 +192,10 @@ def main(argv):
     if len(argv) < 4:
         print('usage: decompose.py <facts.json> <rules.json> <expanded_facts.json>', file=sys.stderr)
         sys.exit(1)
-    facts_doc = json.loads(Path(argv[1]).read_text())
-    rules_doc = json.loads(Path(argv[2]).read_text())
+    facts_doc = json.loads(Path(argv[1]).read_text(encoding="utf-8"))
+    rules_doc = json.loads(Path(argv[2]).read_text(encoding="utf-8"))
     out_path = Path(argv[3])
-    table = json.loads(DECOMP_PATH.read_text())
+    table = json.loads(DECOMP_PATH.read_text(encoding="utf-8"))
 
     declared = set()
     for p in facts_doc.get('predicates', []):
@@ -218,7 +218,7 @@ def main(argv):
         'final':    trace['final_facts'],
         'iterations': trace['iterations'],
     }
-    out_path.write_text(json.dumps(out_facts, indent=2))
+    out_path.write_text(json.dumps(out_facts, indent=2), encoding="utf-8", newline="\n")
 
     print(f'Declared facts:  {trace["initial_facts"]}')
     print(f'Derived facts:   {trace["derived"]}')

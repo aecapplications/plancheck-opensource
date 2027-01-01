@@ -46,7 +46,7 @@ def words(text: str) -> list[str]:
 def load_shingles(chapters_root: Path) -> set[int]:
     sh: set[int] = set()
     for p in glob.glob(str(chapters_root / "*-graph" / "chapters" / "*.md")):
-        w = words(Path(p).read_text(errors="ignore"))
+        w = words(Path(p).read_text(errors="ignore", encoding="utf-8"))
         sh.update(hash(tuple(w[i:i + N])) for i in range(len(w) - N + 1))
     return sh
 
@@ -64,7 +64,7 @@ def tracked_files(root: Path) -> list[Path]:
 
 
 def audit(path: Path, sh: set[int]) -> tuple[int, float, int]:
-    text = path.read_text(errors="ignore")
+    text = path.read_text(errors="ignore", encoding="utf-8")
     wm = len(WATERMARK.findall(text))
     w = words(text)
     hits = [hash(tuple(w[i:i + N])) in sh for i in range(len(w) - N + 1)]

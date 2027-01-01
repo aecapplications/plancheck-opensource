@@ -1,0 +1,4 @@
+# LF everywhere, including Windows checkouts: the parity gate compares bytes.
+* text=auto eol=lf
+*.pdf binary
+*.png binary

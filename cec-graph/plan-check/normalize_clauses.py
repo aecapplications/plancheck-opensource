@@ -154,7 +154,7 @@ def main():
         backup = BACKUP_DIR / f'{path.stem}.pre-normalize.json'
         shutil.copy(path, backup)
 
-        pack = json.loads(path.read_text())
+        pack = json.loads(path.read_text(encoding="utf-8"))
         new_rules = []
         for r in pack['rules']:
             for c in (r.get('applies_when') or []):
@@ -171,7 +171,7 @@ def main():
                 if s != shape_label((r.get('applies_when') or [None])[0] if r.get('applies_when') else None):
                     transformed += 1
         pack['rules'] = new_rules
-        path.write_text(json.dumps(pack, indent=2))
+        path.write_text(json.dumps(pack, indent=2), encoding="utf-8", newline="\n")
 
     print(f'Normalized {len(paths)} rule packs')
     print(f'Total clauses: {total_clauses}')

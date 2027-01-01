@@ -30,7 +30,7 @@ async def reconcile_async(ctx: ExtractionContext, index: SheetIndex,
                           text_project: ProjectMeta, warn=None) -> dict:
     raw = text_candidates + vision_candidates
     (ctx.book_dir / "candidates.json").write_text(
-        json.dumps([c.model_dump() for c in raw], indent=2))
+        json.dumps([c.model_dump() for c in raw], indent=2), encoding="utf-8", newline="\n")
 
     # 1. Deterministic vocabulary enforcement (hard backstop).
     valid: list[CandidateFact] = []
@@ -43,7 +43,7 @@ async def reconcile_async(ctx: ExtractionContext, index: SheetIndex,
         c.predicate = canon
         valid.append(c)
     if rejected:
-        (ctx.book_dir / "rejected.json").write_text(json.dumps(rejected, indent=2))
+        (ctx.book_dir / "rejected.json").write_text(json.dumps(rejected, indent=2), encoding="utf-8", newline="\n")
 
     # 2. Group + merge by predicate.
     groups: dict[str, list[CandidateFact]] = {}

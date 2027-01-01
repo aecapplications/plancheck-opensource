@@ -69,7 +69,7 @@ def fake_facts(book: books.Book, page_count: int) -> dict:
         raise FileNotFoundError(
             f"no FAKE sample facts for book '{book.id}' "
             f"({sample or 'none registered'})")
-    data = json.loads(sample.read_text())
+    data = json.loads(sample.read_text(encoding="utf-8"))
     prov = {}
     for i, pred in enumerate(data.get("predicates", [])):
         page = (i % max(page_count, 1)) + 1

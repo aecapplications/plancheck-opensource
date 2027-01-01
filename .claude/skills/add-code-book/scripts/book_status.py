@@ -27,7 +27,7 @@ ADAPTED = ("decompose.py", "chain.py", "fixup_ids.py", "canonicalize.py")
 
 def registry() -> dict[str, dict]:
     """Book entries parsed from webapp/books.py (no import side effects)."""
-    src = (ROOT / "webapp" / "books.py").read_text()
+    src = (ROOT / "webapp" / "books.py").read_text(encoding="utf-8")
     out = {}
     for m in re.finditer(r"Book\((.*?)\)", src, re.S):
         fields = dict(re.findall(r'(\w+)="([^"]*)"', m.group(1)))
@@ -40,7 +40,7 @@ def registry() -> dict[str, dict]:
 def chapter_refs(gdir: Path) -> set[str]:
     refs = set()
     for p in (gdir / "plan-check" / ".prompts").glob("*.txt"):
-        refs.update(re.findall(r"chapters/([^\s`'\"]+)", p.read_text(errors="ignore")))
+        refs.update(re.findall(r"chapters/([^\s`'\"]+)", p.read_text(errors="ignore", encoding="utf-8")))
     return refs
 
 
@@ -65,7 +65,7 @@ def status(book: str, reg: dict, show_remaining: bool) -> None:
         next_step = next_step or "step 1 (manifest + chapters)"
 
     graph = g / "graphify-out" / "graph.json"
-    nodes = len(json.loads(graph.read_text()).get("nodes", [])) if graph.is_file() else 0
+    nodes = len(json.loads(graph.read_text(encoding="utf-8")).get("nodes", [])) if graph.is_file() else 0
     if not row(graph.is_file(), "2 graph", f"{nodes} nodes" if nodes else ""):
         next_step = next_step or "step 2 (graphify)"
 
@@ -92,13 +92,13 @@ def status(book: str, reg: dict, show_remaining: bool) -> None:
         next_step = next_step or f"step 5 (extract {len(remaining)} remaining packs)"
 
     all_rules = pc / "all_rules.json"
-    n_rules = len(json.loads(all_rules.read_text()).get("rules", [])) if all_rules.is_file() else 0
+    n_rules = len(json.loads(all_rules.read_text(encoding="utf-8")).get("rules", [])) if all_rules.is_file() else 0
     stale = False
     if all_rules.is_file():  # stale if any pack rule is absent from the corpus
-        merged = {r.get("id") for r in json.loads(all_rules.read_text()).get("rules", [])}
+        merged = {r.get("id") for r in json.loads(all_rules.read_text(encoding="utf-8")).get("rules", [])}
         stale = any(r.get("id") not in merged
                     for p in pc.glob("c[0-9]*_rules.json")
-                    for r in json.loads(p.read_text()).get("rules", []))
+                    for r in json.loads(p.read_text(encoding="utf-8")).get("rules", []))
     if not row(all_rules.is_file() and (pc / "canonical" / "vocabulary.json").is_file() and not stale,
                "6 integrated corpus",
                (f"{n_rules} rules" + (" — some pack rules missing from all_rules.json; re-run step 6" if stale else ""))
@@ -110,7 +110,7 @@ def status(book: str, reg: dict, show_remaining: bool) -> None:
     facts = []  # fact fixtures only: a top-level "predicates" list, not *.expanded.json
     for f in sorted((pc / "sample-facts").glob("*.json")) if (pc / "sample-facts").is_dir() else []:
         try:
-            d = json.loads(f.read_text())
+            d = json.loads(f.read_text(encoding="utf-8"))
         except json.JSONDecodeError:
             continue
         if not f.name.endswith(".expanded.json") and isinstance(d, dict) and isinstance(d.get("predicates"), list):
@@ -164,7 +164,7 @@ def environment() -> None:
                   if (d / "SKILL.md").is_file()), None)
     version = ""
     if skill and (skill.parent / ".graphify_version").is_file():
-        version = (skill.parent / ".graphify_version").read_text().strip()
+        version = (skill.parent / ".graphify_version").read_text(encoding="utf-8").strip()
     cli = shutil.which("graphify")
     ok = bool(skill and cli)
     detail = (f"skill {version or 'installed'}" if ok else

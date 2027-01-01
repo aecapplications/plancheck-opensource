@@ -19,8 +19,8 @@ VIOS_PATH = PLAN_DIR / 'sample-facts' / 'full-violations.json'
 
 
 def main():
-    rules_doc = json.loads(RULES_PATH.read_text())
-    vios_doc = json.loads(VIOS_PATH.read_text())
+    rules_doc = json.loads(RULES_PATH.read_text(encoding="utf-8"))
+    vios_doc = json.loads(VIOS_PATH.read_text(encoding="utf-8"))
 
     thresholds = [0.0, 0.6, 0.7, 0.8, 0.9, 1.0]
     results = []
@@ -52,7 +52,7 @@ def main():
               f'{e.get("graph", 0):>11}  {e.get("fuzzy", 0):>5}  {e.get("exact", 0):>5}')
 
     # Export full results
-    Path(PLAN_DIR / 'sample-facts' / 'threshold_sweep.json').write_text(json.dumps(results, indent=2))
+    Path(PLAN_DIR / 'sample-facts' / 'threshold_sweep.json').write_text(json.dumps(results, indent=2), encoding="utf-8", newline="\n")
     print(f'\nWrote sample-facts/threshold_sweep.json')
 
 

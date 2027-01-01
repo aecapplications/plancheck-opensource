@@ -271,13 +271,13 @@ def main():
         print('usage: render_report.py <facts.json> <rules.json> <violations.json> <chains.json> <output.md>',
               file=sys.stderr)
         sys.exit(1)
-    facts = json.loads(Path(sys.argv[1]).read_text())
-    rules = json.loads(Path(sys.argv[2]).read_text())
-    vios = json.loads(Path(sys.argv[3]).read_text())
-    chains = json.loads(Path(sys.argv[4]).read_text())
+    facts = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
+    rules = json.loads(Path(sys.argv[2]).read_text(encoding="utf-8"))
+    vios = json.loads(Path(sys.argv[3]).read_text(encoding="utf-8"))
+    chains = json.loads(Path(sys.argv[4]).read_text(encoding="utf-8"))
     out_path = Path(sys.argv[5])
     md = render_report(facts, rules, vios, chains)
-    out_path.write_text(md)
+    out_path.write_text(md, encoding="utf-8", newline="\n")
     print(f'Wrote {out_path}', file=sys.stderr)
     print(f'  {len(md.splitlines())} lines, {len(md):,} chars', file=sys.stderr)
 

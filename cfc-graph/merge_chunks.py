@@ -23,7 +23,7 @@ files_by_token = {p.name.split("_")[0]: f"chapters/{p.name}"
 if not files_by_token:
     sys.exit("no chapters/ here: run from cfc-graph/ with chapters rebuilt")
 
-plan = json.loads((OUT / "chunk_plan.json").read_text())
+plan = json.loads((OUT / "chunk_plan.json").read_text(encoding="utf-8"))
 missing = [c for c in sorted(plan) if not (OUT / f"chunk_{c}_done.json").exists()]
 if missing and "--partial" not in sys.argv:
     sys.exit(f"chunks not finished: {missing} (pass --partial to merge anyway)")
@@ -134,7 +134,7 @@ merged = {
     "hyperedges": sorted(hyper_out, key=lambda h: h["id"]),
     "input_tokens": 0, "output_tokens": 0,
 }
-(OUT / ".graphify_extract.json").write_text(json.dumps(merged, indent=1))
+(OUT / ".graphify_extract.json").write_text(json.dumps(merged, indent=1), encoding="utf-8", newline="\n")
 print(f"merged: {len(merged['nodes'])} nodes, {len(kept)} edges, "
       f"{len(hyper_out)} hyperedges; {created} section/table stubs created, "
       f"{dropped} dangling edges dropped")

@@ -173,7 +173,7 @@ def remap_rules(pack: dict, alias_to_canonical: dict) -> dict:
 
 def main(input_files: list[Path], out_dir: Path):
     out_dir.mkdir(exist_ok=True)
-    packs = [json.loads(p.read_text()) for p in input_files]
+    packs = [json.loads(p.read_text(encoding="utf-8")) for p in input_files]
 
     vocab = build_vocabulary(packs)
 
@@ -199,7 +199,7 @@ def main(input_files: list[Path], out_dir: Path):
     }
 
     vocab_path = out_dir / 'vocabulary.json'
-    vocab_path.write_text(json.dumps(vocab_doc, indent=2))
+    vocab_path.write_text(json.dumps(vocab_doc, indent=2), encoding="utf-8", newline="\n")
     print(f'wrote {vocab_path}')
     print(f'  {len(vocab)} canonical predicates')
     print(f'  {sum(len(v["aliases"]) for v in vocab.values())} aliases merged')
@@ -208,7 +208,7 @@ def main(input_files: list[Path], out_dir: Path):
     for path, pack in zip(input_files, packs):
         canonical_pack = remap_rules(pack, alias_to_canonical)
         out_path = out_dir / (path.stem + '.canonical.json')
-        out_path.write_text(json.dumps(canonical_pack, indent=2))
+        out_path.write_text(json.dumps(canonical_pack, indent=2), encoding="utf-8", newline="\n")
 
 
 if __name__ == '__main__':
