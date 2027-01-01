@@ -1,10 +1,10 @@
-# Graph Report - chapters  (2026-12-10)
+# Graph Report - chapters  (2027-01-01)
 
 ## Corpus Check
 - Large corpus: 71 files · ~564,051 words. Semantic extraction will be expensive (many Claude tokens). Consider running on a subfolder, or use --no-semantic to run AST-only.
 
 ## Summary
-- 7711 nodes · 12187 edges · 42 communities detected
+- 7925 nodes · 12547 edges · 42 communities detected
 - Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 330 edges (avg confidence: 0.76)
 - Token cost: 0 input · 0 output
 
@@ -54,15 +54,15 @@
 
 ## God Nodes (most connected - your core abstractions)
 1. `Section 202 General Definitions` - 617 edges
-2. `California Building Code (CBC)` - 344 edges
+2. `California Building Code (CBC)` - 357 edges
 3. `Chapter 80 Referenced Standards` - 303 edges
-4. `Section 903.3.1.1 NFPA 13 Sprinkler Systems` - 132 edges
+4. `Section 903.3.1.1 NFPA 13 Sprinkler Systems` - 140 edges
 5. `Section 105.5 Required Operational Permits` - 105 edges
 6. `California Electrical Code (CEC)` - 97 edges
-7. `California Mechanical Code (CMC)` - 95 edges
-8. `Section 906 Portable Fire Extinguishers` - 61 edges
-9. `Chapter 9 Fire Protection and Life Safety Systems` - 54 edges
-10. `Chapter 10 Means of Egress` - 48 edges
+7. `California Mechanical Code (CMC)` - 97 edges
+8. `Section 906 Portable Fire Extinguishers` - 62 edges
+9. `Chapter 9 Fire Protection and Life Safety Systems` - 57 edges
+10. `NFPA 72 National Fire Alarm and Signaling Code` - 49 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `Appendix CC Fire Hydrant Locations and Distribution` --semantically_similar_to--> `Appendix C Fire Hydrant Locations and Distribution`  [INFERRED] [semantically similar]
@@ -235,27 +235,27 @@
 
 ### Community 0 - "Means of Egress and Existing High-Rise"
 Cohesion: 0.0
-Nodes (599): Appendix Chapter 4 Matrix Adoption Table, Appendix Chapter 4 Special Detailed Requirements Based on Use and Occupancy, Section 435.5.1 Smoke Barriers Required, Section 435.8 Means of Egress Provisions, Section 435.8.1 General, Section 435.8.2 Number of Exits, Section 435.8.2.1 Minimum Two Exits, Section 435.8.3 Egress Arrangements (+591 more)
+Nodes (601): Appendix Chapter 4 Matrix Adoption Table, Appendix Chapter 4 Special Detailed Requirements Based on Use and Occupancy, Section 435.5.1 Smoke Barriers Required, Section 435.8 Means of Egress Provisions, Section 435.8.1 General, Section 435.8.2 Number of Exits, Section 435.8.2.1 Minimum Two Exits, Section 435.8.3 Egress Arrangements (+593 more)
 
 ### Community 1 - "Chapter 2 Definitions"
 Cohesion: 0.0
-Nodes (573): Section 1002 Definitions, Section 1002.1 Definitions, Section 1004.1 Design Occupant Load, Section 1006.3.4.1 Mixed Occupancies, Section 1101.1 Scope, Section 1102 Definitions, Section 1102.1 Definitions, Section 1202.1 Definitions (+565 more)
+Nodes (574): Section 1002 Definitions, Section 1002.1 Definitions, Section 1004.1 Design Occupant Load, Section 1006.3.4.1 Mixed Occupancies, Section 1101.1 Scope, Section 1102 Definitions, Section 1102.1 Definitions, Section 1202.1 Definitions (+566 more)
 
 ### Community 2 - "Hazardous Materials Quantity Limits"
 Cohesion: 0.01
-Nodes (547): Section 1105.11 Essential Electrical Systems, Section 1105.11.1 Where Required, Section 1105.11.2 Installation and Duration, Section 2003 General Precautions, Section 2003.1 Sources of Ignition, Section 2003.2 Smoking, Section 2003.3 Housekeeping, Section 2003.4 Fire Department Access (+539 more)
+Nodes (574): Section 1105.11 Essential Electrical Systems, Section 1105.11.1 Where Required, Section 1105.11.2 Installation and Duration, Section 2003 General Precautions, Section 2003.1 Sources of Ignition, Section 2003.2 Smoking, Section 2003.3 Housekeeping, Section 2003.4 Fire Department Access (+566 more)
 
 ### Community 3 - "Referenced Standards and Piping"
 Cohesion: 0.01
-Nodes (431): Section L104.2 Standards, Section L104.2.1 Pressurized System Components, Section 1010.2.9.3 Installation, Section 1010.3.2 Power-Operated Doors, Section 105.5.1 Additive manufacturing, Section 108.4 Violations, Chapter 22 Agency Adoption Matrix, Chapter 22 Combustible Dust-Producing Operations (+423 more)
+Nodes (489): Section L104.2 Standards, Section L104.2.1 Pressurized System Components, Section 1010.2.9.3 Installation, Section 1010.3.2 Power-Operated Doors, Section 105.5.1 Additive manufacturing, Section 108.4 Violations, Chapter 22 Agency Adoption Matrix, Chapter 22 Combustible Dust-Producing Operations (+481 more)
 
 ### Community 4 - "Sprinkler Systems and Assembly Egress"
 Cohesion: 0.01
-Nodes (421): Section B105 Fire-Flow Requirements for Buildings, Section B105.1 One- and Two-Family Dwellings, R-3, R-4 and Townhouses, Section B105.2 Buildings Other Than Dwellings, R-3, R-4 and Townhouses, Section B105.3 Water Supply for Sprinklered Buildings, Table B105.1(1) Required Fire Flow for One- and Two-Family Dwellings, R-3 and R-4 Buildings and Townhouses, Table B105.1(2) Reference Table for Tables B105.1(1) and B105.2, Table B105.2 Required Fire Flow for Buildings Other Than Dwellings, Section BB105 Fire-Flow Requirements for Buildings (+413 more)
+Nodes (441): Section B105 Fire-Flow Requirements for Buildings, Section B105.1 One- and Two-Family Dwellings, R-3, R-4 and Townhouses, Section B105.2 Buildings Other Than Dwellings, R-3, R-4 and Townhouses, Section B105.3 Water Supply for Sprinklered Buildings, Table B105.1(1) Required Fire Flow for One- and Two-Family Dwellings, R-3 and R-4 Buildings and Townhouses, Table B105.1(2) Reference Table for Tables B105.1(1) and B105.2, Table B105.2 Required Fire Flow for Buildings Other Than Dwellings, Section BB105 Fire-Flow Requirements for Buildings (+433 more)
 
 ### Community 5 - "Building Services and Companion Codes"
 Cohesion: 0.01
-Nodes (361): Section 1006.2.2.4 Electrical Rooms, Section 1010.2.9.2 Panic Hardware, Section 1013.5 Internally Illuminated Exit Signs, Chapter 12 Agency Adoption Matrix, Chapter 12 Energy Systems, Section 1201 General, Section 1201.1 Scope, Section 1201.2 Electrical Wiring and Equipment (+353 more)
+Nodes (362): Section 1006.2.2.4 Electrical Rooms, Section 1010.2.9.2 Panic Hardware, Section 1013.5 Internally Illuminated Exit Signs, Chapter 12 Agency Adoption Matrix, Chapter 12 Energy Systems, Section 1201 General, Section 1201.1 Scope, Section 1201.2 Electrical Wiring and Equipment (+354 more)
 
 ### Community 6 - "Permits and Flammable Finishes"
 Cohesion: 0.01
@@ -263,11 +263,11 @@ Nodes (346): Section 1101 General, Section 1101.2 Intent, Section 1101.3 Permits
 
 ### Community 7 - "Fire Alarm and Detection"
 Cohesion: 0.01
-Nodes (332): Section 435.7 Fire Protection System Provisions, Section 435.7.1 Automatic Sprinkler Systems, Section 435.7.2 Fire Alarm Systems, Section 435.7.3 Smoke Alarms, Section 435.7.4 Hearing Impaired, Section 455 Large Family Day-Care Homes, Section 455.1 Large Family Day-Care Homes, Section 455.2 Health and Safety Code Sections 1597.45 and 1597.46 (+324 more)
+Nodes (373): Section 435.7 Fire Protection System Provisions, Section 435.7.1 Automatic Sprinkler Systems, Section 435.7.2 Fire Alarm Systems, Section 435.7.3 Smoke Alarms, Section 435.7.4 Hearing Impaired, Section 455 Large Family Day-Care Homes, Section 455.1 Large Family Day-Care Homes, Section 455.2 Health and Safety Code Sections 1597.45 and 1597.46 (+365 more)
 
 ### Community 8 - "Toxic Gases and Semiconductor Fabs"
 Cohesion: 0.01
-Nodes (316): Section 105.6.10 Gas Detection Systems Permit, Section 109 Maintenance, Section 109.1 Maintenance of safeguards, Section 109.2 Testing and operation, Section 109.2.1 Reinspection and testing, Section 109.3 Records, Section 109.4 Supervision, Section 109.5 Rendering equipment inoperable (+308 more)
+Nodes (326): Section 105.6.10 Gas Detection Systems Permit, Section 109 Maintenance, Section 109.1 Maintenance of safeguards, Section 109.2 Testing and operation, Section 109.2.1 Reinspection and testing, Section 109.3 Records, Section 109.4 Supervision, Section 109.5 Rendering equipment inoperable (+318 more)
 
 ### Community 9 - "Explosives and Fireworks"
 Cohesion: 0.01
@@ -275,11 +275,11 @@ Nodes (297): Section 1207.5.5 Fire Suppression Systems, Section 1207.5.5.1 Water
 
 ### Community 10 - "Existing Buildings and Standpipes"
 Cohesion: 0.01
-Nodes (244): Chapter 11 Agency Adoption Matrix, Chapter 11 Construction Requirements for Existing Buildings, Section 1103 Fire Safety Requirements for Existing Buildings, Section 1103.1 Required Construction, Section 1103.10 Medical Gases, Section 1103.3 Existing Elevators, Section 1103.3.1 Elevators, Escalators and Moving Walks, Section 1103.3.2 Elevator Emergency Operation (+236 more)
+Nodes (250): Chapter 11 Agency Adoption Matrix, Chapter 11 Construction Requirements for Existing Buildings, Section 1103 Fire Safety Requirements for Existing Buildings, Section 1103.1 Required Construction, Section 1103.10 Medical Gases, Section 1103.3 Existing Elevators, Section 1103.3.1 Elevators, Escalators and Moving Walks, Section 1103.3.2 Elevator Emergency Operation (+242 more)
 
 ### Community 11 - "Flammable Gases and Cryogenic Fluids"
 Cohesion: 0.01
-Nodes (227): Section E102.1.12 Cryogenic Fluids, Appendix G Matrix Adoption Table, Appendix G Cryogenic Fluids Weight and Volume Equivalents, Section G101 General, Section G101.1 Scope, Section G101.2 Conversion, Section G101.2.1 Use of the Table, Section G101.2.2 Other Quantities (+219 more)
+Nodes (229): Section E102.1.12 Cryogenic Fluids, Appendix G Matrix Adoption Table, Appendix G Cryogenic Fluids Weight and Volume Equivalents, Section G101 General, Section G101.1 Scope, Section G101.2 Conversion, Section G101.2.1 Use of the Table, Section G101.2.2 Other Quantities (+221 more)
 
 ### Community 12 - "Scope and Administration"
 Cohesion: 0.01
@@ -287,7 +287,7 @@ Nodes (219): Appendix A Matrix Adoption Table, Appendix A Board of Appeals, Sect
 
 ### Community 13 - "Emergency Planning and Evacuation"
 Cohesion: 0.01
-Nodes (211): Section E102.1.1 Explosives and Blasting Agents, Section N103 Public Safety for Events, Section N103.1 Fire Safety and Evacuation Plan, Section N103.2 Fire Watch Personnel, Section N103.3 Crowd Managers, Section O103.3 Fire Evacuation Plans, Section 1103.1.1 Historic Buildings, Section 102.6 Historic buildings (+203 more)
+Nodes (219): Section E102.1.1 Explosives and Blasting Agents, Section N103 Public Safety for Events, Section N103.1 Fire Safety and Evacuation Plan, Section N103.2 Fire Watch Personnel, Section N103.3 Crowd Managers, Section O103.3 Fire Evacuation Plans, Section 1103.1.1 Historic Buildings, Section 102.6 Historic buildings (+211 more)
 
 ### Community 14 - "General Requirements and Storage"
 Cohesion: 0.01
@@ -299,11 +299,11 @@ Nodes (189): Appendix B Matrix Adoption Table, Appendix B Fire-Flow Requirements
 
 ### Community 16 - "Flammable and Combustible Liquids"
 Cohesion: 0.01
-Nodes (188): Section 2006.8 Loading and Unloading, Section 2311.2 Storage and Use of Flammable and Combustible Liquids, Section 2311.2.1 Cleaning of Parts, Section 2311.2.2 Waste Oil, Motor Oil and Other Class IIIB Liquids, Section 2311.2.2.1 Tank Location, Section 2311.2.2.2 Liquid Classification, Section 2311.2.3 Drainage and Disposal of Liquids and Oil-Soaked Waste, Section 2311.2.3.1 Disposal of Liquids (+180 more)
+Nodes (201): Section 2006.8 Loading and Unloading, Section 2311.2 Storage and Use of Flammable and Combustible Liquids, Section 2311.2.1 Cleaning of Parts, Section 2311.2.2 Waste Oil, Motor Oil and Other Class IIIB Liquids, Section 2311.2.2.1 Tank Location, Section 2311.2.2.2 Liquid Classification, Section 2311.2.3 Drainage and Disposal of Liquids and Oil-Soaked Waste, Section 2311.2.3.1 Disposal of Liquids (+193 more)
 
 ### Community 17 - "LP-Gas and Smoking"
 Cohesion: 0.01
-Nodes (177): Section N107.5 LP-Gas Containers, Section N107.5.1 LP-Gas Containers Exceeding 12 Pounds of Water Capacity, Section N107.5.2 More Than One LP-Gas Container in the Same Area, Section N107.5.3 Equipment for LP-Gas Containers, Section N107.5.4 Securing of LP-Gas Containers, Section N107.5.5 Spare LP-Gas Containers, Section 2304.3.5 Emergency Procedures, Section 2305 Operational Requirements (+169 more)
+Nodes (189): Section N107.5 LP-Gas Containers, Section N107.5.1 LP-Gas Containers Exceeding 12 Pounds of Water Capacity, Section N107.5.2 More Than One LP-Gas Container in the Same Area, Section N107.5.3 Equipment for LP-Gas Containers, Section N107.5.4 Securing of LP-Gas Containers, Section N107.5.5 Spare LP-Gas Containers, Section 2304.3.5 Emergency Procedures, Section 2305 Operational Requirements (+181 more)
 
 ### Community 18 - "Film Production and Building Signs"
 Cohesion: 0.02
@@ -323,15 +323,15 @@ Nodes (145): Section 1207 Electrical Energy Storage Systems, Section 1207.1 Gene
 
 ### Community 22 - "Interior Finish and Haunted Houses"
 Cohesion: 0.02
-Nodes (141): Section N104 Interior Finish and Decorative Materials, Section N104.1 General, Section N104.2 Interior Wall and Ceiling Finish, Appendix O Matrix Adoption Table, Appendix O Temporary Haunted Houses, Ghost Walks and Similar Amusement Uses, Section O101 General, Section O101.1 Scope, Section O101.2 Permits (+133 more)
+Nodes (143): Section N104 Interior Finish and Decorative Materials, Section N104.1 General, Section N104.2 Interior Wall and Ceiling Finish, Appendix O Matrix Adoption Table, Appendix O Temporary Haunted Houses, Ghost Walks and Similar Amusement Uses, Section O101 General, Section O101.1 Scope, Section O101.2 Permits (+135 more)
 
 ### Community 23 - "Doors and Hardware"
 Cohesion: 0.02
-Nodes (122): Section 435.8.10 Delayed Egress Locks, Section 1004.9 Posting of Occupant Load, Section 1008 Means of Egress Illumination, Section 1008.1 Means of Egress Illumination, Section 1008.2 Illumination Required, Section 1008.2.1 Illumination Level Under Normal Power, Section 1008.2.2 Group I-2, Section 1008.2.3 Exit Discharge (+114 more)
+Nodes (123): Section 435.8.10 Delayed Egress Locks, Section 1004.9 Posting of Occupant Load, Section 1008 Means of Egress Illumination, Section 1008.1 Means of Egress Illumination, Section 1008.2 Illumination Required, Section 1008.2.1 Illumination Level Under Normal Power, Section 1008.2.2 Group I-2, Section 1008.2.3 Exit Discharge (+115 more)
 
 ### Community 24 - "Aerosols and Retail Liquid Storage"
 Cohesion: 0.03
-Nodes (117): Definition: Combustible Liquid, Definition: Fire Point, Definition: Flammable Liquid, Definition: Liquid Storage Room, Definition: Liquid Storage Warehouse, Section 5101 General, Section 5101.2 Permit Required, Section 5101.3 Safety Data Sheets (+109 more)
+Nodes (124): Definition: Combustible Liquid, Definition: Fire Point, Definition: Flammable Liquid, Definition: Liquid Storage Room, Definition: Liquid Storage Warehouse, Section 5101 General, Section 5101.2 Permit Required, Section 5101.3 Safety Data Sheets (+116 more)
 
 ### Community 25 - "Aircraft Fueling"
 Cohesion: 0.02
@@ -339,11 +339,11 @@ Nodes (107): Section 2004 Aircraft Maintenance, Section 2004.1 Transferring Flam
 
 ### Community 26 - "Smoke Control Systems"
 Cohesion: 0.02
-Nodes (103): NFPA 4 Integrated Fire Protection and Life Safety System Testing, NFPA 92 Standard for Smoke Control Systems, UL 2196 Tests of Fire Resistive Cables, UL 864 Control Units and Accessories for Fire Alarm Systems, Section 901.6.2 Integrated Testing, Section 901.6.2.1 High-Rise Buildings, Section 901.6.2.2 Smoke Control Systems, Section 907.2.14 Atriums Connecting More Than Two Stories (+95 more)
+Nodes (104): NFPA 4 Integrated Fire Protection and Life Safety System Testing, NFPA 92 Standard for Smoke Control Systems, UL 2196 Tests of Fire Resistive Cables, UL 864 Control Units and Accessories for Fire Alarm Systems, Section 901.6.2 Integrated Testing, Section 901.6.2.1 High-Rise Buildings, Section 901.6.2.2 Smoke Control Systems, Section 907.2.14 Atriums Connecting More Than Two Stories (+96 more)
 
 ### Community 27 - "Hazard Identification and WUI Evaluation"
 Cohesion: 0.02
-Nodes (97): Appendix E Matrix Adoption Table, Appendix E Hazard Categories, Section E101 General, Section E101.1 Scope, Section E102 Hazard Categories, Section E102.1 Physical Hazards, Section E102.1.10 Unstable (Reactive) Materials, Section E102.1.11 Water-Reactive Materials (+89 more)
+Nodes (98): Appendix E Matrix Adoption Table, Appendix E Hazard Categories, Section E101 General, Section E101.1 Scope, Section E102 Hazard Categories, Section E102.1 Physical Hazards, Section E102.1.10 Unstable (Reactive) Materials, Section E102.1.11 Water-Reactive Materials (+90 more)
 
 ### Community 28 - "Wildland-Urban Interface"
 Cohesion: 0.04
@@ -375,7 +375,7 @@ Nodes (39): Section 1203.1 General, Section 1203.1.1 Stationary Generators, Sect
 
 ### Community 35 - "Upholstered Furniture and Mattresses"
 Cohesion: 0.09
-Nodes (37): ASTM E1537 Fire Testing of Upholstered Furniture, ASTM E1590 Fire Testing of Mattresses, ASTM F1085 Mattress and Box Springs for Berths in Marine Vessels, California Technical Bulletin 129 Flammability of Mattresses for Public Buildings, California Technical Bulletin 133 Flammability of Seating Furniture, 16 CFR Part 1632 Flammability of Mattresses and Mattress Pads, NFPA 260 Cigarette Ignition Resistance of Upholstered Furniture Components, NFPA 261 (+29 more)
+Nodes (39): ASTM E1537 Fire Testing of Upholstered Furniture, ASTM E1590 Fire Testing of Mattresses, ASTM F1085 Mattress and Box Springs for Berths in Marine Vessels, California Technical Bulletin 129 Flammability of Mattresses for Public Buildings, California Technical Bulletin 133 Flammability of Seating Furniture, 16 CFR Part 1632 Flammability of Mattresses and Mattress Pads, NFPA 260 Cigarette Ignition Resistance of Upholstered Furniture Components, NFPA 261 (+31 more)
 
 ### Community 36 - "Processing and Extraction Facilities"
 Cohesion: 0.06
@@ -383,7 +383,7 @@ Nodes (34): Definition: Desolventizing, Definition: Miscella, Chapter 39 Agency 
 
 ### Community 37 - "Pyroxylin Plastics"
 Cohesion: 0.08
-Nodes (28): Section 306 Motion Picture Projection Rooms and Film, Section 306.1 Motion Picture Projection Rooms, Section 306.2 Cellulose Nitrate Film Storage, Section 409 Motion Picture Projection Rooms, Chapter 65 Agency Adoption Matrix, Chapter 65 Pyroxylin (Cellulose Nitrate) Plastics, Section 6501 General, Section 6501.1 Scope (+20 more)
+Nodes (27): Section 306 Motion Picture Projection Rooms and Film, Section 306.1 Motion Picture Projection Rooms, Section 306.2 Cellulose Nitrate Film Storage, Chapter 65 Agency Adoption Matrix, Chapter 65 Pyroxylin (Cellulose Nitrate) Plastics, Section 6501 General, Section 6501.1 Scope, Section 6501.2 Permits (+19 more)
 
 ### Community 38 - "Commodity Classification"
 Cohesion: 0.11
@@ -406,7 +406,7 @@ Nodes (5): Section 2404.8 Interlocks, Section 2404.8.1 Automated Spray Applicati
   chapters/ch4_chapter_4_emergency_planning_and_preparedness.md · relation: references
 
 ## Knowledge Gaps
-- **2747 isolated node(s):** `Appendix A Matrix Adoption Table`, `Section A101.2.1 Limitation of Authority`, `Section A101.2.2 Stays of Enforcement`, `Section A101.3.1 Qualifications`, `Section A101.3.2 Alternate Members` (+2742 more)
+- **2833 isolated node(s):** `Appendix A Matrix Adoption Table`, `Section A101.2.1 Limitation of Authority`, `Section A101.2.2 Stays of Enforcement`, `Section A101.3.1 Qualifications`, `Section A101.3.2 Alternate Members` (+2828 more)
   These have ≤1 connection - possible missing edges or undocumented components.
 
 ## Suggested Questions
@@ -414,18 +414,19 @@ _Questions this graph is uniquely positioned to answer:_
 
 - **What is the exact relationship between `Section 403.10.2 High-Rise Buildings` and `Section 404.5 College and University Pre-Fire Planning`?**
   _Edge tagged AMBIGUOUS (relation: references) - confidence is low._
-- **Why does `California Building Code (CBC)` connect `Means of Egress and Existing High-Rise` to `Chapter 2 Definitions`, `Hazardous Materials Quantity Limits`, `Referenced Standards and Piping`, `Sprinkler Systems and Assembly Egress`, `Building Services and Companion Codes`, `Permits and Flammable Finishes`, `Fire Alarm and Detection`, `Toxic Gases and Semiconductor Fabs`, `Explosives and Fireworks`, `Existing Buildings and Standpipes`, `Flammable Gases and Cryogenic Fluids`, `Scope and Administration`, `Emergency Planning and Evacuation`, `General Requirements and Storage`, `Fire Access Roads and Lumber Yards`, `Flammable and Combustible Liquids`, `LP-Gas and Smoking`, `Film Production and Building Signs`, `Construction Safety and Hot Work`, `Tents and Portable Extinguishers`, `Energy Storage Systems`, `Interior Finish and Haunted Houses`, `Doors and Hardware`, `Aerosols and Retail Liquid Storage`, `Aircraft Fueling`, `Smoke Control Systems`, `Hazard Identification and WUI Evaluation`, `Wildland-Urban Interface`, `Motor Fuel Dispensing Systems`, `Organic Coatings Manufacture`, `Dry Cleaning`, `Emergency Power and Fire Pumps`, `Processing and Extraction Facilities`, `Commodity Classification`, `Licensed Care Facilities (Appendix Ch. 4)`?**
-  _High betweenness centrality (0.409) - this node is a cross-community bridge._
+- **Why does `California Building Code (CBC)` connect `Means of Egress and Existing High-Rise` to `Chapter 2 Definitions`, `Hazardous Materials Quantity Limits`, `Referenced Standards and Piping`, `Sprinkler Systems and Assembly Egress`, `Building Services and Companion Codes`, `Permits and Flammable Finishes`, `Fire Alarm and Detection`, `Toxic Gases and Semiconductor Fabs`, `Explosives and Fireworks`, `Existing Buildings and Standpipes`, `Flammable Gases and Cryogenic Fluids`, `Scope and Administration`, `Emergency Planning and Evacuation`, `General Requirements and Storage`, `Fire Access Roads and Lumber Yards`, `Flammable and Combustible Liquids`, `LP-Gas and Smoking`, `Film Production and Building Signs`, `Construction Safety and Hot Work`, `Tents and Portable Extinguishers`, `Energy Storage Systems`, `Interior Finish and Haunted Houses`, `Doors and Hardware`, `Aerosols and Retail Liquid Storage`, `Aircraft Fueling`, `Smoke Control Systems`, `Hazard Identification and WUI Evaluation`, `Wildland-Urban Interface`, `Motor Fuel Dispensing Systems`, `Organic Coatings Manufacture`, `Dry Cleaning`, `Emergency Power and Fire Pumps`, `Processing and Extraction Facilities`, `Pyroxylin Plastics`, `Commodity Classification`, `Licensed Care Facilities (Appendix Ch. 4)`?**
+  _High betweenness centrality (0.379) - this node is a cross-community bridge._
 - **Why does `Section 202 General Definitions` connect `Chapter 2 Definitions` to `Means of Egress and Existing High-Rise`, `Hazardous Materials Quantity Limits`, `Referenced Standards and Piping`, `Sprinkler Systems and Assembly Egress`, `Building Services and Companion Codes`, `Permits and Flammable Finishes`, `Toxic Gases and Semiconductor Fabs`, `Explosives and Fireworks`, `Emergency Planning and Evacuation`, `General Requirements and Storage`, `Fire Access Roads and Lumber Yards`, `Flammable and Combustible Liquids`, `LP-Gas and Smoking`, `Film Production and Building Signs`, `Tents and Portable Extinguishers`, `Energy Storage Systems`, `Interior Finish and Haunted Houses`, `Aerosols and Retail Liquid Storage`, `Aircraft Fueling`, `Hazard Identification and WUI Evaluation`, `Motor Fuel Dispensing Systems`, `Organic Coatings Manufacture`, `Processing and Extraction Facilities`, `Commodity Classification`?**
-  _High betweenness centrality (0.191) - this node is a cross-community bridge._
+  _High betweenness centrality (0.176) - this node is a cross-community bridge._
 - **Why does `Chapter 80 Referenced Standards` connect `Referenced Standards and Piping` to `Means of Egress and Existing High-Rise`, `Chapter 2 Definitions`, `Hazardous Materials Quantity Limits`, `Sprinkler Systems and Assembly Egress`, `Building Services and Companion Codes`, `Permits and Flammable Finishes`, `Fire Alarm and Detection`, `Toxic Gases and Semiconductor Fabs`, `Explosives and Fireworks`, `Existing Buildings and Standpipes`, `Flammable Gases and Cryogenic Fluids`, `Scope and Administration`, `General Requirements and Storage`, `Fire Access Roads and Lumber Yards`, `Flammable and Combustible Liquids`, `LP-Gas and Smoking`, `Film Production and Building Signs`, `Construction Safety and Hot Work`, `Tents and Portable Extinguishers`, `Energy Storage Systems`, `Interior Finish and Haunted Houses`, `Doors and Hardware`, `Aerosols and Retail Liquid Storage`, `Smoke Control Systems`, `Hazard Identification and WUI Evaluation`, `Motor Fuel Dispensing Systems`, `Dry Cleaning`, `Emergency Power and Fire Pumps`, `Upholstered Furniture and Mattresses`, `Processing and Extraction Facilities`, `Pyroxylin Plastics`, `Licensed Care Facilities (Appendix Ch. 4)`?**
-  _High betweenness centrality (0.149) - this node is a cross-community bridge._
+  _High betweenness centrality (0.167) - this node is a cross-community bridge._
 - **Are the 2 inferred relationships involving `California Building Code (CBC)` (e.g. with `Section 1.1.7.3 Conflicts` and `Section 907.3.2 Special Locking Systems`) actually correct?**
   _`California Building Code (CBC)` has 2 INFERRED edges - model-reasoned connections that need verification._
 - **Are the 2 inferred relationships involving `Section 903.3.1.1 NFPA 13 Sprinkler Systems` (e.g. with `Section BB105.1 Fire Flow and Duration for School Buildings` and `Section 903.2.1 Group A`) actually correct?**
   _`Section 903.3.1.1 NFPA 13 Sprinkler Systems` has 2 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `Appendix A Matrix Adoption Table`, `Section A101.2.1 Limitation of Authority`, `Section A101.2.2 Stays of Enforcement` to the rest of the system?**
-  _2747 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _2833 weakly-connected nodes found - possible documentation gaps or missing edges._
+
 ## Extraction notes (cfc)
 
 - Extracted with 13 in-session Claude Code subagents (Sonnet), not the API, so
@@ -433,8 +434,14 @@ _Questions this graph is uniquely positioned to answer:_
 - Node ids are deterministic from section numbers and always carry the
   chapter-file token prefix: `ch9_section_903_3_1_1`, `appb_section_b105_1`,
   `ch2_def_<term>`, `ch80_std_<org>_<number>`, `<token>_table_<number>`.
-- Sections are graphed to four number levels; deeper ones are folded into
-  their parent.
+- Extraction graphed most sections to four number levels and folded deeper
+  ones into their parent. The 215 folded sections were added afterwards from
+  the chapter headings (each in its parent's community, with a `contains`
+  edge and its own citations), so their parents may also carry those
+  citations. Re-running `merge_chunks.py` from the original chunks would drop
+  these additions.
+- A "Section N of the California Building Code" citation points to
+  `ch80_std_cbc`, not to the CFC section with the same number.
 - `ch12_section_1203_2_11` is a synthetic id: the source prints two different
   sections both numbered 1203.2.10. The second (the high-rise / I-2 one) got
   this id so neither is lost. Don't cite it as "Section 1203.2.11".
