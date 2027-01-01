@@ -136,16 +136,16 @@ def main() -> int:
     for d in dest.glob("*-graph/chapters"):
         shutil.rmtree(d)
     gi = dest / ".gitignore"
-    gi.write_text(gi.read_text() + IGNORE_BLOCK)
+    gi.write_text(gi.read_text(encoding="utf-8") + IGNORE_BLOCK, encoding="utf-8", newline="\n")
 
     print("3. stripping verbatim quotes")
     strip_tree(dest)
 
     print("4. dropping private-only README blocks")
     for p in dest.rglob("*.md"):
-        text = p.read_text()
+        text = p.read_text(encoding="utf-8")
         if "<!-- private-only -->" in text:
-            p.write_text(PRIVATE_BLOCK.sub("\n", text))
+            p.write_text(PRIVATE_BLOCK.sub("\n", text), encoding="utf-8", newline="\n")
 
     gate = [args.python, str(dest / "tools" / "parity_gate.py"),
             "--root", str(dest), "--python", args.python]

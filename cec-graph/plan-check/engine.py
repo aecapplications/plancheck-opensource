@@ -147,8 +147,8 @@ def check_rule(rule: dict, facts: set[str]) -> dict | None:
 
 def run(facts_path: Path, rules_path: Path) -> dict:
     """Run the engine and return a violations report."""
-    facts = json.loads(facts_path.read_text())
-    rules_doc = json.loads(rules_path.read_text())
+    facts = json.loads(facts_path.read_text(encoding="utf-8"))
+    rules_doc = json.loads(rules_path.read_text(encoding="utf-8"))
 
     asserted = fact_set(facts)
     rules = rules_doc.get('rules', [])
@@ -189,7 +189,7 @@ if __name__ == '__main__':
     report = run(facts_path, rules_path)
 
     if out_path:
-        out_path.write_text(json.dumps(report, indent=2))
+        out_path.write_text(json.dumps(report, indent=2), encoding="utf-8", newline="\n")
         print(f'wrote {out_path}', file=sys.stderr)
 
     # Always print summary to stderr

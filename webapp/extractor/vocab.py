@@ -46,7 +46,7 @@ def maps(book_id: str = "crc") -> tuple[set[str], dict[str, str]]:
     decompose = books.load_modules(book_id).decompose
     _n = decompose.normalize
 
-    vocab = json.loads(book.vocab_path.read_text())
+    vocab = json.loads(book.vocab_path.read_text(encoding="utf-8"))
     canonical: set[str] = set()
     alias_map: dict[str, str] = {}
     for p in vocab["predicates"]:
@@ -56,7 +56,7 @@ def maps(book_id: str = "crc") -> tuple[set[str], dict[str, str]]:
             alias_map[_n(a)] = c
 
     # Declared/composite predicates from the decomposition table.
-    table = json.loads(decompose.DECOMP_PATH.read_text())
+    table = json.loads(decompose.DECOMP_PATH.read_text(encoding="utf-8"))
     for grp in table.get("aliases", {}).get("groups", []):
         for g in grp:
             canonical.add(_n(g))
@@ -85,7 +85,7 @@ def rendered_text(book_id: str = "crc") -> str:
     book = books.get(book_id)
     _n = books.load_modules(book_id).decompose.normalize
 
-    vocab = json.loads(book.vocab_path.read_text())
+    vocab = json.loads(book.vocab_path.read_text(encoding="utf-8"))
     by_cat: dict[str, list[str]] = {}
     rule_level: set[str] = set()
     for p in vocab["predicates"]:

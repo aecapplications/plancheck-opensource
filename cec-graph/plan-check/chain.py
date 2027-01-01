@@ -137,7 +137,7 @@ def load_graph_section_edges(min_confidence: float = 0.0) -> nx.DiGraph:
     """
     if not GRAPH_PATH.exists():
         return nx.DiGraph()
-    data = json.loads(GRAPH_PATH.read_text())
+    data = json.loads(GRAPH_PATH.read_text(encoding="utf-8"))
     G = json_graph.node_link_graph(data, edges='links')
     keep_relations = {'references', 'contains', 'part_of', 'applies_to', 'defines',
                       'permits', 'regulates', 'requires', 'may_substitute_for',
@@ -433,10 +433,10 @@ def main(argv):
     if len(argv) < 4:
         print('usage: chain.py <all_rules.json> <violations.json> <output.json>', file=sys.stderr)
         sys.exit(1)
-    rules = json.loads(Path(argv[1]).read_text())
-    vios = json.loads(Path(argv[2]).read_text())
+    rules = json.loads(Path(argv[1]).read_text(encoding="utf-8"))
+    vios = json.loads(Path(argv[2]).read_text(encoding="utf-8"))
     out = chain_violations(rules, vios)
-    Path(argv[3]).write_text(json.dumps(out, indent=2))
+    Path(argv[3]).write_text(json.dumps(out, indent=2), encoding="utf-8", newline="\n")
 
     s = out['summary']
     print(f'Rules fired:            {s["rules_fired"]}')

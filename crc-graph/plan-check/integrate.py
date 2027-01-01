@@ -24,7 +24,7 @@ GRAPH_PATH = PLAN_DIR.parent / 'graphify-out' / 'graph.json'
 
 
 def load_graph_ids() -> set[str]:
-    data = json.loads(GRAPH_PATH.read_text())
+    data = json.loads(GRAPH_PATH.read_text(encoding="utf-8"))
     G = json_graph.node_link_graph(data, edges='links')
     return set(G.nodes())
 
@@ -81,7 +81,7 @@ def main():
     total_errors = 0
     print('\n=== Validation ===')
     for path in pack_paths:
-        pack = json.loads(path.read_text())
+        pack = json.loads(path.read_text(encoding="utf-8"))
         result = validate_pack(pack, graph_ids)
         total_rules += result['rule_count']
         total_errors += len(result['errors'])
@@ -103,14 +103,14 @@ def main():
     canonicalize.main(pack_paths, canonical_dir)
 
     # Load canonicalized vocabulary for the report
-    vocab = json.loads((canonical_dir / 'vocabulary.json').read_text())
+    vocab = json.loads((canonical_dir / 'vocabulary.json').read_text(encoding="utf-8"))
 
     # Merge all canonical packs
     canonical_paths = sorted(canonical_dir.glob('*_rules.canonical.json'))
-    canonical_packs = [json.loads(p.read_text()) for p in canonical_paths]
+    canonical_packs = [json.loads(p.read_text(encoding="utf-8")) for p in canonical_paths]
     merged = merge_packs(canonical_packs)
     merged_path = PLAN_DIR / 'all_rules.json'
-    merged_path.write_text(json.dumps(merged, indent=2))
+    merged_path.write_text(json.dumps(merged, indent=2), encoding="utf-8", newline="\n")
     print(f'\nMerged → {merged_path.name}: {len(merged["rules"])} rules from {len(canonical_packs)} packs')
 
     # Run engine on sample facts against the merged rules
@@ -119,7 +119,7 @@ def main():
         print(f'\n=== Engine run on sample project ===')
         report = engine.run(facts_path, merged_path)
         out_path = PLAN_DIR / 'sample-facts' / 'all-violations.json'
-        out_path.write_text(json.dumps(report, indent=2))
+        out_path.write_text(json.dumps(report, indent=2), encoding="utf-8", newline="\n")
         s = report['summary']
         print(f'Project: {report["project"].get("address", "<unknown>")}')
         print(f'  rules evaluated: {s["rules_evaluated"]}')

@@ -121,11 +121,11 @@ def main() -> int:
             for name in ARTIFACTS:
                 shutil.copyfile(out / name, baseline / name)
                 lines.append(f"{sha(baseline / name)}  {name}\n")
-            (baseline / "CHECKSUMS.txt").write_text("".join(lines))
+            (baseline / "CHECKSUMS.txt").write_text("".join(lines), encoding="utf-8", newline="\n")
             print(f"baseline updated from job {job_dir.name}")
             return 0
         expected = {}
-        for line in (baseline / "CHECKSUMS.txt").read_text().splitlines():
+        for line in (baseline / "CHECKSUMS.txt").read_text(encoding="utf-8").splitlines():
             digest, name = line.split(maxsplit=1)
             expected[name.strip()] = digest
         failed = 0

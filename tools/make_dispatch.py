@@ -347,9 +347,9 @@ Aim for {n_lo}-{n_hi} rules. After writing the file, just confirm "wrote {out_fi
 
     # ---- main ------------------------------------------------------------ #
     def run(self, min_nodes: int) -> None:
-        data = json.loads(self.graph_path.read_text())
+        data = json.loads(self.graph_path.read_text(encoding="utf-8"))
         G = json_graph.node_link_graph(data, edges='links')
-        labels = (json.loads(self.labels_path.read_text())
+        labels = (json.loads(self.labels_path.read_text(encoding="utf-8"))
                   if self.labels_path.exists() else None)
         if labels is None:
             print(f'{self.labels_path.name} not found — synthesizing community '
@@ -402,7 +402,7 @@ Aim for {n_lo}-{n_hi} rules. After writing the file, just confirm "wrote {out_fi
 
             prompt = self.build_prompt(cid, label, out_filename, sections,
                                        tables, terms, standards, source_files)
-            (self.plan_dir / prompt_rel).write_text(prompt)
+            (self.plan_dir / prompt_rel).write_text(prompt, encoding="utf-8", newline="\n")
 
             plan.append({
                 'cid': cid,
@@ -416,7 +416,7 @@ Aim for {n_lo}-{n_hi} rules. After writing the file, just confirm "wrote {out_fi
                 'description': f'Extract rules for c{cid}: {label[:55]}',
             })
 
-        (self.plan_dir / '.dispatch_plan.json').write_text(json.dumps(plan, indent=2))
+        (self.plan_dir / '.dispatch_plan.json').write_text(json.dumps(plan, indent=2), encoding="utf-8", newline="\n")
 
         print(f'min-nodes threshold: {min_nodes}')
         print(f'selected communities: {len(selected)}  →  emitted {len(plan)} prompt(s)')

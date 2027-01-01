@@ -73,13 +73,13 @@ def strip_json(root: Path) -> list[str]:
     quotes: list[str] = []
     changed = 0
     for p in _files(root, ".json"):
-        text = p.read_text()
+        text = p.read_text(encoding="utf-8")
         if not NON_NULL.search(text):
             continue
         found: list[str] = []
         new = drop_key(json.loads(text), "verbatim", found)
         if found:
-            p.write_text(dump_like(text, new))
+            p.write_text(dump_like(text, new), encoding="utf-8", newline="\n")
             quotes.extend(found)
             changed += 1
     print(f"  stripped `verbatim` from {changed} JSON files "
@@ -94,13 +94,13 @@ def strip_markdown(root: Path, quotes: list[str]) -> None:
     uniq = sorted(set(quotes), key=len, reverse=True)
     changed = 0
     for p in _files(root, ".md"):
-        text = p.read_text()
+        text = p.read_text(encoding="utf-8")
         new = text
         for q in uniq:
             if q in new:
                 new = new.replace(f"\n\n> {q}\n\n", "\n")
         if new != text:
-            p.write_text(new)
+            p.write_text(new, encoding="utf-8", newline="\n")
             changed += 1
     print(f"  stripped quote blocks from {changed} Markdown files")
 
@@ -112,7 +112,7 @@ def strip_tree(root: Path) -> None:
 def find_verbatim(root: Path) -> list[str]:
     """Relative paths of JSON files still carrying a non-null `verbatim`."""
     return [str(p.relative_to(root)) for p in _files(root, ".json")
-            if NON_NULL.search(p.read_text(errors="ignore"))]
+            if NON_NULL.search(p.read_text(errors="ignore", encoding="utf-8"))]
 
 
 def is_private_repo(root: Path) -> bool:

@@ -41,7 +41,7 @@ async def classify_sheets(job_dir: Path, pdf_path: Path, page_count: int,
     if progress:
         progress(page_count, page_count)
     index = _backfill_pages(index, page_count)
-    (job_dir / "classification.json").write_text(index.model_dump_json(indent=2))
+    (job_dir / "classification.json").write_text(index.model_dump_json(indent=2), encoding="utf-8", newline="\n")
     return index
 
 

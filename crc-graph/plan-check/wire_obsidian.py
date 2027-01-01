@@ -40,7 +40,7 @@ def slugify(s: str) -> str:
 
 
 def load_graph():
-    data = json.loads(GRAPH_PATH.read_text())
+    data = json.loads(GRAPH_PATH.read_text(encoding="utf-8"))
     G = json_graph.node_link_graph(data, edges='links')
     id_to_label = {n: d.get('label', n) for n, d in G.nodes(data=True)}
     return id_to_label
@@ -219,10 +219,10 @@ def render_chain_note(chain: dict, slug: str, project_addr: str, rules_by_id: di
 
 
 def wire(facts_path: Path, rules_path: Path, vios_path: Path, chains_path: Path):
-    facts_doc = json.loads(facts_path.read_text())
-    rules_doc = json.loads(rules_path.read_text())
-    vios_doc = json.loads(vios_path.read_text())
-    chains_doc = json.loads(chains_path.read_text())
+    facts_doc = json.loads(facts_path.read_text(encoding="utf-8"))
+    rules_doc = json.loads(rules_path.read_text(encoding="utf-8"))
+    vios_doc = json.loads(vios_path.read_text(encoding="utf-8"))
+    chains_doc = json.loads(chains_path.read_text(encoding="utf-8"))
 
     id_to_label = load_graph()
     rules_by_id = {r['id']: r for r in rules_doc.get('rules', [])}
@@ -236,7 +236,7 @@ def wire(facts_path: Path, rules_path: Path, vios_path: Path, chains_path: Path)
     # Project landing note
     project_note = render_project_note(facts_doc, vios_doc, chains_doc, slug, id_to_label)
     proj_path = VAULT_DIR / f'_PROJECT_{slug}.md'
-    proj_path.write_text(project_note)
+    proj_path.write_text(project_note, encoding="utf-8", newline="\n")
     print(f'  wrote {proj_path.name}')
 
     # Chain notes
@@ -246,7 +246,7 @@ def wire(facts_path: Path, rules_path: Path, vios_path: Path, chains_path: Path)
         cite = head['cite']
         chain_filename = f'_CHAIN_{filename_safe(cite)}_{slug}.md'
         chain_note = render_chain_note(chain, slug, addr, rules_by_id, id_to_label, declared_facts)
-        (VAULT_DIR / chain_filename).write_text(chain_note)
+        (VAULT_DIR / chain_filename).write_text(chain_note, encoding="utf-8", newline="\n")
         written += 1
     print(f'  wrote {written} chain notes')
 

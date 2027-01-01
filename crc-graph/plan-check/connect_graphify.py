@@ -192,12 +192,12 @@ def build_augmentation(projects):
 
 def main():
     # Load existing graph
-    data = json.loads(GRAPH_PATH.read_text())
+    data = json.loads(GRAPH_PATH.read_text(encoding="utf-8"))
     G = json_graph.node_link_graph(data, edges='links')
     existing_ids = set(G.nodes())
 
     # Load all rules
-    rules_doc = json.loads((PLAN_DIR / 'all_rules.json').read_text())
+    rules_doc = json.loads((PLAN_DIR / 'all_rules.json').read_text(encoding="utf-8"))
     rules_by_id = {r['id']: r for r in rules_doc['rules']}
 
     # Locate projects from sample-facts/
@@ -222,9 +222,9 @@ def main():
             continue
         projects.append({
             'slug': slug,
-            'facts': json.loads(facts_path.read_text()),
-            'vios': json.loads(vios_path.read_text()),
-            'chains': json.loads(chains_path.read_text()),
+            'facts': json.loads(facts_path.read_text(encoding="utf-8")),
+            'vios': json.loads(vios_path.read_text(encoding="utf-8")),
+            'chains': json.loads(chains_path.read_text(encoding="utf-8")),
             'rules_by_id': rules_by_id,
         })
 
@@ -238,7 +238,7 @@ def main():
           f'annotated {len(rule_anno)} existing rule nodes')
 
     # Backup
-    Path(str(GRAPH_PATH) + '.before-plancheck').write_text(GRAPH_PATH.read_text())
+    Path(str(GRAPH_PATH) + '.before-plancheck').write_text(GRAPH_PATH.read_text(encoding="utf-8"), encoding="utf-8", newline="\n")
 
     # Add to graph
     skipped_dupe_nodes = 0
@@ -276,7 +276,7 @@ def main():
         'nodes': [{'id': n, **d} for n, d in G.nodes(data=True)],
         'links': [{'source': u, 'target': v, **d} for u, v, d in G.edges(data=True)],
     }
-    GRAPH_PATH.write_text(json.dumps(out, indent=2))
+    GRAPH_PATH.write_text(json.dumps(out, indent=2), encoding="utf-8", newline="\n")
     print(f'Augmented graph saved. Now: {G.number_of_nodes()} nodes, {G.number_of_edges()} edges')
 
     # Generate skip traces
@@ -305,7 +305,7 @@ def main():
             'top_unmet_predicates': [{'predicate': k, 'blocks_n_rules': v} for k, v in top_unmet],
             'traces': skipped_traces,
         }
-        (SKIP_DIR / f'{slug}.json').write_text(json.dumps(out_doc, indent=2))
+        (SKIP_DIR / f'{slug}.json').write_text(json.dumps(out_doc, indent=2), encoding="utf-8", newline="\n")
         print(f'\n  Skip trace [{slug}]: {len(skipped_traces)} skipped rules')
         print(f'    Top blocking predicates:')
         for pred, n in top_unmet[:8]:

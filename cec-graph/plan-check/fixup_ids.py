@@ -29,7 +29,7 @@ PACK_GLOB = '*_rules.json'  # both wui and c?? packs
 
 
 def load_graph():
-    data = json.loads(GRAPH_PATH.read_text())
+    data = json.loads(GRAPH_PATH.read_text(encoding="utf-8"))
     return data, json_graph.node_link_graph(data, edges='links')
 
 
@@ -172,7 +172,7 @@ def main():
     pack_paths = sorted(PLAN_DIR.glob(PACK_GLOB))
     # exclude all_rules.json (merged) from per-pack fixup
     pack_paths = [p for p in pack_paths if p.name != 'all_rules.json']
-    packs = [(p, json.loads(p.read_text())) for p in pack_paths]
+    packs = [(p, json.loads(p.read_text(encoding="utf-8"))) for p in pack_paths]
 
     print(f'Loaded {len(packs)} rule packs, graph has {len(graph_ids)} nodes')
 
@@ -197,10 +197,10 @@ def main():
     # Pass 3 — write remap.json
     fixup_dir = PLAN_DIR / '.fixup'
     fixup_dir.mkdir(exist_ok=True)
-    (fixup_dir / 'remap.json').write_text(json.dumps(remap, indent=2, sort_keys=True))
+    (fixup_dir / 'remap.json').write_text(json.dumps(remap, indent=2, sort_keys=True), encoding="utf-8", newline="\n")
     (fixup_dir / 'unresolved.json').write_text(json.dumps(
         {k: {'kind': v[0], 'rule_count': len(v[1]), 'sample_rules': v[1][:3]}
-         for k, v in unresolved.items()}, indent=2, sort_keys=True))
+         for k, v in unresolved.items()}, indent=2, sort_keys=True), encoding="utf-8", newline="\n")
 
     # Pass 4 — auto-create graph nodes for unresolved-but-legitimate
     new_node_count = 0
@@ -214,7 +214,7 @@ def main():
     # Save augmented graph
     if new_node_count > 0:
         # Backup
-        Path(str(GRAPH_PATH) + '.before-fixup').write_text(GRAPH_PATH.read_text())
+        Path(str(GRAPH_PATH) + '.before-fixup').write_text(GRAPH_PATH.read_text(encoding="utf-8"), encoding="utf-8", newline="\n")
         out = {
             'directed': data.get('directed', False),
             'multigraph': data.get('multigraph', False),
@@ -222,7 +222,7 @@ def main():
             'nodes': [{'id': n, **d} for n, d in G.nodes(data=True)],
             'links': [{'source': u, 'target': v, **d} for u, v, d in G.edges(data=True)],
         }
-        GRAPH_PATH.write_text(json.dumps(out, indent=2))
+        GRAPH_PATH.write_text(json.dumps(out, indent=2), encoding="utf-8", newline="\n")
 
     # Pass 5 — apply remap to every rule pack
     print(f'\nPass 5: applying remap to {len(packs)} rule packs')
@@ -230,7 +230,7 @@ def main():
     for path, pack in packs:
         # backup
         backup = path.parent / '.fixup' / (path.stem + '.pre-fixup.json')
-        backup.write_text(path.read_text())
+        backup.write_text(path.read_text(encoding="utf-8"), encoding="utf-8", newline="\n")
         for r in pack.get('rules', []):
             if r.get('section_node') in remap:
                 r['_was_section_node'] = r['section_node']
@@ -245,13 +245,13 @@ def main():
                     else:
                         new_deps.append(d)
                 r['depends_on'] = new_deps
-        path.write_text(json.dumps(pack, indent=2))
+        path.write_text(json.dumps(pack, indent=2), encoding="utf-8", newline="\n")
     print(f'Applied {fixes_applied} ID fixes total')
 
     # Pass 6 — re-validate
     # reload graph IDs (new nodes added)
     graph_ids = set(G.nodes())
-    new_packs = [(p, json.loads(p.read_text())) for p in pack_paths]
+    new_packs = [(p, json.loads(p.read_text(encoding="utf-8"))) for p in pack_paths]
     final_missing = collect_missing_ids(new_packs, graph_ids)
     print(f'\nPass 6: {len(final_missing)} missing IDs remain after fixup')
     if final_missing:

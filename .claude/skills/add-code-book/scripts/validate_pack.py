@@ -28,7 +28,7 @@ def graph_ids(pack: Path) -> set[str]:
     graph = pack.resolve().parent.parent / "graphify-out" / "graph.json"
     if not graph.is_file():
         raise SystemExit(f"no graph at {graph}")
-    return {n["id"] for n in json.loads(graph.read_text())["nodes"]}
+    return {n["id"] for n in json.loads(graph.read_text(encoding="utf-8"))["nodes"]}
 
 
 def tested_per(obj) -> list[str]:
@@ -48,7 +48,7 @@ def tested_per(obj) -> list[str]:
 
 def validate(pack: Path, ids: set[str]) -> list[str]:
     try:
-        doc = json.loads(pack.read_text())
+        doc = json.loads(pack.read_text(encoding="utf-8"))
     except json.JSONDecodeError as e:
         return [f"invalid JSON: {e}"]
     rules = doc.get("rules") if isinstance(doc, dict) else None
@@ -80,7 +80,7 @@ def main() -> int:
         gdir = pack.resolve().parent.parent
         ids = cache.setdefault(gdir, graph_ids(pack))
         errors = validate(pack, ids)
-        n = len(json.loads(pack.read_text()).get("rules", [])) if not errors or "JSON" not in errors[0] else 0
+        n = len(json.loads(pack.read_text(encoding="utf-8")).get("rules", [])) if not errors or "JSON" not in errors[0] else 0
         print(f"{'OK  ' if not errors else 'FAIL'} {pack.name}: {n} rules, {len(errors)} errors")
         for e in errors[:15]:
             print(f"     {e}")

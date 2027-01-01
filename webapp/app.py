@@ -102,7 +102,7 @@ async def list_jobs() -> list[dict]:
         if not path.is_file():
             continue
         try:
-            data = json.loads(path.read_text())
+            data = json.loads(path.read_text(encoding="utf-8"))
         except (OSError, json.JSONDecodeError):
             continue
         jobs.append({k: data.get(k) for k in
@@ -159,8 +159,8 @@ def _serve_artifact(path, artifact: str):
     if not path.exists():
         raise HTTPException(404, f"{artifact.capitalize()} not ready")
     if artifact == "report":
-        return PlainTextResponse(path.read_text())
-    return JSONResponse(json.loads(path.read_text()))
+        return PlainTextResponse(path.read_text(encoding="utf-8"))
+    return JSONResponse(json.loads(path.read_text(encoding="utf-8")))
 
 
 @app.get("/api/jobs/{job_id}/books/{book_id}/{artifact}")

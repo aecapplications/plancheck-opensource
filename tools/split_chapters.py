@@ -41,7 +41,7 @@ def load_manifest(book: str) -> dict:
     if not p.is_file():
         raise SystemExit(f"no manifest at {p.relative_to(ROOT)} — create one "
                          f"with `init` (new book) first")
-    return json.loads(p.read_text())
+    return json.loads(p.read_text(encoding="utf-8"))
 
 
 def slug(text: str, limit: int = 60) -> str:
@@ -77,7 +77,7 @@ def cmd_build(args) -> int:
         body = "\n".join(doc[i].get_text() for i in range(a - 1, z))
         header = (f"# {ch['title']}\n\n_Source: {m['source']['filename']} "
                   f"pages {a}-{z}_\n\n")
-        dest.write_text(header + body)
+        dest.write_text(header + body, encoding="utf-8", newline="\n")
         written += 1
     print(f"{args.book}: wrote {written} chapter files to {out}"
           + (f" ({skipped} existing kept; --overwrite to replace)"
@@ -179,7 +179,7 @@ def cmd_init(args) -> int:
                     "page_count": doc.page_count},
          "chapters": out}
     p.parent.mkdir(parents=True, exist_ok=True)
-    p.write_text(json.dumps(m, indent=2, ensure_ascii=False) + "\n")
+    p.write_text(json.dumps(m, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
     print(f"wrote {p.relative_to(ROOT)} with {len(out)} entries"
           + (f" ({folded} with folded-in pages, {len(dropped)} dropped)"
              if args.chapters_only else "")
@@ -196,11 +196,11 @@ def referenced_files(book: str) -> dict[str, set[str]]:
     refs: dict[str, set[str]] = {}
     pat = re.compile(rf"(?:{re.escape(book)}-graph/)?chapters/([^\s`'\"]+)")
     for p in sorted((gdir / "plan-check" / ".prompts").glob("*.txt")):
-        for name in pat.findall(p.read_text(errors="ignore")):
+        for name in pat.findall(p.read_text(errors="ignore", encoding="utf-8")):
             refs.setdefault(name, set()).add(f"prompt {p.name}")
     graph = gdir / "graphify-out" / "graph.json"
     if graph.is_file():
-        for n in json.loads(graph.read_text()).get("nodes", []):
+        for n in json.loads(graph.read_text(encoding="utf-8")).get("nodes", []):
             sf = n.get("source_file") or ""
             if sf.startswith("chapters/"):
                 refs.setdefault(sf[len("chapters/"):], set()).add("graph.json")
@@ -221,7 +221,7 @@ def check_book(book: str, chapters_dir: Path | None = None,
                 for k in missing]
     mpath = manifest_path(book)
     if mpath.is_file():
-        listed = {c["file"] for c in json.loads(mpath.read_text())["chapters"]}
+        listed = {c["file"] for c in json.loads(mpath.read_text(encoding="utf-8"))["chapters"]}
         problems += [f"{k} is referenced but not in chapters.manifest.json"
                      for k in sorted(set(refs) - listed)]
     return problems

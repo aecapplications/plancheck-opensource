@@ -69,7 +69,7 @@ def _log_usage(job_dir: Path | None, usage) -> None:
         "cache_read_input_tokens": getattr(usage, "cache_read_input_tokens", 0),
         "cache_creation_input_tokens": getattr(usage, "cache_creation_input_tokens", 0),
     }
-    with (job_dir / "usage.jsonl").open("a") as f:
+    with (job_dir / "usage.jsonl").open("a", encoding="utf-8", newline="\n") as f:
         f.write(json.dumps(rec) + "\n")
 
 

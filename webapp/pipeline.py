@@ -31,13 +31,13 @@ def run_plan_check(book: books.Book, job_dir: Path, facts: dict) -> dict:
     engine, decompose = mods.engine, mods.decompose
     chain, render_report = mods.chain, mods.render_report
 
-    rules_doc = json.loads(book.all_rules_path.read_text())
+    rules_doc = json.loads(book.all_rules_path.read_text(encoding="utf-8"))
 
     facts_path = job_dir / "facts.json"
-    facts_path.write_text(json.dumps(facts, indent=2))
+    facts_path.write_text(json.dumps(facts, indent=2), encoding="utf-8", newline="\n")
 
     # 1. Decompose (replicates decompose.main body; keeps derivation trace).
-    table = json.loads(decompose.DECOMP_PATH.read_text())
+    table = json.loads(decompose.DECOMP_PATH.read_text(encoding="utf-8"))
     declared = {decompose.normalize(p) for p in facts.get("predicates", [])}
     rule_preds = decompose.collect_referenced_predicates(rules_doc.get("rules", []))
     expanded_set, trace = decompose.expand_facts(declared, rule_preds, table)
@@ -52,23 +52,23 @@ def run_plan_check(book: books.Book, job_dir: Path, facts: dict) -> dict:
         "derivations": trace["derivations"],
     }
     expanded_path = job_dir / "expanded.json"
-    expanded_path.write_text(json.dumps(expanded, indent=2))
+    expanded_path.write_text(json.dumps(expanded, indent=2), encoding="utf-8", newline="\n")
 
     # 2. Engine.
     violations = engine.run(expanded_path, book.all_rules_path)
-    (job_dir / "violations.json").write_text(json.dumps(violations, indent=2))
+    (job_dir / "violations.json").write_text(json.dumps(violations, indent=2), encoding="utf-8", newline="\n")
 
     # 3. Chain.
     chains = chain.chain_violations(rules_doc, violations)
-    (job_dir / "chains.json").write_text(json.dumps(chains, indent=2))
+    (job_dir / "chains.json").write_text(json.dumps(chains, indent=2), encoding="utf-8", newline="\n")
 
     # 4. Report.
     report_md = render_report.render_report(expanded, rules_doc, violations, chains)
-    (job_dir / "report.md").write_text(report_md)
+    (job_dir / "report.md").write_text(report_md, encoding="utf-8", newline="\n")
 
     # 5. Map violations to pages.
     result = map_violations_to_pages(mods, expanded, rules_doc, violations, chains, trace)
-    (job_dir / "result.json").write_text(json.dumps(result, indent=2))
+    (job_dir / "result.json").write_text(json.dumps(result, indent=2), encoding="utf-8", newline="\n")
     return result
 
 
@@ -148,7 +148,7 @@ def map_violations_to_pages(mods: books.BookModules, expanded: dict,
     """Build result.json: per-page flags plus chains and review items."""
     facts_set = mods.engine.fact_set(expanded)
     provenance = expanded.get("_provenance", {})
-    table = json.loads(mods.decompose.DECOMP_PATH.read_text())
+    table = json.loads(mods.decompose.DECOMP_PATH.read_text(encoding="utf-8"))
     resolver = ProvenanceResolver(provenance, trace, table)
 
     rules_by_id = {r["id"]: r for r in rules_doc.get("rules", [])}
@@ -246,7 +246,7 @@ def _read_usage_total(job_dir: Path) -> dict:
     if not path or not path.exists():
         return {}
     totals = {"input": 0, "output": 0, "cache_read": 0, "cache_write": 0}
-    for line in path.read_text().splitlines():
+    for line in path.read_text(encoding="utf-8").splitlines():
         if not line.strip():
             continue
         u = json.loads(line)
@@ -376,5 +376,5 @@ def _run_plan_check_with_usage(book: books.Book, job_dir: Path, facts: dict,
     result["usage"] = _read_usage_total(job_dir)
     result["warnings"] = warnings or []
     result["summary"]["warnings"] = len(result["warnings"])
-    (job_dir / "result.json").write_text(json.dumps(result, indent=2))
+    (job_dir / "result.json").write_text(json.dumps(result, indent=2), encoding="utf-8", newline="\n")
     return result

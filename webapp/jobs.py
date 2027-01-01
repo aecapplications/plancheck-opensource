@@ -81,7 +81,7 @@ class JobStore:
         # Recover a finished job from disk after a restart.
         path = self.job_dir(job_id) / "status.json"
         if path.exists():
-            data = json.loads(path.read_text())
+            data = json.loads(path.read_text(encoding="utf-8"))
             data.pop("progress", None)
             status = JobStatus(**{k: v for k, v in data.items()
                                   if k in JobStatus.__dataclass_fields__})
@@ -171,7 +171,7 @@ class JobStore:
             if not path.is_file():
                 continue
             try:
-                data = json.loads(path.read_text())
+                data = json.loads(path.read_text(encoding="utf-8"))
             except (OSError, json.JSONDecodeError):
                 continue
             if data.get("state") not in ("queued", "running"):
@@ -193,7 +193,7 @@ class JobStore:
 
     def _persist(self, status: JobStatus) -> None:
         path = self.job_dir(status.job_id) / "status.json"
-        path.write_text(json.dumps(status.to_dict(), indent=2))
+        path.write_text(json.dumps(status.to_dict(), indent=2), encoding="utf-8", newline="\n")
 
 
 store = JobStore()

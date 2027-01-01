@@ -91,7 +91,7 @@ def rule_count(book: Book) -> int:
     if not book.all_rules_path.is_file():
         return 0
     try:
-        doc = json.loads(book.all_rules_path.read_text())
+        doc = json.loads(book.all_rules_path.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError):
         return 0
     return len(doc.get("rules", []))
